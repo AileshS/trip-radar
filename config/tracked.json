@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "code": "DXB",
+    "city": "Dubai",
+    "country": "United Arab Emirates",
+    "countryCode": "AE",
+    "lat": 25.205,
+    "lon": 55.271,
+    "windows": [
+      "winter-break-2026"
+    ],
+    "addedAt": "2026-12-10T23:03:01.022Z"
+  }
+]
