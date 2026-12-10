@@ -114,13 +114,6 @@
       "views": 5
     },
     {
-      "title": "Lahaina Historic District",
-      "description": "Historic district in Hawaii, United States",
-      "url": "https://en.wikipedia.org/wiki/Lahaina_Historic_District",
-      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Maui-Lahaina-Courthouse-front.JPG?width=480",
-      "views": 4
-    },
-    {
       "title": "Kahanu Garden",
       "description": "Botanical garden on Maui",
       "url": "https://en.wikipedia.org/wiki/Kahanu_Garden",
@@ -128,12 +121,19 @@
       "views": 4
     },
     {
-      "title": "Lahaina Banyan Court Park",
-      "description": "Public park in Lahaina, Hawaii",
-      "url": "https://en.wikipedia.org/wiki/Lahaina_Banyan_Court_Park",
-      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Lahaina%20Courthouse%20Square.jpg?width=480",
+      "title": "Lahaina Historic District",
+      "description": "Historic district in Hawaii, United States",
+      "url": "https://en.wikipedia.org/wiki/Lahaina_Historic_District",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Maui-Lahaina-Courthouse-front.JPG?width=480",
+      "views": 4
+    },
+    {
+      "title": "Ke'anae Arboretum",
+      "description": "Arboretum and botanical garden in Maui, Hawaiʻi",
+      "url": "https://en.wikipedia.org/wiki/Ke%CA%BBanae_Arboretum",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Starr%20030807-0072%20Corymbia%20citriodora.jpg?width=480",
       "views": 3
     }
   ],
-  "updatedAt": "2026-12-10T21:00:45.405Z"
+  "updatedAt": "2026-12-10T22:07:39.518Z"
 }

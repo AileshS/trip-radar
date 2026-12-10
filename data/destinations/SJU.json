@@ -86,17 +86,17 @@
       "views": 19
     },
     {
-      "title": "Castillo San Felipe del Morro",
-      "description": "Colossal fortress in San Juan, Puerto Rico",
-      "url": "https://en.wikipedia.org/wiki/Castillo_San_Felipe_del_Morro",
-      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Castillo%20San%20Felipe%20del%20Morro3.jpg?width=480",
-      "views": 14
-    },
-    {
       "title": "Cathedral of San Juan Bautista",
       "description": "Roman Catholic church in Puerto Rico",
       "url": "https://en.wikipedia.org/wiki/Cathedral_of_San_Juan,_Puerto_Rico",
       "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Catedral%20de%20San%20Juan%20Bautista%20a.jpg?width=480",
+      "views": 14
+    },
+    {
+      "title": "Castillo San Felipe del Morro",
+      "description": "Colossal fortress in San Juan, Puerto Rico",
+      "url": "https://en.wikipedia.org/wiki/Castillo_San_Felipe_del_Morro",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Castillo%20San%20Felipe%20del%20Morro3.jpg?width=480",
       "views": 14
     },
     {
@@ -135,5 +135,5 @@
       "views": 5
     }
   ],
-  "updatedAt": "2026-12-10T20:58:06.683Z"
+  "updatedAt": "2026-12-10T22:07:00.566Z"
 }

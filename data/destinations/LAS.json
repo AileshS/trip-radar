@@ -114,6 +114,13 @@
       "views": 6
     },
     {
+      "title": "Mob Museum",
+      "description": "Organized crime and law enforcement museum in Las Vegas, Nevada",
+      "url": "https://en.wikipedia.org/wiki/Mob_Museum",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Mob%20Museum.jpg?width=480",
+      "views": 5
+    },
+    {
       "title": "Tule Springs Fossil Beds National Monument",
       "description": "United States National Monument",
       "url": "https://en.wikipedia.org/wiki/Tule_Springs_Fossil_Beds_National_Monument",
@@ -126,14 +133,7 @@
       "url": "https://en.wikipedia.org/wiki/Guardian_Angel_Cathedral",
       "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Guardian%20Angel%20Catholic%20Cathedral%2C%20Las%20Vegas%2C%20Nevada.jpg?width=480",
       "views": 5
-    },
-    {
-      "title": "Mob Museum",
-      "description": "Organized crime and law enforcement museum in Las Vegas, Nevada",
-      "url": "https://en.wikipedia.org/wiki/Mob_Museum",
-      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Mob%20Museum.jpg?width=480",
-      "views": 5
     }
   ],
-  "updatedAt": "2026-12-10T21:02:11.375Z"
+  "updatedAt": "2026-12-10T22:11:40.349Z"
 }

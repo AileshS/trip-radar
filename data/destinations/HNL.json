@@ -79,13 +79,6 @@
   ],
   "attractions": [
     {
-      "title": "Diamond Head",
-      "description": "Volcanic tuff cone and state monument on the southeast edge of Waikīkī, Honolulu, Hawaii, United States",
-      "url": "https://en.wikipedia.org/wiki/Diamond_Head,_Hawaii",
-      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Diamond%20Head%20Kapiolani%20Park.jpg?width=480",
-      "views": 28
-    },
-    {
       "title": "Hawaii House of Representatives",
       "description": "Lower house of the Hawaii State Legislature",
       "url": "https://en.wikipedia.org/wiki/Hawaii_House_of_Representatives",
@@ -93,11 +86,18 @@
       "views": 6666
     },
     {
+      "title": "Hawaii Senate",
+      "description": "Upper house of the Hawaii State Legislature",
+      "url": "https://en.wikipedia.org/wiki/Hawaii_Senate",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Seal_of_the_State_of_Hawaii.svg/500px-Seal_of_the_State_of_Hawaii.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "views": 3443
+    },
+    {
       "title": "Aliʻiōlani Hale",
       "description": "United States historic place",
       "url": "https://en.wikipedia.org/wiki/Ali%CA%BBi%C5%8Dlani_Hale",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Ali%CA%BBi%C5%8Dlani_Hale_at_midday.jpg/500px-Ali%CA%BBi%C5%8Dlani_Hale_at_midday.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "views": 1068
+      "views": 1039
     },
     {
       "title": "Aloha Tower",
@@ -111,14 +111,21 @@
       "description": "Historic Roman Catholic church in Hawaii, United States",
       "url": "https://en.wikipedia.org/wiki/Cathedral_Basilica_of_Our_Lady_of_Peace",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Cathedral_Basilica_of_Our_Lady_of_Peace_-_Honolulu_03.jpg/500px-Cathedral_Basilica_of_Our_Lady_of_Peace_-_Honolulu_03.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "views": 478
+      "views": 463
+    },
+    {
+      "title": "Hawaii State Department of Education",
+      "description": "State education agency",
+      "url": "https://en.wikipedia.org/wiki/Hawaii_State_Department_of_Education",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Queen-Liliuokalani-building.JPG/500px-Queen-Liliuokalani-building.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "views": 379
     },
     {
       "title": "Cathedral Church of Saint Andrew (Honolulu)",
       "description": "Historic church in Hawaii, United States",
       "url": "https://en.wikipedia.org/wiki/Cathedral_Church_of_Saint_Andrew_(Honolulu)",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Honolulu%27s_St._Andrew%27s_Cathedral%2C_from_the_Ewa_side.jpg/500px-Honolulu%27s_St._Andrew%27s_Cathedral%2C_from_the_Ewa_side.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "views": 328
+      "views": 320
     },
     {
       "title": "Foster Botanical Garden",
@@ -126,14 +133,7 @@
       "url": "https://en.wikipedia.org/wiki/Foster_Botanical_Garden",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Foster_Botanical_Garden_%28general_view%29_-_Honolulu%2C_HI.JPG/500px-Foster_Botanical_Garden_%28general_view%29_-_Honolulu%2C_HI.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
       "views": 203
-    },
-    {
-      "title": "Aloha Tower Marketplace",
-      "description": "Mixed-use in Honolulu, Hawaii, U.S.",
-      "url": "https://en.wikipedia.org/wiki/Aloha_Tower_Marketplace",
-      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/01-front.jpg/500px-01-front.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "views": 174
     }
   ],
-  "updatedAt": "2026-12-10T21:24:48.417Z"
+  "updatedAt": "2026-12-10T22:07:31.647Z"
 }

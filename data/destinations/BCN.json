@@ -86,13 +86,6 @@
       "views": 110
     },
     {
-      "title": "Park Güell",
-      "description": "Public park system in Barcelona, Spain",
-      "url": "https://en.wikipedia.org/wiki/Park_G%C3%BCell",
-      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/ParcGuell.JPG?width=480",
-      "views": 55
-    },
-    {
       "title": "Cathedral of the Holy Cross and Saint Eulalia",
       "description": "Gothic cathedral and seat of the Archbishop of Barcelona, Spain",
       "url": "https://en.wikipedia.org/wiki/Barcelona_Cathedral",
@@ -133,7 +126,14 @@
       "url": "https://en.wikipedia.org/wiki/Palau_G%C3%BCell",
       "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Palau%20G%C3%BCell%2C%20Antoni%20Gaudi%2C%20Barcelona%202.jpg?width=480",
       "views": 33
+    },
+    {
+      "title": "Casa Vicens",
+      "description": "Family residence in Barcelona (Catalonia, Spain), designed by Antoni Gaudí",
+      "url": "https://en.wikipedia.org/wiki/Casa_Vicens",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Gaud%C3%AD%20-%20Casa%20Vicens.JPG?width=480",
+      "views": 33
     }
   ],
-  "updatedAt": "2026-12-10T21:27:07.013Z"
+  "updatedAt": "2026-12-10T22:19:09.264Z"
 }
