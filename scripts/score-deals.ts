@@ -26,10 +26,13 @@ function main() {
   };
 
   const todayIso = new Date().toISOString().slice(0, 10);
+  const runMedian = new Map<string, number>();
+  for (const code of new Set(fares.fares.map((f) => f.dest))) runMedian.set(code, median(fares.fares.filter((f) => f.dest === code).map((f) => f.price)));
   const deals: Deal[] = fares.fares.filter((f) => f.depart > todayIso).map((f) => {
     const h = hist(`${f.origin}-${f.dest}`);
     const series = h.points.map((p) => p.months[f.month]).filter((v): v is number => typeof v === 'number');
-    const typical = destMap.get(f.dest)?.typicalFare ?? f.price;
+    // Tracked places have no typicalFare yet: fall back to the median of this run's fares for them.
+    const typical = destMap.get(f.dest)?.typicalFare || runMedian.get(f.dest) || f.price;
     const baseline = Math.round(series.length >= MIN_HISTORY_DAYS ? median(series) : typical);
     const pctBelow = (baseline - f.price) / baseline;
 

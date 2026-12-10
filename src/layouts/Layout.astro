@@ -4,14 +4,13 @@ import Icon from '../components/Icon.astro';
 import { destinations, family, dealsFile, isSample } from '../lib/data';
 import { ago, flagIso } from '../lib/format';
 
-interface Props { title?: string; active?: 'home' | 'deals' | 'explore' | 'calendar' | 'saved' | ''; description?: string }
+interface Props { title?: string; active?: 'home' | 'discover' | 'track' | ''; description?: string }
 const { title, active = '', description = family.tagline } = Astro.props;
 const pageTitle = title ? `${title} · ${family.siteName}` : `${family.siteName} · ${family.tagline}`;
 const nav = [
-  { href: '/', key: 'home', icon: 'home', label: 'Home' },
-  { href: '/deals/', key: 'deals', icon: 'ticket', label: 'Deals' },
-  { href: '/explore/', key: 'explore', icon: 'compass', label: 'Where to go' },
-  { href: '/calendar/', key: 'calendar', icon: 'calendar', label: 'When to go' },
+  { href: '/', key: 'home', icon: 'calendar', label: 'Trips' },
+  { href: '/discover/', key: 'discover', icon: 'compass', label: 'Discover' },
+  { href: '/track/', key: 'track', icon: 'bell', label: 'Track' },
 ];
 const searchIndex = destinations.map((d) => ({ c: d.code, n: d.city, k: d.country, f: flagIso(d.flag), r: d.region, t: d.tags.join(' ') }));
 const home = family.origins[0];
@@ -54,10 +53,7 @@ const home = family.origins[0];
           <input id="q" type="search" placeholder="Search places…" autocomplete="off" />
           <div class="search-results" id="search-results" role="listbox"></div>
         </div>
-        <a href="/saved/" class="circle-btn" aria-label="Saved trips" title="Saved trips">
-          <Icon name="star" size={22} />
-          <span class="dot hidden" id="fav-dot"></span>
-        </a>
+
         <div class="weather" id="weather" data-lat={home.lat} data-lon={home.lon}>
           <span class="sunball"><Icon name="sun" size={30} /></span>
           <div><small>{home.name}</small><strong id="weather-temp">--°F</strong></div>
@@ -81,26 +77,29 @@ const home = family.origins[0];
 
     <script is:inline type="application/json" id="search-index" set:html={JSON.stringify(searchIndex)}></script>
     <script>
-      // ---------- Favorites (stored in this browser) ----------
-      const KEY = 'tripradar:favs';
-      const read = (): string[] => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; } };
-      const sync = () => {
-        const favs = read();
-        document.querySelectorAll<HTMLButtonElement>('[data-fav]').forEach((b) => b.setAttribute('aria-pressed', String(favs.includes(b.dataset.fav!))));
-        document.getElementById('fav-dot')?.classList.toggle('hidden', favs.length === 0);
-        document.dispatchEvent(new CustomEvent('favs-changed', { detail: favs }));
+      // ---------- Feeds: show a few cards at a time, "Show more" reveals the next batch ----------
+      // A card with .filtered is excluded by the page's own filters.
+      const refreshFeed = (feed: HTMLElement) => {
+        const step = Number(feed.dataset.step || 4);
+        const shown = Number(feed.dataset.shown || step);
+        const items = [...feed.children].filter((c) => !c.hasAttribute('data-more')) as HTMLElement[];
+        const visible = items.filter((c) => !c.classList.contains('filtered'));
+        items.forEach((c) => c.classList.add('hidden'));
+        visible.slice(0, shown).forEach((c) => c.classList.remove('hidden'));
+        feed.querySelector('[data-more]')?.classList.toggle('hidden', visible.length <= shown);
       };
-      document.addEventListener('click', (e) => {
-        const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-fav]');
-        if (!b) return;
-        e.preventDefault();
-        e.stopPropagation();
-        const code = b.dataset.fav!;
-        const favs = read();
-        localStorage.setItem(KEY, JSON.stringify(favs.includes(code) ? favs.filter((c) => c !== code) : [...favs, code]));
-        sync();
+      document.querySelectorAll<HTMLElement>('[data-feed]').forEach((feed) => {
+        refreshFeed(feed);
+        feed.querySelector('[data-more]')?.addEventListener('click', () => {
+          feed.dataset.shown = String(Number(feed.dataset.shown || feed.dataset.step || 4) + Number(feed.dataset.step || 4));
+          refreshFeed(feed);
+        });
       });
-      sync();
+      document.addEventListener('feed-refresh', (e) => {
+        const feed = (e as CustomEvent<HTMLElement>).detail;
+        delete feed.dataset.shown;
+        refreshFeed(feed);
+      });
 
       // ---------- Search ----------
       type Item = { c: string; n: string; k: string; f: string; r: string; t: string };
@@ -113,9 +112,10 @@ const home = family.origins[0];
         if (!q) { box.classList.remove('open'); return; }
         const hits = index.filter((i) => `${i.c} ${i.n} ${i.k} ${i.r} ${i.t}`.toLowerCase().includes(q)).slice(0, 7);
         hl = Math.min(hl, Math.max(0, hits.length - 1));
-        box.innerHTML = hits.length
-          ? hits.map((i, n) => `<a href="/d/${i.c.toLowerCase()}/" class="${n === hl ? 'hl' : ''}" role="option"><img src="https://flagcdn.com/${i.f}.svg" width="20" height="14" alt="" style="border-radius:3px"><b>${i.n}</b><small>${i.k} · ${i.c}</small></a>`).join('')
-          : '<div class="muted small" style="padding:10px 12px">No matches. Try “beach” or “Europe”.</div>';
+        const esc = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+        box.innerHTML =
+          hits.map((i, n) => `<a href="/d/${i.c.toLowerCase()}/" class="${n === hl ? 'hl' : ''}" role="option"><img src="https://flagcdn.com/${i.f}.svg" width="20" height="14" alt="" style="border-radius:3px"><b>${i.n}</b><small>${i.k} · ${i.c}</small></a>`).join('') +
+          `<a href="/track/?q=${encodeURIComponent(input.value.trim())}" class="track-it"><b>Track “${esc(input.value.trim())}”</b><small>Search anywhere →</small></a>`;
         box.classList.add('open');
       };
       input.addEventListener('input', () => { hl = 0; render(); });

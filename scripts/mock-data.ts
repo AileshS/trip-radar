@@ -5,9 +5,11 @@
  */
 import { rmSync } from 'node:fs';
 import { join } from 'node:path';
-import { destinations, family, writeJson, upcomingMonths, DATA } from './lib.ts';
+import { destinations, family, writeJson, readJson, tracked, upcomingMonths, DATA } from './lib.ts';
 import { appendHistory } from './history.ts';
-import type { Fare, FaresFile } from '../src/lib/types.ts';
+import { writeWindows } from './windows-out.ts';
+import { buildWindows } from '../src/lib/trip.ts';
+import type { Fare, FaresFile, Holiday } from '../src/lib/types.ts';
 
 let seed = 42;
 const rand = () => ((seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296);
@@ -46,7 +48,7 @@ function main() {
       for (const d of destinations()) {
         for (const m of months) {
           const mi = Number(m.slice(5)) - 1;
-          let price = d.typicalFare * (SEASON[d.region]?.[mi] ?? 1) * (ORIGIN_FACTOR[o.code] ?? 1);
+          let price = (d.typicalFare || 450) * (SEASON[d.region]?.[mi] ?? 1) * (ORIGIN_FACTOR[o.code] ?? 1);
           price *= 0.9 + rand() * 0.2; // daily noise
           price *= 1 + Math.sin((day + d.code.charCodeAt(0)) / 9) * 0.06; // slow drift
           if (hot.has(`${o.code}-${d.code}-${m}`) && day < 4) price *= 0.58 + rand() * 0.12;
@@ -76,6 +78,16 @@ function main() {
 
   const out: FaresFile = { updatedAt: new Date().toISOString(), source: 'mock', fares: latest };
   writeJson('data/fares.json', out);
+
+  // Some routes also get a fare on the exact dates of a break / long weekend (like real cached data).
+  const windows = buildWindows(fam, readJson<Holiday[]>('data/holidays.json', []), tracked());
+  const tickets: Fare[] = [...latest];
+  for (const w of windows) {
+    for (const f of latest.filter((x) => x.month === w.start.slice(0, 7))) {
+      if (rand() < 0.4) tickets.push({ ...f, depart: w.start, ret: w.end, price: Math.round(f.price * (0.95 + rand() * 0.35)) });
+    }
+  }
+  writeWindows(tickets, latest);
   console.log(`Mock: ${latest.length} fares, ${DAYS + 1} days of history.`);
 }
 

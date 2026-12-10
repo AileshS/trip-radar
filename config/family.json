@@ -7,7 +7,7 @@
     { "code": "DFW", "name": "Dallas", "note": "DFW + Love Field", "lat": 32.78, "lon": -96.80 }
   ],
   "travelers": 4,
-  "monthsAhead": 9,
+  "monthsAhead": 12,
   "dealThreshold": 0.2,
   "stealThreshold": 0.35,
   "schoolBreaks": [

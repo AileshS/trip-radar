@@ -1,0 +1,98 @@
+---
+// One large, calm card: photo + the few facts needed to decide + the buttons to act.
+import Icon from './Icon.astro';
+import Flag from './Flag.astro';
+import Photo from './Photo.astro';
+import { destByCode, family, info } from '../lib/data';
+import { money, dateTiny, nights as nightsBetween, stops, airline } from '../lib/format';
+import { googleFlights, bookingHotels } from '../lib/links';
+
+interface Props {
+  dest: string;
+  price?: number;
+  origin?: string;
+  depart?: string;
+  ret?: string | null;
+  transfers?: number;
+  airlineCode?: string;
+  /** exact = real fare on these dates, estimate = cheapest that month */
+  match?: 'exact' | 'estimate' | 'month';
+  eyebrow?: string;
+  reasons?: string[];
+  attrs?: Record<string, string>;
+  hidden?: boolean;
+}
+const { dest, price, origin, depart, ret, transfers, airlineCode, match = 'month', eyebrow, reasons = [], attrs = {}, hidden = false } = Astro.props;
+const d = destByCode.get(dest)!;
+const inf = info(dest);
+const n = depart && ret ? nightsBetween(depart, ret) : null;
+const month = depart ? Number(depart.slice(5, 7)) : null;
+const climate = month ? inf?.climate.find((c) => c.m === month) : null;
+const originName = family.origins.find((o) => o.code === origin)?.name ?? origin;
+---
+<article class:list={['trip', { hidden }]} {...attrs}>
+  <a href={`/d/${dest.toLowerCase()}/`} class="photo trip-photo">
+    <Photo code={dest} alt={`${d.city}, ${d.country}`} />
+    <div class="over tl">
+      {d.tracked && <span class="badge deal"><Icon name="bell" size={13} /> Tracking</span>}
+    </div>
+    <div class="over bl">
+      <span class="country"><Flag emoji={d.flag} size={13} /> {d.country}</span>
+      <h3>{d.city}</h3>
+    </div>
+  </a>
+  <div class="info">
+    {eyebrow && <span class="eyebrow small">{eyebrow}</span>}
+    {price ? (
+      <div class="price-row">
+        <div>
+          <span class="big">{money(price)}</span>
+          <span class="muted"> / person round trip</span>
+        </div>
+        <span class="fam">{money(price * family.travelers)} for {family.travelers}</span>
+      </div>
+    ) : (
+      <p class="muted">No cached fare yet. Check the live price.</p>
+    )}
+    <ul class="facts">
+      {origin && depart && (
+        <li><Icon name="plane" size={17} /> From {originName}{ret && <> · {dateTiny(depart)} → {dateTiny(ret)}</>}{n ? <> · {n} nights</> : null}</li>
+      )}
+      {transfers !== undefined && <li><Icon name="route" size={17} /> {stops(transfers)}{airlineCode && <> · {airline(airlineCode)}</>}</li>}
+      {climate && <li><Icon name="sun" size={17} /> Around {climate.hi}°F highs, {climate.rainDays} rainy days</li>}
+      {reasons.map((r) => <li><Icon name="sparkle" size={17} /> {r}</li>)}
+    </ul>
+    {match === 'estimate' && <p class="note">Ballpark from the cheapest fare that month. Exact dates may cost more.</p>}
+    {match === 'exact' && <p class="note ok">Real fare found for these dates.</p>}
+    <div class="actions">
+      {origin && <a class="btn dark" href={googleFlights(origin, dest, depart, ret)} target="_blank" rel="noopener"><Icon name="plane" size={17} /> Check flights</a>}
+      <a class="btn ghost" href={bookingHotels(d.city, depart, ret)} target="_blank" rel="noopener"><Icon name="bed" size={17} /> Stays</a>
+      <a class="btn ghost" href={`/d/${dest.toLowerCase()}/`}>More <Icon name="arrow" size={16} /></a>
+    </div>
+  </div>
+</article>
+
+<style>
+  .trip { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 22px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 12px; }
+  .trip-photo { display: block; min-height: 280px; height: 100%; border-radius: 20px; }
+  .tl { top: 14px; left: 14px; }
+  .bl { left: 20px; bottom: 18px; right: 20px; }
+  .country { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; }
+  .bl h3 { font-size: 2.1rem; margin-top: 4px; text-shadow: 0 2px 14px rgba(0,0,0,.3); }
+  .info { display: flex; flex-direction: column; gap: 14px; padding: 10px 8px 8px 0; min-width: 0; }
+  .price-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; }
+  .big { font-size: 2.3rem; font-weight: 600; letter-spacing: -0.03em; }
+  .fam { background: var(--yellow); border-radius: 99px; padding: 6px 12px; font-weight: 500; font-size: .92rem; }
+  .facts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; color: var(--ink-2); }
+  .facts li { display: flex; align-items: center; gap: 10px; }
+  .facts :global(svg) { color: var(--muted); flex-shrink: 0; }
+  .note { font-size: .82rem; color: var(--muted); }
+  .note.ok { color: var(--forest-2); }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+  .actions .btn { padding: 12px 18px; }
+  @media (max-width: 760px) {
+    .trip { grid-template-columns: 1fr; }
+    .trip-photo { min-height: 220px; aspect-ratio: 16 / 10; }
+    .info { padding: 4px 6px 6px; }
+  }
+</style>

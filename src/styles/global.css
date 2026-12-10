@@ -91,6 +91,7 @@ p { margin: 0; }
 .search-results a { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; }
 .search-results a:hover, .search-results a.hl { background: var(--soft); }
 .search-results small { color: var(--muted); margin-left: auto; }
+.search-results a.track-it { border-top: 1px solid var(--line); border-radius: 0 0 12px 12px; margin-top: 4px; }
 .circle-btn {
   width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--soft);
   border: 0; cursor: pointer; flex-shrink: 0; position: relative;

@@ -1,0 +1,312 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import Flag from '../components/Flag.astro';
+import Photo from '../components/Photo.astro';
+import { tracked, windows, destByCode } from '../lib/data';
+import { money, dateTiny } from '../lib/format';
+import { flagEmoji } from '../lib/trip';
+
+const breaks = windows.filter((w) => w.kind === 'break');
+const weekends = windows.filter((w) => w.kind === 'weekend');
+
+/** Label + best price for one of a tracked place's time frames. */
+function frame(code: string, id: string) {
+  const custom = /^custom:(\d{4}-\d{2}-\d{2}):(\d{4}-\d{2}-\d{2})$/.exec(id);
+  if (id === 'long-weekends') {
+    const best = weekends
+      .map((w) => ({ w, f: w.fares.find((f) => f.dest === code) }))
+      .filter((x) => x.f)
+      .sort((a, b) => a.f!.price - b.f!.price)[0];
+    return { label: 'Long weekends', sub: best ? `best: ${best.w.name}` : '', price: best?.f?.price, href: best ? `/#${best.w.id}` : '/' };
+  }
+  const winId = custom ? `custom-${custom[1]}-${custom[2]}` : id;
+  const w = windows.find((x) => x.id === winId);
+  const f = w?.fares.find((x) => x.dest === code);
+  const label = custom ? `${dateTiny(custom[1])} – ${dateTiny(custom[2])}` : w?.name ?? id.replace(/-\d{4}$/, '').replace(/-/g, ' ');
+  return { label, sub: w && !custom ? `${dateTiny(w.start)} – ${dateTiny(w.end)}` : '', price: f?.price, href: w ? `/#${w.id}` : '/' };
+}
+const trackedCodes = tracked.map((t) => t.code);
+---
+<Layout title="Track a place" active="track" description="Track flight prices to any city for the breaks you care about.">
+  <section class="intro">
+    <h1 class="display">Track a place</h1>
+    <p class="muted">Search any city, choose when you'd go, and press Track. Prices show up on the site within about 10 minutes and keep updating every 6 hours.</p>
+  </section>
+
+  <section class="card tracker" id="tracker">
+    <!-- Step 1: search -->
+    <div class="step" id="step-search">
+      <label class="lbl" for="place-q">1. Where to?</label>
+      <div class="searchbox">
+        <Icon name="search" size={20} />
+        <input id="place-q" type="search" placeholder="City name, e.g. Nashville, Reykjavik, Banff…" autocomplete="off" />
+      </div>
+      <p class="hint muted small">Tip: for parks and small towns, search the nearest city with an airport (Banff → Calgary).</p>
+      <ul class="results" id="place-results"></ul>
+    </div>
+
+    <!-- Step 2: when -->
+    <div class="step hidden" id="step-when">
+      <div class="chosen" id="chosen"></div>
+      <span class="lbl">2. When would you go? <span class="muted">(pick any)</span></span>
+      <div class="chips frames" id="frames">
+        {breaks.map((w) => (
+          <button type="button" class="chip" data-frame={w.id} aria-pressed="false">
+            {w.name}<small>{dateTiny(w.start)} – {dateTiny(w.end)}</small>
+          </button>
+        ))}
+        {weekends.length > 0 && (
+          <button type="button" class="chip" data-frame="long-weekends" aria-pressed="false">
+            Long weekends<small>{weekends.length} coming up</small>
+          </button>
+        )}
+        <button type="button" class="chip" data-frame="custom" aria-pressed="false">Custom dates<small>pick your own</small></button>
+      </div>
+      <div class="custom hidden" id="custom">
+        <label class="field">Leave<input type="date" id="c-start" /></label>
+        <label class="field">Come back<input type="date" id="c-end" /></label>
+      </div>
+
+      <span class="lbl">3. Family code</span>
+      <div class="row wrap">
+        <input class="code" id="family-code" type="password" placeholder="Ask the family group chat" autocomplete="off" />
+        <button class="btn dark" id="track-btn"><Icon name="bell" size={18} /> Track</button>
+        <button class="btn ghost" id="cancel-btn" type="button">Cancel</button>
+      </div>
+      <p class="msg" id="msg" role="status"></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div><h2 class="h2">What we're tracking</h2><p>Tap a price to see every trip for that time frame.</p></div>
+    </div>
+    <div class="feed" id="pending"></div>
+    {tracked.length === 0 ? (
+      <p class="card muted empty" id="empty-tracked">Nothing tracked yet. Search a place above to start.</p>
+    ) : (
+      <div class="feed" data-feed data-step="5">
+        {[...tracked].reverse().map((t) => {
+          const d = destByCode.get(t.code);
+          return (
+            <article class="tracked">
+              <a href={`/d/${t.code.toLowerCase()}/`} class="photo thumb"><Photo code={t.code} alt={t.city} /></a>
+              <div class="t-body">
+                <div class="row t-top">
+                  <h3><Flag emoji={d?.flag ?? flagEmoji(t.countryCode)} size={14} /> {t.city}</h3>
+                  <span class="muted small">{t.country} · {t.code}</span>
+                  <button class="stop" data-stop={t.code} title={`Stop tracking ${t.city}`}>Stop tracking</button>
+                </div>
+                <div class="frames-out">
+                  {t.windows.map((id) => {
+                    const f = frame(t.code, id);
+                    return (
+                      <a class="fr" href={f.href}>
+                        <span><b>{f.label}</b>{f.sub && <small>{f.sub}</small>}</span>
+                        <span class="fr-price">{f.price ? money(f.price) : 'checking…'}</span>
+                      </a>
+                    );
+                  })}
+                </div>
+              </div>
+            </article>
+          );
+        })}
+        <button class="btn ghost more" data-more>Show more</button>
+      </div>
+    )}
+  </section>
+
+  <script is:inline type="application/json" id="tracked-codes" set:html={JSON.stringify(trackedCodes)}></script>
+</Layout>
+
+<style>
+  .intro { max-width: 720px; margin: 8px 0 22px; display: flex; flex-direction: column; gap: 12px; }
+  .intro .display { font-size: clamp(2.4rem, 5vw, 4rem); }
+  .tracker { border: 1px solid var(--line); max-width: 860px; padding: 24px; }
+  .step { display: flex; flex-direction: column; gap: 12px; }
+  .lbl { font-weight: 600; font-size: 1.05rem; margin-top: 6px; }
+  .searchbox { display: flex; align-items: center; gap: 10px; height: 60px; padding: 0 20px; border-radius: 99px; border: 1.5px solid var(--line); background: var(--frame); }
+  .searchbox input { border: 0; outline: 0; background: transparent; width: 100%; font-size: 1.05rem; }
+  .results { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .results :global(button) { width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 16px; border: 0; background: var(--soft); cursor: pointer; text-align: left; }
+  .results :global(button:hover) { background: var(--lime-soft); }
+  .results :global(small) { margin-left: auto; color: var(--muted); }
+  .chosen { display: flex; align-items: center; gap: 12px; font-size: 1.4rem; font-weight: 600; }
+  .chosen :global(small) { font-size: .9rem; color: var(--muted); font-weight: 400; }
+  .frames .chip { flex-direction: column; align-items: flex-start; gap: 0; border-radius: 18px; padding: 10px 16px; }
+  .frames .chip small { font-weight: 400; font-size: .76rem; opacity: .75; }
+  .custom { display: flex; gap: 12px; flex-wrap: wrap; }
+  .code { height: 52px; border-radius: 99px; border: 1.5px solid var(--line); padding: 0 20px; font-size: 1rem; min-width: 220px; flex: 1; max-width: 300px; }
+  .msg { min-height: 1.2em; font-weight: 500; }
+  .msg.err { color: var(--danger); }
+  .msg.ok { color: var(--forest-2); }
+  .feed { display: flex; flex-direction: column; gap: 14px; max-width: 860px; }
+  .more { align-self: center; }
+  .tracked, :global(.pending-card) { display: grid; grid-template-columns: 160px 1fr; gap: 18px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 12px; }
+  .thumb { display: block; border-radius: 18px; min-height: 130px; }
+  .t-body { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 4px 4px 4px 0; }
+  .t-top { flex-wrap: wrap; gap: 6px 12px; }
+  .t-top h3 { font-size: 1.4rem; display: flex; align-items: center; gap: 8px; }
+  .stop { margin-left: auto; border: 0; background: none; color: var(--muted); text-decoration: underline; cursor: pointer; font-size: .85rem; }
+  .stop:hover { color: var(--danger); }
+  .frames-out { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fr { display: flex; align-items: center; gap: 14px; background: var(--soft); border-radius: 16px; padding: 10px 14px; transition: background .15s; }
+  .fr:hover { background: var(--lime-soft); }
+  .fr small { display: block; color: var(--muted); font-size: .76rem; }
+  .fr-price { font-weight: 600; font-size: 1.1rem; }
+  :global(.pending-card) { grid-template-columns: 1fr; background: var(--lime-soft); border-color: var(--lime); }
+  @media (max-width: 600px) {
+    .tracked { grid-template-columns: 1fr; }
+    .thumb { aspect-ratio: 16 / 8; }
+    .tracker { padding: 16px; }
+  }
+</style>
+
+<script>
+  type Place = { code: string; city: string; country: string; countryCode: string; lat: number; lon: number };
+  const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+  const CODE_KEY = 'tripradar:family-code';
+  const PENDING_KEY = 'tripradar:pending';
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  const flag = (cc: string) => `<img src="https://flagcdn.com/${cc.toLowerCase()}.svg" width="22" height="16" alt="" style="border-radius:3px">`;
+
+  let chosen: Place | null = null;
+  const codeInput = $<HTMLInputElement>('family-code');
+  codeInput.value = localStorage.getItem(CODE_KEY) ?? '';
+
+  // ---- Step 1: search ----
+  const q = $<HTMLInputElement>('place-q');
+  const results = $('place-results');
+  let timer = 0;
+  q.addEventListener('input', () => {
+    clearTimeout(timer);
+    timer = window.setTimeout(search, 250);
+  });
+  async function search() {
+    const term = q.value.trim();
+    if (term.length < 2) { results.innerHTML = ''; return; }
+    results.innerHTML = '<li class="muted small">Searching…</li>';
+    try {
+      const res = await fetch(`/api/places?q=${encodeURIComponent(term)}`);
+      const list = (await res.json()) as Place[] | { error: string };
+      if (!Array.isArray(list)) throw new Error(list.error);
+      results.innerHTML = list.length
+        ? list.map((p, i) => `<li><button type="button" data-i="${i}">${flag(p.countryCode)} <b>${esc(p.city)}</b> ${esc(p.country)} <small>${p.code}</small></button></li>`).join('')
+        : '<li class="muted small">No cities with airports match. Try the nearest bigger city.</li>';
+      results.querySelectorAll<HTMLButtonElement>('button[data-i]').forEach((b) => b.addEventListener('click', () => choose(list[Number(b.dataset.i)])));
+    } catch {
+      results.innerHTML = '<li class="msg err">Search isn\'t working right now. Try again in a minute.</li>';
+    }
+  }
+
+  // ---- Step 2: when ----
+  const frames = new Set<string>();
+  function choose(p: Place) {
+    chosen = p;
+    $('chosen').innerHTML = `${flag(p.countryCode)} ${esc(p.city)} <small>${esc(p.country)} · ${p.code}</small>`;
+    $('step-search').classList.add('hidden');
+    $('step-when').classList.remove('hidden');
+    $('msg').textContent = '';
+    const preset = new URLSearchParams(location.search).get('window');
+    if (preset && document.querySelector(`[data-frame="${preset}"]`)) toggle(preset, true);
+  }
+  function toggle(id: string, on?: boolean) {
+    const isOn = on ?? !frames.has(id);
+    isOn ? frames.add(id) : frames.delete(id);
+    document.querySelector(`[data-frame="${id}"]`)?.setAttribute('aria-pressed', String(isOn));
+    $('custom').classList.toggle('hidden', !frames.has('custom'));
+  }
+  document.querySelectorAll<HTMLButtonElement>('[data-frame]').forEach((b) => b.addEventListener('click', () => toggle(b.dataset.frame!)));
+  $('cancel-btn').addEventListener('click', reset);
+  function reset() {
+    chosen = null;
+    frames.clear();
+    document.querySelectorAll('[data-frame]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    $('custom').classList.add('hidden');
+    $('step-when').classList.add('hidden');
+    $('step-search').classList.remove('hidden');
+    q.value = '';
+    results.innerHTML = '';
+  }
+
+  // ---- Step 3: track ----
+  const msg = (text: string, kind: 'ok' | 'err' | '' = '') => { const m = $('msg'); m.textContent = text; m.className = `msg ${kind}`; };
+  $('track-btn').addEventListener('click', async () => {
+    if (!chosen) return;
+    const windows = [...frames].filter((f) => f !== 'custom');
+    if (frames.has('custom')) {
+      const s = $<HTMLInputElement>('c-start').value, e = $<HTMLInputElement>('c-end').value;
+      if (!s || !e || e <= s) return msg('Pick both custom dates (coming back after leaving).', 'err');
+      windows.push(`custom:${s}:${e}`);
+    }
+    if (!windows.length) return msg('Pick at least one time frame.', 'err');
+    const familyCode = codeInput.value.trim();
+    if (!familyCode) return msg('Enter the family code.', 'err');
+    const btn = $<HTMLButtonElement>('track-btn');
+    btn.disabled = true;
+    msg('Saving…');
+    try {
+      const res = await fetch('/api/track', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'add', familyCode, place: { ...chosen, windows } }),
+      });
+      const j = await res.json();
+      if (!res.ok) throw new Error(j.error || 'Something went wrong.');
+      localStorage.setItem(CODE_KEY, familyCode);
+      const pending = JSON.parse(localStorage.getItem(PENDING_KEY) || '[]');
+      pending.push({ ...chosen, at: Date.now() });
+      localStorage.setItem(PENDING_KEY, JSON.stringify(pending));
+      reset();
+      msg('');
+      renderPending();
+      $('pending').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } catch (e) {
+      msg((e as Error).message, 'err');
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  // ---- Just-added places (shown until the rebuilt site includes them) ----
+  const live: string[] = JSON.parse($('tracked-codes').textContent || '[]');
+  function renderPending() {
+    const hour = 3600e3;
+    const pending = (JSON.parse(localStorage.getItem(PENDING_KEY) || '[]') as (Place & { at: number })[])
+      .filter((p) => !live.includes(p.code) && Date.now() - p.at < 6 * hour);
+    localStorage.setItem(PENDING_KEY, JSON.stringify(pending));
+    $('pending').innerHTML = pending
+      .map((p) => `<div class="pending-card"><div><b>${flag(p.countryCode)} ${esc(p.city)}</b> is being added. Prices usually show up in about 10 minutes. Refresh then.</div></div>`)
+      .join('');
+    if (pending.length) document.getElementById('empty-tracked')?.classList.add('hidden');
+  }
+  renderPending();
+
+  // ---- Stop tracking ----
+  document.querySelectorAll<HTMLButtonElement>('[data-stop]').forEach((b) =>
+    b.addEventListener('click', async () => {
+      const code = b.dataset.stop!;
+      let familyCode = codeInput.value.trim() || localStorage.getItem(CODE_KEY) || '';
+      if (!familyCode) familyCode = prompt('Family code?')?.trim() ?? '';
+      if (!familyCode || !confirm('Stop tracking this place?')) return;
+      b.textContent = 'Removing…';
+      const res = await fetch('/api/track', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'remove', familyCode, place: { code } }) });
+      const j = await res.json().catch(() => ({}));
+      if (res.ok) {
+        localStorage.setItem(CODE_KEY, familyCode);
+        b.closest('article')!.style.opacity = '.4';
+        b.textContent = 'Removed (updates in a few minutes)';
+        b.disabled = true;
+      } else {
+        b.textContent = 'Stop tracking';
+        alert(j.error || 'Could not remove it.');
+      }
+    }),
+  );
+
+  // Arrived from the top search bar ("Track …")
+  const pre = new URLSearchParams(location.search).get('q');
+  if (pre) { q.value = pre; search(); }
+</script>

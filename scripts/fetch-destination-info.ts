@@ -189,11 +189,14 @@ async function holidays() {
 }
 
 async function main() {
-  const only = process.argv[2]?.toUpperCase();
+  const arg = process.argv[2];
+  const missingOnly = arg === '--missing';
+  const only = missingOnly ? undefined : arg?.toUpperCase();
   for (const d of destinations()) {
     if (only && d.code !== only) continue;
     const path = `data/destinations/${d.code}.json`;
     const prev = readJson<DestInfo | null>(path, null);
+    if (missingOnly && prev) continue;
     const info: DestInfo = {
       code: d.code,
       image: prev?.image ?? null,

@@ -4,10 +4,13 @@ on:
   schedule:
     - cron: '17 */6 * * *'   # flight prices every 6 hours
     - cron: '41 9 * * 1'     # destination photos, sights, weather, holidays: Mondays
+  push:
+    branches: [main]
+    paths: ['config/**']     # someone tracked a place / edited config -> fetch right away
   workflow_dispatch:
     inputs:
       info:
-        description: 'Also refresh destination info (photos, sights, weather)'
+        description: 'Also refresh ALL destination info (photos, sights, weather) - slow'
         type: boolean
         default: false
 
@@ -21,7 +24,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 
@@ -32,9 +35,13 @@ jobs:
 
       - run: npm ci
 
-      - name: Refresh destination info
+      - name: Refresh all destination info (weekly)
         if: github.event.schedule == '41 9 * * 1' || inputs.info
         run: npm run fetch:info
+
+      - name: Add info for newly tracked places
+        if: github.event.schedule != '41 9 * * 1' && !inputs.info
+        run: npm run fetch:info -- --missing
 
       - name: Fetch flight prices
         if: github.event.schedule != '41 9 * * 1'
@@ -55,7 +62,12 @@ jobs:
           git add data
           if git diff --cached --quiet; then
             echo "No changes."
-          else
-            git commit -m "data: update $(date -u +'%Y-%m-%d %H:%M') UTC"
-            git push
+            exit 0
           fi
+          git commit -m "data: update $(date -u +'%Y-%m-%d %H:%M') UTC"
+          # Someone may have tracked a place while this ran.
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin main && git push && exit 0
+            sleep 5
+          done
+          exit 1

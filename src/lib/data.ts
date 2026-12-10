@@ -1,7 +1,8 @@
 import destinationsJson from '../../config/destinations.json';
 import familyJson from '../../config/family.json';
-import watchlistJson from '../../config/watchlist.json';
-import type { Destination, DealsFile, DestInfo, FamilyConfig, HistoryFile, InsightsFile, RecommendationsFile, Holiday, Deal } from './types';
+import trackedJson from '../../config/tracked.json';
+import { mergeDestinations } from './trip';
+import type { Destination, DealsFile, DestInfo, FamilyConfig, HistoryFile, InsightsFile, RecommendationsFile, Holiday, Deal, TrackedPlace, WindowsFile } from './types';
 
 const dataFiles = import.meta.glob<{ default: unknown }>('../../data/*.json', { eager: true });
 const infoFiles = import.meta.glob<{ default: DestInfo }>('../../data/destinations/*.json', { eager: true });
@@ -11,9 +12,10 @@ function data<T>(name: string, fallback: T): T {
   return (dataFiles[`../../data/${name}.json`]?.default as T) ?? fallback;
 }
 
-export const destinations = destinationsJson as Destination[];
+export const tracked = trackedJson as TrackedPlace[];
+export const curated = destinationsJson as Destination[];
+export const destinations = mergeDestinations(curated, tracked);
 export const family = familyJson as FamilyConfig;
-export const watchlist = watchlistJson as { origin: string; dest: string; addedBy: string; note: string }[];
 export const destByCode = new Map(destinations.map((d) => [d.code, d]));
 
 export const dealsFile = data<DealsFile>('deals', { updatedAt: '', source: 'mock', deals: [] });
@@ -21,6 +23,7 @@ export const deals = dealsFile.deals;
 export const insights = data<InsightsFile>('insights', { updatedAt: '', destinations: {} }).destinations;
 export const recommendations = data<RecommendationsFile>('recommendations', { updatedAt: '', months: [], longWeekends: [] });
 export const holidays = data<Holiday[]>('holidays', []);
+export const windows = data<WindowsFile>('windows', { updatedAt: '', windows: [] }).windows;
 export const isSample = dealsFile.source === 'mock';
 
 export function info(code: string): DestInfo | null {

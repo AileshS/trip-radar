@@ -13,6 +13,48 @@ export interface Destination {
   blurb: string;
   /** Optional hand-picked hero photo URL (overrides Wikipedia). */
   image?: string;
+  /** True for places added from the Track page (not in the curated list). */
+  tracked?: boolean;
+}
+
+/** A place the family asked to track, saved by the Track page into config/tracked.json. */
+export interface TrackedPlace {
+  code: string; // IATA city/airport code
+  city: string;
+  country: string;
+  countryCode: string; // ISO-2
+  lat: number;
+  lon: number;
+  /** Window ids ("spring-break-2027", "long-weekends") or "custom:YYYY-MM-DD:YYYY-MM-DD". */
+  windows: string[];
+  addedAt: string;
+}
+
+/** A trip time frame: a school break, a long weekend, or a custom range someone tracked. */
+export interface TripWindow {
+  id: string;
+  name: string;
+  kind: 'break' | 'weekend' | 'custom';
+  start: string; // YYYY-MM-DD (first day away)
+  end: string; // YYYY-MM-DD (day back)
+}
+
+/** Best flight found for one destination in one window. */
+export interface WindowFare {
+  dest: string;
+  origin: string;
+  price: number;
+  depart: string;
+  ret: string;
+  airline: string;
+  transfers: number;
+  /** "exact" = a cached fare on these dates; "estimate" = cheapest that month, dates may differ. */
+  match: 'exact' | 'estimate';
+}
+
+export interface WindowsFile {
+  updatedAt: string;
+  windows: (TripWindow & { fares: WindowFare[] })[];
 }
 
 export interface Origin {

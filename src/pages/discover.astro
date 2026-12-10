@@ -1,0 +1,80 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TripCard from '../components/TripCard.astro';
+import { deals, curated, insights, recommendations, tracked } from '../lib/data';
+import { pct, monthLong } from '../lib/format';
+
+// 1. Cheap right now: biggest drop vs normal, one per place.
+const seen = new Set<string>();
+const cheap = deals
+  .filter((d) => d.tier === 'deal' || d.tier === 'steal')
+  .filter((d) => (seen.has(d.dest) ? false : (seen.add(d.dest), true)));
+
+// 2. New places: everything we haven't tracked, in an order that changes each week.
+const week = Math.floor(Date.now() / (7 * 864e5));
+const trackedCodes = new Set(tracked.map((t) => t.code));
+const fresh = curated
+  .filter((d) => !trackedCodes.has(d.code))
+  .map((d, i) => ({ d, k: ((i + 1) * 7919 + week * 104729) % 997 }))
+  .sort((a, b) => a.k - b.k)
+  .map((x) => x.d);
+
+// 3. Recommended: best picks for the next three months.
+const recs = recommendations.months.slice(0, 3).flatMap((m) => m.picks.slice(0, 4).map((p) => ({ ...p, label: m.label })));
+const tabs = [
+  { id: 'cheap', label: 'Cheap right now', blurb: 'Fares that dropped well below their normal price.' },
+  { id: 'new', label: 'New places', blurb: "Somewhere we haven't thought about. A different mix every week." },
+  { id: 'recommended', label: 'Recommended', blurb: 'Good price and good weather in the next few months.' },
+];
+---
+<Layout title="Discover" active="discover" description="Cheap fares, new places and recommended trips.">
+  <section class="intro">
+    <h1 class="display">Discover</h1>
+    <p class="muted">Not sure where to go? Browse one idea at a time.</p>
+  </section>
+
+  <div class="tabs" role="tablist">
+    {tabs.map((t, i) => <button class="chip" role="tab" data-tab={t.id} aria-pressed={i === 0 ? 'true' : 'false'}>{t.label}</button>)}
+  </div>
+
+  {tabs.map((t, i) => (
+    <section class:list={{ hidden: i !== 0 }} data-tabpanel={t.id} role="tabpanel">
+      <p class="muted blurb">{t.blurb}</p>
+      <div class="feed" data-feed data-step="3">
+        {t.id === 'cheap' && cheap.map((x) => (
+          <TripCard dest={x.dest} price={x.price} origin={x.origin} depart={x.depart} ret={x.ret} transfers={x.transfers} airlineCode={x.airline}
+            eyebrow={`${pct(x.pctBelow)} below normal · ${monthLong(x.month)}`} />
+        ))}
+        {t.id === 'new' && fresh.map((d) => {
+          const b = insights[d.code]?.best;
+          return <TripCard dest={d.code} price={b?.price} origin={b?.origin} depart={b?.depart} ret={b?.ret} transfers={b?.transfers}
+            eyebrow={d.region} reasons={[d.blurb]} />;
+        })}
+        {t.id === 'recommended' && recs.map((p) => (
+          <TripCard dest={p.dest} price={p.price} origin={p.origin} depart={p.depart} ret={p.ret}
+            eyebrow={`Good pick for ${p.label}`} reasons={p.reasons.filter((r) => !r.startsWith('~')).slice(0, 2)} />
+        ))}
+        {t.id === 'cheap' && cheap.length === 0 && <p class="card muted">No big price drops right now. Check back after the next update.</p>}
+        <button class="btn ghost more" data-more>Show more</button>
+      </div>
+    </section>
+  ))}
+</Layout>
+
+<style>
+  .intro { max-width: 720px; margin: 8px 0 22px; display: flex; flex-direction: column; gap: 12px; }
+  .intro .display { font-size: clamp(2.4rem, 5vw, 4rem); }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .blurb { margin-bottom: 16px; }
+  .feed { display: flex; flex-direction: column; gap: 18px; max-width: 980px; }
+  .more { align-self: center; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach((b) =>
+    b.addEventListener('click', () => {
+      document.querySelectorAll('[data-tab]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      document.querySelectorAll<HTMLElement>('[data-tabpanel]').forEach((p) => p.classList.toggle('hidden', p.dataset.tabpanel !== b.dataset.tab));
+    }),
+  );
+</script>

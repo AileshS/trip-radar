@@ -1,7 +1,8 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import type { Destination, FamilyConfig } from '../src/lib/types.ts';
+import type { Destination, FamilyConfig, TrackedPlace } from '../src/lib/types.ts';
+import { mergeDestinations } from '../src/lib/trip.ts';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const DATA = join(ROOT, 'data');
@@ -13,7 +14,7 @@ export function readJson<T>(path: string, fallback?: T): T {
     if (fallback !== undefined) return fallback;
     throw new Error(`Missing file: ${full}`);
   }
-  return JSON.parse(readFileSync(full, 'utf8')) as T;
+  return JSON.parse(readFileSync(full, 'utf8').replace(/^﻿/, '')) as T; // tolerate Windows BOM
 }
 
 export function writeJson(path: string, value: unknown, pretty = true) {
@@ -22,7 +23,9 @@ export function writeJson(path: string, value: unknown, pretty = true) {
   writeFileSync(full, JSON.stringify(value, null, pretty ? 2 : 0) + '\n');
 }
 
-export const destinations = () => readJson<Destination[]>('config/destinations.json');
+export const tracked = () => readJson<TrackedPlace[]>('config/tracked.json', []);
+/** Curated destinations + places the family tracked from the site. */
+export const destinations = () => mergeDestinations(readJson<Destination[]>('config/destinations.json'), tracked());
 export const family = () => readJson<FamilyConfig>('config/family.json');
 
 export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));

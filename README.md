@@ -12,12 +12,10 @@ GitHub Actions (every 6h) → scripts/*.ts → data/*.json (committed) → Cloud
 
 | Page | What it does |
 |---|---|
-| **Home** | Top deal, top pick for the month, ticket cards, long weekends, cheap getaways, family watchlist |
-| **Deals** | Every tracked fare with filters (airport, month, trip type, region, max price) |
-| **Where to go** | Destinations ranked for each month by price vs. normal, weather, and school breaks |
-| **When to go** | Price heat map (destination × month), long weekends, school breaks |
-| **Destination** | Cheapest fare per airport, price by month, price history, weather, things to do, hotel/tour links, trip cost calculator |
-| **Saved** | Starred places (kept in each person's browser) and the shared family watchlist |
+| **Trips** (home) | Pick a school break or long weekend and see the cheapest trips for those dates, one card at a time |
+| **Discover** | Three tabs: cheap right now, new places, recommended |
+| **Track** | Search any city, pick breaks / long weekends / custom dates, press Track. It's saved to `config/tracked.json` and priced on the next run |
+| **Destination** | Prices by airport and month, price history, weather, things to do, hotel links, cost calculator |
 
 A fare is a **Deal** when it's ≥20% below that route's typical price for that month, and a **Steal** at ≥35%. "Typical" is the median of our own tracked history. Until a route has 5 days of history, it uses `typicalFare` from `config/destinations.json`.
 
@@ -52,11 +50,23 @@ You'll get a `https://trip-radar.pages.dev` link to share with the family. Every
 
 *(Vercel works too: import the repo, and it detects Astro.)*
 
+### 4. Turn on the Track button (about 5 minutes)
+The Track page saves places by committing to `config/tracked.json` in your repo, so Vercel needs permission to write that one file.
+
+1. GitHub → Settings → Developer settings → **Fine-grained tokens** → Generate new token. Repository access: **only** `trip-radar`. Permissions: **Contents → Read and write**. Copy the token.
+2. Vercel → your project → Settings → **Environment Variables**, add:
+   - `GITHUB_TOKEN` = the token
+   - `GITHUB_REPO` = `AileshS/trip-radar`
+   - `FAMILY_CODE` = any passcode you share with the family (stops strangers editing the list)
+3. Vercel → Deployments → **Redeploy** the latest one.
+
+After someone presses Track, GitHub Actions starts within a minute and prices appear on the site in about 10 minutes.
+
 ## Customizing
 
 - **Destinations:** `config/destinations.json`. Add a city with its airport/city code, coordinates, a `typicalFare` guess and `hotelPerNight`, then run *Update travel data* with "refresh destination info" checked.
 - **Home airports, family size, deal thresholds, school breaks:** `config/family.json`
-- **Family watchlist:** `config/watchlist.json` (editable right on github.com)
+- **Tracked places:** use the Track page, or edit `config/tracked.json` on github.com
 
 ## Running locally
 

@@ -54,7 +54,7 @@ const trend = best?.trend7d ?? null;
       </div>
     </div>
     <div class="over b-actions">
-      <button class="fav" data-fav={code} aria-pressed="false" aria-label={`Save ${d.city}`}><Icon name="star" size={24} /></button>
+      <a class="btn white" href={`/track/?q=${encodeURIComponent(d.city)}`}><Icon name="bell" size={18} /> {d.tracked ? 'Tracking' : 'Track'}</a>
     </div>
   </section>
 
@@ -183,7 +183,7 @@ const trend = best?.trend7d ?? null;
     <section class="section">
       <div class="section-head">
         <div><h2 class="h2">Cheapest dates found</h2><p>Prices checked {ago(dealsFile.updatedAt)}. Use the arrow to check the live price.</p></div>
-        <a class="link-more" href={`/deals/?all=1&region=${encodeURIComponent(d.region)}`}>All {d.region} fares <Icon name="arrow" size={16} /></a>
+        
       </div>
       <div class="grid g3">{upcoming.map((x) => <TicketCard deal={x} />)}</div>
     </section>
