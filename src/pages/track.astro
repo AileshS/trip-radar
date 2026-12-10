@@ -31,7 +31,7 @@ const trackedCodes = tracked.map((t) => t.code);
 <Layout title="Track a place" active="track" description="Track flight prices to any city for the breaks you care about.">
   <section class="intro">
     <h1 class="display">Track a place</h1>
-    <p class="muted">Search any city, choose when you'd go, and press Track. Prices show up on the site within about 10 minutes and keep updating every 6 hours.</p>
+    <p class="muted">Search any city, choose when you'd go, and press Track. Prices show up after the next data update.</p>
   </section>
 
   <section class="card tracker" id="tracker">
@@ -278,7 +278,7 @@ const trackedCodes = tracked.map((t) => t.code);
       .filter((p) => !live.includes(p.code) && Date.now() - p.at < 6 * hour);
     localStorage.setItem(PENDING_KEY, JSON.stringify(pending));
     $('pending').innerHTML = pending
-      .map((p) => `<div class="pending-card"><div><b>${flag(p.countryCode)} ${esc(p.city)}</b> is being added. Prices usually show up in about 10 minutes. Refresh then.</div></div>`)
+      .map((p) => `<div class="pending-card"><div><b>${flag(p.countryCode)} ${esc(p.city)}</b> is saved. Prices show up after the next data update.</div></div>`)
       .join('');
     if (pending.length) document.getElementById('empty-tracked')?.classList.add('hidden');
   }
@@ -297,7 +297,7 @@ const trackedCodes = tracked.map((t) => t.code);
       if (res.ok) {
         localStorage.setItem(CODE_KEY, familyCode);
         b.closest('article')!.style.opacity = '.4';
-        b.textContent = 'Removed (updates in a few minutes)';
+        b.textContent = 'Removed (shows after the site rebuilds)';
         b.disabled = true;
       } else {
         b.textContent = 'Stop tracking';

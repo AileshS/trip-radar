@@ -1,12 +1,7 @@
 name: Update travel data
 
+# Manual only: Actions tab -> Update travel data -> Run workflow.
 on:
-  schedule:
-    - cron: '17 */6 * * *'   # flight prices every 6 hours
-    - cron: '41 9 * * 1'     # destination photos, sights, weather, holidays: Mondays
-  push:
-    branches: [main]
-    paths: ['config/**']     # someone tracked a place / edited config -> fetch right away
   workflow_dispatch:
     inputs:
       info:
@@ -35,13 +30,12 @@ jobs:
 
       - run: npm ci
 
-      - name: Refresh all destination info (weekly)
-        if: github.event.schedule == '41 9 * * 1' || inputs.info
+      - name: Refresh all destination info
+        if: inputs.info
         run: npm run fetch:info
 
       # Prices first so a newly tracked place gets them fast; its photo/weather follow below.
       - name: Fetch flight prices
-        if: github.event.schedule != '41 9 * * 1'
         env:
           TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
         run: npm run fetch:flights
@@ -53,12 +47,14 @@ jobs:
         run: npm run build
 
       - name: Commit prices
-        run: bash .github/commit-data.sh "data: update"
+        run: |
+          bash .github/commit-data.sh "data: update"
 
       - name: Add photos & weather for newly tracked places
-        if: github.event.schedule != '41 9 * * 1' && !inputs.info
+        if: ${{ !inputs.info }}
         run: npm run fetch:info -- --missing && npm run recommend && npm run build
 
       - name: Commit photos & weather
-        if: github.event.schedule != '41 9 * * 1' && !inputs.info
-        run: bash .github/commit-data.sh "data: info for new places"
+        if: ${{ !inputs.info }}
+        run: |
+          bash .github/commit-data.sh "data: info for new places"

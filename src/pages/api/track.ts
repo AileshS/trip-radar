@@ -1,6 +1,6 @@
 /**
  * POST /api/track  - add, update or remove a tracked place in config/tracked.json on GitHub.
- * The commit triggers the GitHub Action, which fetches prices for it within a few minutes.
+ * Prices are fetched the next time someone runs the "Update travel data" GitHub Action.
  *
  * Vercel environment variables:
  *   FAMILY_CODE   passcode family members type once on the Track page
