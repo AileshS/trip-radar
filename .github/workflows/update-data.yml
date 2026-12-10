@@ -39,10 +39,7 @@ jobs:
         if: github.event.schedule == '41 9 * * 1' || inputs.info
         run: npm run fetch:info
 
-      - name: Add info for newly tracked places
-        if: github.event.schedule != '41 9 * * 1' && !inputs.info
-        run: npm run fetch:info -- --missing
-
+      # Prices first so a newly tracked place gets them fast; its photo/weather follow below.
       - name: Fetch flight prices
         if: github.event.schedule != '41 9 * * 1'
         env:
@@ -55,19 +52,13 @@ jobs:
       - name: Make sure the site still builds
         run: npm run build
 
-      - name: Commit data
-        run: |
-          git config user.name "trip-radar-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data
-          if git diff --cached --quiet; then
-            echo "No changes."
-            exit 0
-          fi
-          git commit -m "data: update $(date -u +'%Y-%m-%d %H:%M') UTC"
-          # Someone may have tracked a place while this ran.
-          for i in 1 2 3; do
-            git pull --rebase -X theirs origin main && git push && exit 0
-            sleep 5
-          done
-          exit 1
+      - name: Commit prices
+        run: bash .github/commit-data.sh "data: update"
+
+      - name: Add photos & weather for newly tracked places
+        if: github.event.schedule != '41 9 * * 1' && !inputs.info
+        run: npm run fetch:info -- --missing && npm run recommend && npm run build
+
+      - name: Commit photos & weather
+        if: github.event.schedule != '41 9 * * 1' && !inputs.info
+        run: bash .github/commit-data.sh "data: info for new places"
