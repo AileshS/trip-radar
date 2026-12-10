@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T22:21:41.405Z",
+  "updatedAt": "2026-12-10T23:01:37.284Z",
   "source": "travelpayouts",
   "fares": [
     {
@@ -708,6 +708,17 @@
     },
     {
       "origin": "HOU",
+      "dest": "NYC",
+      "month": "2027-10",
+      "depart": "2027-10-29",
+      "ret": "2027-11-08",
+      "price": 492,
+      "airline": "UA",
+      "transfers": 0,
+      "durationMin": 204
+    },
+    {
+      "origin": "HOU",
       "dest": "SEA",
       "month": "2026-12",
       "depart": "2026-12-31",
@@ -806,6 +817,17 @@
       "durationMin": 1170
     },
     {
+      "origin": "HOU",
+      "dest": "TYO",
+      "month": "2027-11",
+      "depart": "2027-11-10",
+      "ret": "2027-11-30",
+      "price": 757,
+      "airline": "BR",
+      "transfers": 1,
+      "durationMin": 1195
+    },
+    {
       "origin": "DFW",
       "dest": "CUN",
       "month": "2026-12",
@@ -820,12 +842,12 @@
       "origin": "DFW",
       "dest": "CUN",
       "month": "2027-01",
-      "depart": "2027-01-28",
-      "ret": "2027-02-01",
-      "price": 228,
-      "airline": "F9",
-      "transfers": 0,
-      "durationMin": 180
+      "depart": "2027-01-21",
+      "ret": "2027-01-28",
+      "price": 303,
+      "airline": "VB",
+      "transfers": 1,
+      "durationMin": 250
     },
     {
       "origin": "DFW",
@@ -899,10 +921,10 @@
       "month": "2027-04",
       "depart": "2027-04-15",
       "ret": "2027-04-18",
-      "price": 325,
-      "airline": "WN",
-      "transfers": 2,
-      "durationMin": 380
+      "price": 662,
+      "airline": "AA",
+      "transfers": 1,
+      "durationMin": 335
     },
     {
       "origin": "DFW",
@@ -920,11 +942,11 @@
       "dest": "PUJ",
       "month": "2027-02",
       "depart": "2027-02-12",
-      "ret": "2027-02-20",
-      "price": 335,
-      "airline": "AV",
-      "transfers": 1,
-      "durationMin": 495
+      "ret": "2027-02-19",
+      "price": 388,
+      "airline": "F9",
+      "transfers": 2,
+      "durationMin": 341
     },
     {
       "origin": "DFW",
@@ -943,10 +965,10 @@
       "month": "2027-01",
       "depart": "2027-01-12",
       "ret": "2027-01-19",
-      "price": 176,
+      "price": 178,
       "airline": "F9",
       "transfers": 1,
-      "durationMin": 339
+      "durationMin": 442
     },
     {
       "origin": "DFW",
@@ -996,12 +1018,12 @@
       "origin": "DFW",
       "dest": "HNL",
       "month": "2027-02",
-      "depart": "2027-02-18",
-      "ret": "2027-02-22",
-      "price": 239,
+      "depart": "2027-02-25",
+      "ret": "2027-03-01",
+      "price": 387,
       "airline": "AS",
       "transfers": 1,
-      "durationMin": 575
+      "durationMin": 655
     },
     {
       "origin": "DFW",
@@ -1042,7 +1064,7 @@
       "month": "2027-02",
       "depart": "2027-02-01",
       "ret": "2027-02-04",
-      "price": 68,
+      "price": 59,
       "airline": "F9",
       "transfers": 0,
       "durationMin": 161
@@ -1057,6 +1079,17 @@
       "airline": "F9",
       "transfers": 0,
       "durationMin": 169
+    },
+    {
+      "origin": "DFW",
+      "dest": "MCO",
+      "month": "2027-10",
+      "depart": "2027-10-01",
+      "ret": "2027-10-04",
+      "price": 486,
+      "airline": "AA",
+      "transfers": 0,
+      "durationMin": 161
     },
     {
       "origin": "DFW",
@@ -1075,7 +1108,7 @@
       "month": "2027-01",
       "depart": "2027-01-16",
       "ret": "2027-01-20",
-      "price": 61,
+      "price": 68,
       "airline": "F9",
       "transfers": 0,
       "durationMin": 175
@@ -1119,7 +1152,7 @@
       "month": "2027-01",
       "depart": "2027-01-30",
       "ret": "2027-02-06",
-      "price": 27,
+      "price": 26,
       "airline": "F9",
       "transfers": 0,
       "durationMin": 191
@@ -1218,10 +1251,10 @@
       "month": "2027-02",
       "depart": "2027-02-03",
       "ret": "2027-02-06",
-      "price": 38,
+      "price": 30,
       "airline": "F9",
       "transfers": 0,
-      "durationMin": 140
+      "durationMin": 135
     },
     {
       "origin": "DFW",
@@ -1277,6 +1310,17 @@
       "airline": "F9",
       "transfers": 0,
       "durationMin": 226
+    },
+    {
+      "origin": "DFW",
+      "dest": "NYC",
+      "month": "2027-10",
+      "depart": "2027-10-22",
+      "ret": "2027-10-26",
+      "price": 523,
+      "airline": "AA",
+      "transfers": 0,
+      "durationMin": 213
     },
     {
       "origin": "DFW",

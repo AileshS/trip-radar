@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T22:21:41.405Z",
+  "updatedAt": "2026-12-10T23:01:37.284Z",
   "months": [
     {
       "month": "2026-12",
@@ -155,7 +155,7 @@
         {
           "dest": "LAS",
           "score": 98,
-          "price": 27,
+          "price": 26,
           "origin": "DFW",
           "depart": "2027-01-30",
           "ret": "2027-02-06",
@@ -169,7 +169,7 @@
         {
           "dest": "SJU",
           "score": 96,
-          "price": 176,
+          "price": 178,
           "origin": "DFW",
           "depart": "2027-01-12",
           "ret": "2027-01-19",
@@ -177,20 +177,6 @@
           "reasons": [
             "59% below typical from DFW",
             "Great weather: ~82°F highs, 12 rainy days",
-            "Fits Winter Break"
-          ]
-        },
-        {
-          "dest": "CUN",
-          "score": 94,
-          "price": 228,
-          "origin": "DFW",
-          "depart": "2027-01-28",
-          "ret": "2027-02-01",
-          "tier": "steal",
-          "reasons": [
-            "40% below typical from DFW",
-            "Great weather: ~80°F highs, 14 rainy days",
             "Fits Winter Break"
           ]
         },
@@ -235,6 +221,20 @@
             "~38°F highs",
             "Fits Winter Break"
           ]
+        },
+        {
+          "dest": "CUN",
+          "score": 85,
+          "price": 303,
+          "origin": "DFW",
+          "depart": "2027-01-21",
+          "ret": "2027-01-28",
+          "tier": "deal",
+          "reasons": [
+            "20% below typical from DFW",
+            "Great weather: ~80°F highs, 14 rainy days",
+            "Fits Winter Break"
+          ]
         }
       ]
     },
@@ -246,26 +246,26 @@
         {
           "dest": "HNL",
           "score": 91,
-          "price": 239,
+          "price": 387,
           "origin": "DFW",
-          "depart": "2027-02-18",
-          "ret": "2027-02-22",
+          "depart": "2027-02-25",
+          "ret": "2027-03-01",
           "tier": "steal",
           "reasons": [
-            "65% below typical from DFW",
+            "44% below typical from DFW",
             "Great weather: ~78°F highs, 7 rainy days"
           ]
         },
         {
           "dest": "MCO",
           "score": 91,
-          "price": 68,
+          "price": 59,
           "origin": "DFW",
           "depart": "2027-02-01",
           "ret": "2027-02-04",
           "tier": "steal",
           "reasons": [
-            "74% below typical from DFW",
+            "77% below typical from DFW",
             "Great weather: ~75°F highs, 8 rainy days"
           ]
         },
@@ -298,13 +298,13 @@
         {
           "dest": "DEN",
           "score": 82,
-          "price": 38,
+          "price": 30,
           "origin": "DFW",
           "depart": "2027-02-03",
           "ret": "2027-02-06",
           "tier": "steal",
           "reasons": [
-            "84% below typical from DFW",
+            "88% below typical from DFW",
             "~42°F highs"
           ]
         },
@@ -322,19 +322,6 @@
           ]
         },
         {
-          "dest": "PUJ",
-          "score": 79,
-          "price": 335,
-          "origin": "DFW",
-          "depart": "2027-02-12",
-          "ret": "2027-02-20",
-          "tier": "steal",
-          "reasons": [
-            "38% below typical from DFW",
-            "~81°F highs"
-          ]
-        },
-        {
           "dest": "CUN",
           "score": 77,
           "price": 307,
@@ -345,6 +332,19 @@
           "reasons": [
             "19% below typical from HOU",
             "Great weather: ~81°F highs, 12 rainy days"
+          ]
+        },
+        {
+          "dest": "PVR",
+          "score": 77,
+          "price": 347,
+          "origin": "HOU",
+          "depart": "2027-02-18",
+          "ret": "2027-02-22",
+          "tier": "normal",
+          "reasons": [
+            "13% below typical from HOU",
+            "Great weather: ~79°F highs, 1 rainy days"
           ]
         }
       ]
@@ -512,19 +512,6 @@
           ]
         },
         {
-          "dest": "MBJ",
-          "score": 78,
-          "price": 325,
-          "origin": "DFW",
-          "depart": "2027-04-15",
-          "ret": "2027-04-18",
-          "tier": "steal",
-          "reasons": [
-            "38% below typical from DFW",
-            "~86°F highs"
-          ]
-        },
-        {
           "dest": "DEN",
           "score": 74,
           "price": 217,
@@ -573,6 +560,19 @@
           "reasons": [
             "Pricier than usual (+11%)",
             "Great weather: ~61°F highs, 11 rainy days"
+          ]
+        },
+        {
+          "dest": "BCN",
+          "score": 54,
+          "price": 758,
+          "origin": "DFW",
+          "depart": "2027-04-12",
+          "ret": "2027-04-23",
+          "tier": "normal",
+          "reasons": [
+            "13% below typical from DFW",
+            "Weather risk: ~65°F highs, 7 rainy days"
           ]
         }
       ]
@@ -799,6 +799,66 @@
           ]
         }
       ]
+    },
+    {
+      "month": "2027-09",
+      "label": "September 2027",
+      "breakName": null,
+      "picks": []
+    },
+    {
+      "month": "2027-10",
+      "label": "October 2027",
+      "breakName": null,
+      "picks": [
+        {
+          "dest": "NYC",
+          "score": 41,
+          "price": 492,
+          "origin": "HOU",
+          "depart": "2027-10-29",
+          "ret": "2027-11-08",
+          "tier": "high",
+          "reasons": [
+            "Pricier than usual (+59%)",
+            "Great weather: ~67°F highs, 7 rainy days"
+          ]
+        },
+        {
+          "dest": "MCO",
+          "score": 40,
+          "price": 486,
+          "origin": "DFW",
+          "depart": "2027-10-01",
+          "ret": "2027-10-04",
+          "tier": "high",
+          "reasons": [
+            "Pricier than usual (+87%)",
+            "Great weather: ~82°F highs, 9 rainy days"
+          ]
+        }
+      ]
+    },
+    {
+      "month": "2027-11",
+      "label": "November 2027",
+      "breakName": "Thanksgiving Break",
+      "picks": [
+        {
+          "dest": "TYO",
+          "score": 100,
+          "price": 757,
+          "origin": "HOU",
+          "depart": "2027-11-10",
+          "ret": "2027-11-30",
+          "tier": "deal",
+          "reasons": [
+            "34% below typical from HOU",
+            "Great weather: ~63°F highs, 7 rainy days",
+            "Fits Thanksgiving Break"
+          ]
+        }
+      ]
     }
   ],
   "longWeekends": [
@@ -865,13 +925,13 @@
         {
           "dest": "LAS",
           "score": 0,
-          "price": 27,
+          "price": 26,
           "origin": "DFW",
           "depart": "2027-01-30",
           "ret": "2027-02-06",
           "tier": "steal",
           "reasons": [
-            "From $27 out of DFW in January"
+            "From $26 out of DFW in January"
           ]
         },
         {
@@ -920,13 +980,13 @@
         {
           "dest": "LAS",
           "score": 0,
-          "price": 27,
+          "price": 26,
           "origin": "DFW",
           "depart": "2027-01-30",
           "ret": "2027-02-06",
           "tier": "steal",
           "reasons": [
-            "From $27 out of DFW in January"
+            "From $26 out of DFW in January"
           ]
         },
         {
@@ -973,6 +1033,18 @@
       "end": "2027-02-15",
       "picks": [
         {
+          "dest": "DEN",
+          "score": 0,
+          "price": 30,
+          "origin": "DFW",
+          "depart": "2027-02-03",
+          "ret": "2027-02-06",
+          "tier": "steal",
+          "reasons": [
+            "From $30 out of DFW in February"
+          ]
+        },
+        {
           "dest": "LAS",
           "score": 0,
           "price": 31,
@@ -982,18 +1054,6 @@
           "tier": "steal",
           "reasons": [
             "From $31 out of DFW in February"
-          ]
-        },
-        {
-          "dest": "DEN",
-          "score": 0,
-          "price": 38,
-          "origin": "DFW",
-          "depart": "2027-02-03",
-          "ret": "2027-02-06",
-          "tier": "steal",
-          "reasons": [
-            "From $38 out of DFW in February"
           ]
         },
         {
@@ -1011,13 +1071,13 @@
         {
           "dest": "MCO",
           "score": 0,
-          "price": 68,
+          "price": 59,
           "origin": "DFW",
           "depart": "2027-02-01",
           "ret": "2027-02-04",
           "tier": "steal",
           "reasons": [
-            "From $68 out of DFW in February"
+            "From $59 out of DFW in February"
           ]
         }
       ]

@@ -1,41 +1,25 @@
 {
-  "updatedAt": "2026-12-10T22:21:41.405Z",
+  "updatedAt": "2026-12-10T23:01:37.284Z",
   "destinations": {
     "CUN": {
       "dest": "CUN",
       "best": {
-        "origin": "DFW",
+        "origin": "HOU",
         "dest": "CUN",
-        "month": "2027-01",
-        "depart": "2027-01-28",
-        "ret": "2027-02-01",
-        "price": 228,
+        "month": "2026-12",
+        "depart": "2026-12-12",
+        "ret": "2026-12-19",
+        "price": 237,
         "airline": "F9",
-        "transfers": 0,
-        "durationMin": 180,
+        "transfers": 1,
+        "durationMin": 309,
         "baseline": 380,
-        "pctBelow": 0.4,
+        "pctBelow": 0.376,
         "tier": "steal",
         "trend7d": null,
         "advice": "book"
       },
       "bestByOrigin": {
-        "DFW": {
-          "origin": "DFW",
-          "dest": "CUN",
-          "month": "2027-01",
-          "depart": "2027-01-28",
-          "ret": "2027-02-01",
-          "price": 228,
-          "airline": "F9",
-          "transfers": 0,
-          "durationMin": 180,
-          "baseline": 380,
-          "pctBelow": 0.4,
-          "tier": "steal",
-          "trend7d": null,
-          "advice": "book"
-        },
         "HOU": {
           "origin": "HOU",
           "dest": "CUN",
@@ -49,6 +33,22 @@
           "baseline": 380,
           "pctBelow": 0.376,
           "tier": "steal",
+          "trend7d": null,
+          "advice": "book"
+        },
+        "DFW": {
+          "origin": "DFW",
+          "dest": "CUN",
+          "month": "2026-12",
+          "depart": "2026-12-22",
+          "ret": "2026-12-29",
+          "price": 263,
+          "airline": "F9",
+          "transfers": 0,
+          "durationMin": 188,
+          "baseline": 380,
+          "pctBelow": 0.308,
+          "tier": "deal",
           "trend7d": null,
           "advice": "book"
         },
@@ -78,9 +78,9 @@
         },
         {
           "month": "2027-01",
-          "price": 228,
+          "price": 303,
           "origin": "DFW",
-          "tier": "steal"
+          "tier": "deal"
         },
         {
           "month": "2027-02",
@@ -101,7 +101,7 @@
           "tier": "normal"
         }
       ],
-      "cheapestMonth": "2027-01",
+      "cheapestMonth": "2026-12",
       "priciestMonth": "2027-03",
       "bestWeekday": "Tuesday"
     },
@@ -275,15 +275,15 @@
         "month": "2027-04",
         "depart": "2027-04-15",
         "ret": "2027-04-18",
-        "price": 325,
-        "airline": "WN",
-        "transfers": 2,
-        "durationMin": 380,
+        "price": 662,
+        "airline": "AA",
+        "transfers": 1,
+        "durationMin": 335,
         "baseline": 520,
-        "pctBelow": 0.375,
-        "tier": "steal",
+        "pctBelow": -0.273,
+        "tier": "high",
         "trend7d": null,
-        "advice": "book"
+        "advice": "watch"
       },
       "bestByOrigin": {
         "DFW": {
@@ -292,15 +292,15 @@
           "month": "2027-04",
           "depart": "2027-04-15",
           "ret": "2027-04-18",
-          "price": 325,
-          "airline": "WN",
-          "transfers": 2,
-          "durationMin": 380,
+          "price": 662,
+          "airline": "AA",
+          "transfers": 1,
+          "durationMin": 335,
           "baseline": 520,
-          "pctBelow": 0.375,
-          "tier": "steal",
+          "pctBelow": -0.273,
+          "tier": "high",
           "trend7d": null,
-          "advice": "book"
+          "advice": "watch"
         }
       },
       "byMonth": [
@@ -312,9 +312,9 @@
         },
         {
           "month": "2027-04",
-          "price": 325,
+          "price": 662,
           "origin": "DFW",
-          "tier": "steal"
+          "tier": "high"
         }
       ],
       "cheapestMonth": "2027-04",
@@ -326,16 +326,16 @@
       "best": {
         "origin": "DFW",
         "dest": "PUJ",
-        "month": "2027-02",
-        "depart": "2027-02-12",
-        "ret": "2027-02-20",
-        "price": 335,
-        "airline": "AV",
-        "transfers": 1,
-        "durationMin": 495,
+        "month": "2027-01",
+        "depart": "2027-01-11",
+        "ret": "2027-01-15",
+        "price": 384,
+        "airline": "F9",
+        "transfers": 2,
+        "durationMin": 401,
         "baseline": 540,
-        "pctBelow": 0.38,
-        "tier": "steal",
+        "pctBelow": 0.289,
+        "tier": "deal",
         "trend7d": null,
         "advice": "book"
       },
@@ -343,16 +343,16 @@
         "DFW": {
           "origin": "DFW",
           "dest": "PUJ",
-          "month": "2027-02",
-          "depart": "2027-02-12",
-          "ret": "2027-02-20",
-          "price": 335,
-          "airline": "AV",
-          "transfers": 1,
-          "durationMin": 495,
+          "month": "2027-01",
+          "depart": "2027-01-11",
+          "ret": "2027-01-15",
+          "price": 384,
+          "airline": "F9",
+          "transfers": 2,
+          "durationMin": 401,
           "baseline": 540,
-          "pctBelow": 0.38,
-          "tier": "steal",
+          "pctBelow": 0.289,
+          "tier": "deal",
           "trend7d": null,
           "advice": "book"
         },
@@ -382,9 +382,9 @@
         },
         {
           "month": "2027-02",
-          "price": 335,
+          "price": 388,
           "origin": "DFW",
-          "tier": "steal"
+          "tier": "deal"
         },
         {
           "month": "2027-03",
@@ -399,7 +399,7 @@
           "tier": "high"
         }
       ],
-      "cheapestMonth": "2027-02",
+      "cheapestMonth": "2027-01",
       "priciestMonth": "2027-06",
       "bestWeekday": "Friday"
     },
@@ -444,12 +444,12 @@
           "month": "2027-01",
           "depart": "2027-01-12",
           "ret": "2027-01-19",
-          "price": 176,
+          "price": 178,
           "airline": "F9",
           "transfers": 1,
-          "durationMin": 339,
+          "durationMin": 442,
           "baseline": 430,
-          "pctBelow": 0.591,
+          "pctBelow": 0.586,
           "tier": "steal",
           "trend7d": null,
           "advice": "book"
@@ -480,7 +480,7 @@
         },
         {
           "month": "2027-01",
-          "price": 176,
+          "price": 178,
           "origin": "DFW",
           "tier": "steal"
         },
@@ -583,14 +583,14 @@
         "origin": "DFW",
         "dest": "HNL",
         "month": "2027-02",
-        "depart": "2027-02-18",
-        "ret": "2027-02-22",
-        "price": 239,
+        "depart": "2027-02-25",
+        "ret": "2027-03-01",
+        "price": 387,
         "airline": "AS",
         "transfers": 1,
-        "durationMin": 575,
+        "durationMin": 655,
         "baseline": 690,
-        "pctBelow": 0.654,
+        "pctBelow": 0.439,
         "tier": "steal",
         "trend7d": null,
         "advice": "book"
@@ -600,14 +600,14 @@
           "origin": "DFW",
           "dest": "HNL",
           "month": "2027-02",
-          "depart": "2027-02-18",
-          "ret": "2027-02-22",
-          "price": 239,
+          "depart": "2027-02-25",
+          "ret": "2027-03-01",
+          "price": 387,
           "airline": "AS",
           "transfers": 1,
-          "durationMin": 575,
+          "durationMin": 655,
           "baseline": 690,
-          "pctBelow": 0.654,
+          "pctBelow": 0.439,
           "tier": "steal",
           "trend7d": null,
           "advice": "book"
@@ -660,7 +660,7 @@
         },
         {
           "month": "2027-02",
-          "price": 239,
+          "price": 387,
           "origin": "DFW",
           "tier": "steal"
         },
@@ -737,12 +737,12 @@
         "month": "2027-02",
         "depart": "2027-02-01",
         "ret": "2027-02-04",
-        "price": 68,
+        "price": 59,
         "airline": "F9",
         "transfers": 0,
         "durationMin": 161,
         "baseline": 260,
-        "pctBelow": 0.738,
+        "pctBelow": 0.773,
         "tier": "steal",
         "trend7d": null,
         "advice": "book"
@@ -754,12 +754,12 @@
           "month": "2027-02",
           "depart": "2027-02-01",
           "ret": "2027-02-04",
-          "price": 68,
+          "price": 59,
           "airline": "F9",
           "transfers": 0,
           "durationMin": 161,
           "baseline": 260,
-          "pctBelow": 0.738,
+          "pctBelow": 0.773,
           "tier": "steal",
           "trend7d": null,
           "advice": "book"
@@ -812,7 +812,7 @@
         },
         {
           "month": "2027-02",
-          "price": 68,
+          "price": 59,
           "origin": "DFW",
           "tier": "steal"
         },
@@ -821,10 +821,16 @@
           "price": 69,
           "origin": "DFW",
           "tier": "steal"
+        },
+        {
+          "month": "2027-10",
+          "price": 486,
+          "origin": "DFW",
+          "tier": "high"
         }
       ],
       "cheapestMonth": "2027-02",
-      "priciestMonth": "2026-12",
+      "priciestMonth": "2027-10",
       "bestWeekday": "Monday"
     },
     "MIA": {
@@ -868,12 +874,12 @@
           "month": "2027-01",
           "depart": "2027-01-16",
           "ret": "2027-01-20",
-          "price": 61,
+          "price": 68,
           "airline": "F9",
           "transfers": 0,
           "durationMin": 175,
           "baseline": 270,
-          "pctBelow": 0.774,
+          "pctBelow": 0.748,
           "tier": "steal",
           "trend7d": null,
           "advice": "book"
@@ -933,12 +939,12 @@
         "month": "2027-01",
         "depart": "2027-01-30",
         "ret": "2027-02-06",
-        "price": 27,
+        "price": 26,
         "airline": "F9",
         "transfers": 0,
         "durationMin": 191,
         "baseline": 220,
-        "pctBelow": 0.877,
+        "pctBelow": 0.882,
         "tier": "steal",
         "trend7d": null,
         "advice": "book"
@@ -950,12 +956,12 @@
           "month": "2027-01",
           "depart": "2027-01-30",
           "ret": "2027-02-06",
-          "price": 27,
+          "price": 26,
           "airline": "F9",
           "transfers": 0,
           "durationMin": 191,
           "baseline": 220,
-          "pctBelow": 0.877,
+          "pctBelow": 0.882,
           "tier": "steal",
           "trend7d": null,
           "advice": "book"
@@ -1002,7 +1008,7 @@
         },
         {
           "month": "2027-01",
-          "price": 27,
+          "price": 26,
           "origin": "DFW",
           "tier": "steal"
         },
@@ -1147,12 +1153,12 @@
         "month": "2027-02",
         "depart": "2027-02-03",
         "ret": "2027-02-06",
-        "price": 38,
+        "price": 30,
         "airline": "F9",
         "transfers": 0,
-        "durationMin": 140,
+        "durationMin": 135,
         "baseline": 240,
-        "pctBelow": 0.842,
+        "pctBelow": 0.875,
         "tier": "steal",
         "trend7d": null,
         "advice": "book"
@@ -1164,12 +1170,12 @@
           "month": "2027-02",
           "depart": "2027-02-03",
           "ret": "2027-02-06",
-          "price": 38,
+          "price": 30,
           "airline": "F9",
           "transfers": 0,
-          "durationMin": 140,
+          "durationMin": 135,
           "baseline": 240,
-          "pctBelow": 0.842,
+          "pctBelow": 0.875,
           "tier": "steal",
           "trend7d": null,
           "advice": "book"
@@ -1222,7 +1228,7 @@
         },
         {
           "month": "2027-02",
-          "price": 38,
+          "price": 30,
           "origin": "DFW",
           "tier": "steal"
         },
@@ -1347,10 +1353,16 @@
           "price": 416,
           "origin": "DFW",
           "tier": "high"
+        },
+        {
+          "month": "2027-10",
+          "price": 492,
+          "origin": "HOU",
+          "tier": "high"
         }
       ],
       "cheapestMonth": "2027-01",
-      "priciestMonth": "2027-05",
+      "priciestMonth": "2027-10",
       "bestWeekday": "Wednesday"
     },
     "SEA": {
@@ -1887,6 +1899,12 @@
           "price": 1369,
           "origin": "DFW",
           "tier": "normal"
+        },
+        {
+          "month": "2027-11",
+          "price": 757,
+          "origin": "HOU",
+          "tier": "deal"
         }
       ],
       "cheapestMonth": "2027-03",
