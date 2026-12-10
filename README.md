@@ -2,10 +2,10 @@
 
 Our family's flight-deal tracker and vacation planner. It watches round-trip fares from **Austin (AUS), Houston (HOU) and Dallas (DFW)** to 21 destinations and flags fares that are well below normal. It also shows where to go each month, when each place is cheapest, weather, things to do, and booking links.
 
-**Hosting is free:** a GitHub Action updates the data every 6 hours and commits it, and Cloudflare Pages (or Vercel) rebuilds the static site on every commit. There's no server and no database.
+**Hosting is free:** a GitHub Action you run by hand updates the data and commits it, and Cloudflare Pages (or Vercel) rebuilds the static site on every commit. There's no server and no database.
 
 ```
-GitHub Actions (every 6h) → scripts/*.ts → data/*.json (committed) → Cloudflare Pages rebuilds the site
+GitHub Actions (run manually) → scripts/*.ts → data/*.json (committed) → Cloudflare Pages rebuilds the site
 ```
 
 ## Pages
@@ -14,7 +14,7 @@ GitHub Actions (every 6h) → scripts/*.ts → data/*.json (committed) → Cloud
 |---|---|
 | **Trips** (home) | Pick a school break or long weekend and see the cheapest trips for those dates, one card at a time |
 | **Discover** | Three tabs: cheap right now, new places, recommended |
-| **Track** | Search any city, pick breaks / long weekends / custom dates, press Track. It's saved to `config/tracked.json` and priced on the next run |
+| **Track** | Search any city, pick breaks / long weekends / custom dates, press Track. It's saved to `config/tracked.json` and priced the next time you run the workflow |
 | **Destination** | Prices by airport and month, price history, weather, things to do, hotel links, cost calculator |
 
 A fare is a **Deal** when it's ≥20% below that route's typical price for that month, and a **Steal** at ≥35%. "Typical" is the median of our own tracked history. Until a route has 5 days of history, it uses `typicalFare` from `config/destinations.json`.
@@ -38,7 +38,7 @@ A fare is a **Deal** when it's ≥20% below that route's typical price for that 
    git push -u origin main
    ```
 3. In the repo, go to **Settings → Secrets and variables → Actions → New repository secret**. Set the name to `TRAVELPAYOUTS_TOKEN` and the value to the token.
-4. Go to **Actions → Update travel data → Run workflow** to run it once now. After that it runs every 6 hours by itself.
+4. Go to **Actions → Update travel data → Run workflow** to fetch data. It only runs when you start it, so repeat this whenever you want fresh prices.
 
 ### 3. Publish the site (free)
 **Cloudflare Pages:** dash.cloudflare.com → Workers & Pages → Create → Pages → Connect to Git → pick the repo.
@@ -60,7 +60,7 @@ The Track page saves places by committing to `config/tracked.json` in your repo,
    - `FAMILY_CODE` = any passcode you share with the family (stops strangers editing the list)
 3. Vercel → Deployments → **Redeploy** the latest one.
 
-After someone presses Track, GitHub Actions starts within a minute and prices appear on the site in about 10 minutes.
+After someone presses Track, run **Actions → Update travel data → Run workflow** to fetch its prices.
 
 ## Customizing
 
@@ -93,4 +93,4 @@ With a token: `$env:TRAVELPAYOUTS_TOKEN="..."; npm run fetch`
 
 Notes:
 - Aviasales prices are **cached** fares that travelers found recently. They're great for spotting trends but can be a day or two old, so always confirm on Google Flights (each ticket has a link).
-- GitHub pauses scheduled workflows in repos with no activity for 60 days. The data commits count as activity, but if updates ever stop, re-enable the workflow in the Actions tab.
+- Nothing runs on a schedule. Prices are only as fresh as the last manual run.
