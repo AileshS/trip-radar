@@ -1,0 +1,86 @@
+# Trip Radar ✈️
+
+Our family's flight-deal tracker and vacation planner. It watches round-trip fares from **Austin (AUS), Houston (HOU) and Dallas (DFW)** to 21 destinations and flags fares that are well below normal. It also shows where to go each month, when each place is cheapest, weather, things to do, and booking links.
+
+**Hosting is free:** a GitHub Action updates the data every 6 hours and commits it, and Cloudflare Pages (or Vercel) rebuilds the static site on every commit. There's no server and no database.
+
+```
+GitHub Actions (every 6h) → scripts/*.ts → data/*.json (committed) → Cloudflare Pages rebuilds the site
+```
+
+## Pages
+
+| Page | What it does |
+|---|---|
+| **Home** | Top deal, top pick for the month, ticket cards, long weekends, cheap getaways, family watchlist |
+| **Deals** | Every tracked fare with filters (airport, month, trip type, region, max price) |
+| **Where to go** | Destinations ranked for each month by price vs. normal, weather, and school breaks |
+| **When to go** | Price heat map (destination × month), long weekends, school breaks |
+| **Destination** | Cheapest fare per airport, price by month, price history, weather, things to do, hotel/tour links, trip cost calculator |
+| **Saved** | Starred places (kept in each person's browser) and the shared family watchlist |
+
+A fare is a **Deal** when it's ≥20% below that route's typical price for that month, and a **Steal** at ≥35%. "Typical" is the median of our own tracked history. Until a route has 5 days of history, it uses `typicalFare` from `config/destinations.json`.
+
+## One-time setup (about 15 minutes)
+
+### 1. Get the free flight-price token
+1. Sign up at **https://www.travelpayouts.com** (free).
+2. Go to **Programs**, search for **Aviasales**, and join it.
+3. Go to **Profile → API token** and copy the token.
+
+### 2. Put the code on GitHub
+1. Create a new **public** repo on GitHub (public repos get unlimited free Actions minutes), e.g. `trip-radar`.
+2. From this folder:
+   ```powershell
+   git init
+   git add .
+   git commit -m "Trip Radar"
+   git branch -M main
+   git remote add origin https://github.com/AileshS/trip-radar.git
+   git push -u origin main
+   ```
+3. In the repo, go to **Settings → Secrets and variables → Actions → New repository secret**. Set the name to `TRAVELPAYOUTS_TOKEN` and the value to the token.
+4. Go to **Actions → Update travel data → Run workflow** to run it once now. After that it runs every 6 hours by itself.
+
+### 3. Publish the site (free)
+**Cloudflare Pages:** dash.cloudflare.com → Workers & Pages → Create → Pages → Connect to Git → pick the repo.
+- Build command: `npm run build`
+- Output directory: `dist`
+- Environment variable: `NODE_VERSION` = `24`
+
+You'll get a `https://trip-radar.pages.dev` link to share with the family. Every data commit redeploys automatically.
+
+*(Vercel works too: import the repo, and it detects Astro.)*
+
+## Customizing
+
+- **Destinations:** `config/destinations.json`. Add a city with its airport/city code, coordinates, a `typicalFare` guess and `hotelPerNight`, then run *Update travel data* with "refresh destination info" checked.
+- **Home airports, family size, deal thresholds, school breaks:** `config/family.json`
+- **Family watchlist:** `config/watchlist.json` (editable right on github.com)
+
+## Running locally
+
+```powershell
+npm install
+npm run mock      # sample prices (no token needed)
+npm run fetch:info  # real photos, sights, weather, holidays (keyless)
+npm run dev       # http://localhost:4321
+```
+
+With a token: `$env:TRAVELPAYOUTS_TOKEN="..."; npm run fetch`
+
+## Data sources
+
+| What | Source | Key? |
+|---|---|---|
+| Flight prices | Travelpayouts / Aviasales Data API (`prices_for_dates`) | Free token |
+| Photos & summaries | Wikipedia REST API | No |
+| Things to do | Wikidata (ranked by how many Wikipedias cover them) | No |
+| Weather by month | Open-Meteo historical archive | No |
+| Live weather | Open-Meteo forecast | No |
+| Holidays | Nager.Date | No |
+| Hotels / tours | Deep links to Booking, Airbnb, Google Hotels, GetYourGuide, Viator | No |
+
+Notes:
+- Aviasales prices are **cached** fares that travelers found recently. They're great for spotting trends but can be a day or two old, so always confirm on Google Flights (each ticket has a link).
+- GitHub pauses scheduled workflows in repos with no activity for 60 days. The data commits count as activity, but if updates ever stop, re-enable the workflow in the Actions tab.

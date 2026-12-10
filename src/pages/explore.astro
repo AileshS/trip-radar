@@ -1,0 +1,98 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import DestCard from '../components/DestCard.astro';
+import { recommendations, destinations } from '../lib/data';
+import { TAG_LABELS } from '../lib/format';
+
+const months = recommendations.months;
+const tags = ['beach', 'mountains', 'city', 'theme-parks', 'adventure', 'international', 'family'];
+const regions = [...new Set(destinations.map((d) => d.region))];
+---
+<Layout title="Where to go" active="explore" description="Trip ideas ranked by price, weather and school breaks.">
+  <div class="section-head">
+    <div>
+      <h1 class="display small-display">Where should we go?</h1>
+      <p>Pick a month. Places are ranked by how cheap flights are compared with normal, how good the weather is, and whether it lines up with a school break.</p>
+    </div>
+  </div>
+
+  <div class="month-tabs scroll-x" role="tablist" aria-label="Travel month">
+    {months.map((m, i) => (
+      <button class="mtab" role="tab" data-month={m.month} aria-selected={i === 0 ? 'true' : 'false'}>
+        <span>{m.label.split(' ')[0]}</span>
+        <small>{m.breakName ?? m.label.split(' ')[1]}</small>
+      </button>
+    ))}
+  </div>
+
+  {months.map((m, i) => (
+    <section class:list={['picks', { hidden: i !== 0 }]} data-panel={m.month} role="tabpanel">
+      <div class="grid g4">
+        {m.picks.map((p, rank) => (
+          <div class="ranked">
+            <span class="rank">{rank + 1}</span>
+            <DestCard code={p.dest} price={p.price} origin={p.origin} tier={p.tier} reasons={p.reasons} />
+          </div>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <section class="section">
+    <div class="section-head">
+      <div><h2 class="h2">All destinations</h2><p>Filter by the kind of trip you're in the mood for.</p></div>
+    </div>
+    <div class="chips filter-row">
+      <button class="chip sm" data-tag="" aria-pressed="true">Everything</button>
+      {tags.map((t) => <button class="chip sm" data-tag={t} aria-pressed="false">{TAG_LABELS[t]}</button>)}
+      <span class="sep"></span>
+      <select id="region" class="chip sm" aria-label="Region">
+        <option value="">Any region</option>
+        {regions.map((r) => <option value={r}>{r}</option>)}
+      </select>
+    </div>
+    <div class="grid g4" id="all">
+      {destinations.map((d) => <DestCard code={d.code} attrs={{ 'data-tags': d.tags.join(' '), 'data-region': d.region }} />)}
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .small-display { font-size: clamp(2.4rem, 4vw, 3.6rem); }
+  .section-head p { max-width: 70ch; }
+  .month-tabs { display: flex; gap: 8px; margin-bottom: 22px; padding-bottom: 4px; }
+  .mtab { flex: 0 0 auto; min-width: 118px; border: 0; background: var(--soft); border-radius: 99px; padding: 12px 20px; cursor: pointer; display: flex; flex-direction: column; align-items: center; }
+  .mtab span { font-weight: 600; font-size: 1.05rem; }
+  .mtab small { color: var(--muted); font-size: .75rem; }
+  .mtab[aria-selected='true'] { background: var(--lime); }
+  .mtab[aria-selected='true'] small { color: var(--forest-2); }
+  .ranked { position: relative; }
+  .rank { position: absolute; z-index: 4; top: 12px; left: 12px; width: 36px; height: 36px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-weight: 700; box-shadow: var(--shadow); }
+  .ranked :global(.over.top) { left: 56px; top: 18px; }
+  .filter-row { margin-bottom: 18px; align-items: center; }
+  .sep { width: 1px; height: 28px; background: var(--line); margin: 0 6px; }
+  select.chip { appearance: auto; padding-right: 12px; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.mtab').forEach((b) =>
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.mtab').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+      document.querySelectorAll<HTMLElement>('[data-panel]').forEach((p) => p.classList.toggle('hidden', p.dataset.panel !== b.dataset.month));
+    }),
+  );
+
+  const params = new URLSearchParams(location.search);
+  let tag = params.get('tag') ?? '';
+  let region = '';
+  const cards = [...document.querySelectorAll<HTMLElement>('#all .dest')];
+  const apply = () => {
+    cards.forEach((c) => c.classList.toggle('hidden', (!!tag && !c.dataset.tags!.split(' ').includes(tag)) || (!!region && c.dataset.region !== region)));
+    document.querySelectorAll<HTMLButtonElement>('button[data-tag]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tag === tag)));
+  };
+  document.querySelectorAll<HTMLButtonElement>('button[data-tag]').forEach((b) => b.addEventListener('click', () => { tag = b.dataset.tag!; apply(); }));
+  document.getElementById('region')!.addEventListener('change', (e) => { region = (e.target as HTMLSelectElement).value; apply(); });
+  apply();
+  if (tag) document.getElementById('all')!.scrollIntoView({ behavior: 'smooth', block: 'start' });
+</script>

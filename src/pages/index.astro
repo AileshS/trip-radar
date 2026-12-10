@@ -1,0 +1,314 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+import Flag from '../components/Flag.astro';
+import TicketCard from '../components/TicketCard.astro';
+import DestCard from '../components/DestCard.astro';
+import { deals, goodDeals, destByCode, insights, recommendations, family, info, watchlist, topDeals } from '../lib/data';
+import { money, dayShort, dateTiny, monthShort, monthLong, pct, stops, nights, TAG_LABELS } from '../lib/format';
+import { bookingHotels } from '../lib/links';
+
+const top = topDeals(10);
+const hero = top[0];
+const heroDest = destByCode.get(hero.dest)!;
+const heroInfo = info(hero.dest);
+const heroNights = nights(hero.depart, hero.ret) ?? 5;
+const heroSight = heroInfo?.attractions.find((a) => a.thumb);
+
+// Left column: this month's #1 pick (or next month's if we're late in the month)
+const recMonth = recommendations.months[new Date().getDate() > 20 ? 1 : 0] ?? recommendations.months[0];
+const featured = recMonth?.picks.find((p) => p.dest !== hero.dest) ?? recMonth?.picks[0];
+const featDest = featured ? destByCode.get(featured.dest)! : heroDest;
+const circles = (recMonth?.picks ?? []).filter((p) => p.dest !== hero.dest && p.dest !== featDest.code).slice(0, 2);
+
+const heroIns = insights[hero.dest];
+const strip = heroIns?.byMonth.slice(0, 6) ?? [];
+const stripMin = Math.min(...strip.map((s) => s.price));
+const origins = Object.keys(heroIns?.bestByOrigin ?? {});
+
+const tickets = top.slice(1, 5);
+const tagIcons: Record<string, string> = { beach: 'waves', mountains: 'mountain', city: 'building', 'theme-parks': 'castle', adventure: 'backpack', international: 'globe' };
+const under300 = [...goodDeals, ...deals.filter((d) => d.tier === 'normal')]
+  .filter((d) => d.price <= 300)
+  .sort((a, b) => b.pctBelow - a.pctBelow)
+  .filter((d, i, arr) => arr.findIndex((x) => x.dest === d.dest) === i)
+  .slice(0, 4);
+const lw = recommendations.longWeekends.slice(0, 4);
+const watch = watchlist.map((w) => ({ ...w, best: deals.filter((d) => d.origin === w.origin && d.dest === w.dest).sort((a, b) => a.price - b.price)[0] })).filter((w) => w.best);
+---
+<Layout active="home">
+  <div class="hero-grid">
+    <!-- LEFT: featured idea -->
+    <section class="left">
+      <div class="eyebrow"><Flag emoji={featDest.flag} />{featDest.country}</div>
+      <h1 class="display">{featDest.city}</h1>
+      <p class="muted lead">{recMonth ? <>Top pick for <b>{recMonth.label}</b>{recMonth.breakName && <> · {recMonth.breakName}</>}</> : featDest.blurb}</p>
+      <div class="chips">
+        {Object.entries(tagIcons).map(([t, ic], i) => (
+          <a href={`/explore/?tag=${t}`} class:list={['chip', { on: i === 0 }]}><Icon name={ic} size={18} />{TAG_LABELS[t]}</a>
+        ))}
+      </div>
+      <div class="circles">
+        {circles.map((p) => {
+          const d = destByCode.get(p.dest)!;
+          return (
+            <a href={`/d/${p.dest.toLowerCase()}/`} class="circle">
+              <Photo code={p.dest} alt={d.city} />
+              <div class="circle-txt">
+                <h3>{d.city}</h3>
+                <p>{p.reasons[0] ?? d.blurb}</p>
+                <div class="row small stats">
+                  <span><Icon name="calendar" size={15} /> {dateTiny(p.depart)}</span>
+                  <span><Icon name="plane" size={15} /> {p.origin}</span>
+                  <span><Icon name="users" size={15} /> {money(p.price * family.travelers)}</span>
+                </div>
+                <span class="btn glass">Plan trip</span>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+
+    <!-- CENTER + RIGHT -->
+    <div class="panel two">
+      <section class="card center">
+        <a href={`/d/${hero.dest.toLowerCase()}/`} class="photo hero-photo">
+          <Photo code={hero.dest} alt={`${heroDest.city}, ${heroDest.country}`} eager />
+          <div class="over hero-txt">
+            <span class="row small"><Icon name="down" size={18} /> {pct(hero.pctBelow)} below typical</span>
+            <h2>{heroDest.city}</h2>
+            <div class="row avatars">
+              {origins.map((o) => <span class="av">{o}</span>)}
+              <span class="av plus">+{deals.filter((d) => d.dest === hero.dest && (d.tier === 'deal' || d.tier === 'steal')).length}</span>
+            </div>
+          </div>
+        </a>
+        <button class="fav hero-fav" data-fav={hero.dest} aria-pressed="false" aria-label={`Save ${heroDest.city}`}><Icon name="star" size={24} /></button>
+
+        <div class="eyebrow mt"><Flag emoji={heroDest.flag} />{heroDest.country}</div>
+        <h2 class="h2 headline">{heroDest.city} for {money(hero.price)} round trip from {family.origins.find((o) => o.code === hero.origin)?.name}</h2>
+        <div class="pills">
+          <span class="pill"><Icon name="calendar" size={18} /> {dateTiny(hero.depart)} – {hero.ret ? dateTiny(hero.ret) : '?'}</span>
+          <span class="pill"><Icon name="route" size={18} /> {stops(hero.transfers)}</span>
+          <span class="pill"><Icon name="users" size={18} /> {money(hero.price * family.travelers)}</span>
+        </div>
+
+        <a class="stay" href={bookingHotels(heroDest.city, hero.depart, hero.ret)} target="_blank" rel="noopener">
+          <div class="stay-img">
+            <Photo code={hero.dest} src={heroSight?.thumb ?? null} alt={heroSight?.title ?? heroDest.city} />
+          </div>
+          <div class="stay-body">
+            <h3>Stay in {heroDest.city}</h3>
+            <span class="row small muted"><Icon name="pin" size={16} />{heroSight ? `Near ${heroSight.title}` : heroDest.region}</span>
+            <span class="row small muted"><Icon name="bed" size={16} />{heroNights} nights · {family.travelers} people</span>
+            <p class="price">{money(heroDest.hotelPerNight)} <span>/ night typical</span></p>
+          </div>
+        </a>
+      </section>
+
+      <section class="card right">
+        <div class="route-box">
+          <div class="rb-top">
+            <div><b>{hero.origin}</b><small>{family.origins.find((o) => o.code === hero.origin)?.name}</small></div>
+            <div class="dots"><span></span><i><Icon name="plane" size={18} /></i><span></span></div>
+            <div class="r"><b>{hero.dest}</b><small>{heroDest.city}</small></div>
+          </div>
+          <div class="rb-btns">
+            <a href={`/d/${hero.dest.toLowerCase()}/`} class="btn dark">Tracking <span class="spin"></span></a>
+            <a href="/deals/" class="btn white">Change <Icon name="swap" size={18} /></a>
+          </div>
+        </div>
+
+        <div class="row date-chips">
+          <span class="chip sm"><Icon name="calendar" size={16} /> Today</span>
+          <span class="chip sm">{monthLong(new Date().toISOString().slice(0, 7))}</span>
+          <span class="chip sm"><Icon name="users" size={16} /> {family.travelers}</span>
+        </div>
+
+        <div class="month-strip" aria-label="Cheapest fare by month">
+          {strip.map((s) => (
+            <a href={`/d/${hero.dest.toLowerCase()}/`} class:list={['ms', { best: s.price === stripMin }]} title={`${monthLong(s.month)}: ${money(s.price)} from ${s.origin}`}>
+              <small>{monthShort(s.month)}</small>
+              <b>${Math.round(s.price / 10) * 10 >= 1000 ? (s.price / 1000).toFixed(1) + 'k' : Math.round(s.price)}</b>
+            </a>
+          ))}
+        </div>
+
+        <div class="row found">
+          <h3>{goodDeals.length} deals found</h3>
+          <a href="/deals/" class="circle-btn filter" aria-label="Filter deals"><Icon name="filter" size={20} /><span class="dot"></span></a>
+        </div>
+        <div class="tickets">
+          {tickets.map((t) => <TicketCard deal={t} />)}
+        </div>
+      </section>
+    </div>
+  </div>
+
+  {lw.length > 0 && (
+    <section class="section">
+      <div class="section-head">
+        <div><h2 class="h2">Long weekends coming up</h2><p>Holidays that make a 3–4 day trip easy, with the cheapest nearby flights that month.</p></div>
+        <a href="/calendar/" class="link-more">Full calendar <Icon name="arrow" size={16} /></a>
+      </div>
+      <div class="grid g4">
+        {lw.map((w) => (
+          <div class="card lw">
+            <span class="muted small">{dayShort(w.start)} → {dayShort(w.end)}</span>
+            <h3>{w.name}</h3>
+            <ul>
+              {w.picks.slice(0, 3).map((p) => (
+                <li><a href={`/d/${p.dest.toLowerCase()}/`}><span><Flag emoji={destByCode.get(p.dest)!.flag} /> {destByCode.get(p.dest)?.city}</span><b>{money(p.price)}</b></a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {recMonth && (
+    <section class="section">
+      <div class="section-head">
+        <div><h2 class="h2">Where to go in {recMonth.label.split(' ')[0]}</h2><p>Ranked by price vs. normal, weather that month, and school breaks.</p></div>
+        <a href="/explore/" class="link-more">More ideas <Icon name="arrow" size={16} /></a>
+      </div>
+      <div class="grid g4">
+        {recMonth.picks.slice(0, 4).map((p) => <DestCard code={p.dest} price={p.price} origin={p.origin} tier={p.tier} reasons={p.reasons.slice(0, 2)} />)}
+      </div>
+    </section>
+  )}
+
+  {under300.length > 0 && (
+    <section class="section">
+      <div class="section-head">
+        <div><h2 class="h2">Under $300 round trip</h2><p>Cheap getaways from Austin, Houston and Dallas.</p></div>
+        <a href="/deals/?max=300" class="link-more">See all <Icon name="arrow" size={16} /></a>
+      </div>
+      <div class="grid g2">{under300.map((d) => <TicketCard deal={d} />)}</div>
+    </section>
+  )}
+
+  {watch.length > 0 && (
+    <section class="section">
+      <div class="section-head">
+        <div><h2 class="h2">Family watchlist</h2><p>Routes we're keeping an eye on.</p></div>
+        <a href="/saved/" class="link-more">Saved trips <Icon name="arrow" size={16} /></a>
+      </div>
+      <div class="grid g4">
+        {watch.map((w) => (
+          <a href={`/d/${w.dest.toLowerCase()}/`} class="card watch">
+            <span class="muted small">{w.note}</span>
+            <div class="row"><b class="code">{w.origin}</b><Icon name="arrow" size={18} /><b class="code">{w.dest}</b></div>
+            <div class="row">
+              <span class="big">{money(w.best.price)}</span>
+              <span class={`badge ${w.best.advice}`}>{w.best.advice === 'book' ? 'Book now' : w.best.advice === 'watch' ? 'Wait & watch' : 'Fair price'}</span>
+            </div>
+            <span class="muted small">Cheapest: {monthLong(w.best.month)}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+</Layout>
+
+<style>
+  .hero-grid { display: grid; grid-template-columns: minmax(280px, 380px) minmax(0, 1fr); gap: 28px; align-items: start; }
+  .left { display: flex; flex-direction: column; gap: 20px; padding-top: 8px; }
+  .lead { margin-top: -6px; }
+  .left .chips a:first-child { background: var(--forest); color: #fff; }
+  .circles { display: flex; flex-direction: column; gap: 22px; margin-top: 6px; }
+  .circle { position: relative; aspect-ratio: 1; border-radius: 50%; overflow: hidden; display: block; color: #fff; min-width: 0; }
+  .circle :global(img), .circle :global(.fallback) { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+  .circle:hover :global(img) { transform: scale(1.05); }
+  .circle::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 45%, rgba(0,0,0,.15), rgba(0,0,0,.6)); }
+  .circle-txt { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 16%; gap: 10px; }
+  .circle-txt h3 { font-size: 1.8rem; text-shadow: 0 2px 14px rgba(0,0,0,.35); }
+  .circle-txt p { font-size: .92rem; opacity: .95; max-width: 24ch; }
+  .circle-txt { container-type: inline-size; }
+  .stats { gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .stats span { display: inline-flex; gap: 5px; align-items: center; }
+  .circle .btn { padding: 12px 24px; margin-top: 6px; }
+
+  .two { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 14px; }
+  .center { position: relative; display: flex; flex-direction: column; gap: 14px; padding: 14px 14px 18px; }
+  .hero-photo { aspect-ratio: 16 / 10.5; display: block; }
+  .hero-txt { left: 30px; bottom: 26px; right: 30px; }
+  .hero-txt h2 { font-size: clamp(2.2rem, 4vw, 3.4rem); margin: 6px 0 14px; text-shadow: 0 2px 20px rgba(0,0,0,.3); }
+  .hero-fav { position: absolute; top: 34px; right: 34px; z-index: 3; width: 72px; height: 72px; }
+  .avatars { gap: 0; }
+  .av { width: 44px; height: 44px; border-radius: 50%; background: #fff; color: var(--forest); display: grid; place-items: center; font-size: .72rem; font-weight: 700; border: 2px solid rgba(255,255,255,.8); margin-right: -8px; }
+  .av:nth-child(2) { background: var(--lime); }
+  .av:nth-child(3) { background: var(--lime-soft); }
+  .av.plus { background: #fff; }
+  .mt { margin: 8px 6px 0; }
+  .headline { margin: 0 6px; max-width: 22ch; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .stay { display: grid; grid-template-columns: 200px 1fr; gap: 18px; background: var(--soft); border-radius: 24px; padding: 10px; align-items: center; transition: background .15s; }
+  .stay:hover { background: var(--soft-2); }
+  .stay-img { aspect-ratio: 1.1; border-radius: 18px; overflow: hidden; }
+  .stay-img :global(img), .stay-img :global(.fallback) { width: 100%; height: 100%; object-fit: cover; }
+  .stay-body { display: flex; flex-direction: column; gap: 8px; }
+  .stay-body h3 { font-size: 1.4rem; }
+  .stay-body .row { gap: 8px; }
+  .price { font-size: 1.6rem; font-weight: 500; margin-top: 4px; }
+  .price span { font-size: 1rem; color: var(--muted); }
+
+  .right { display: flex; flex-direction: column; gap: 16px; padding: 14px 14px 18px; min-width: 0; }
+  .route-box { background: #e6eaba; border-radius: 24px; padding: 20px 18px 14px; }
+  .rb-top { display: flex; align-items: center; gap: 10px; }
+  .rb-top b { font-size: 2rem; font-weight: 600; letter-spacing: -0.03em; display: block; line-height: 1; }
+  .rb-top small { color: var(--ink-2); }
+  .rb-top .r { text-align: right; }
+  .dots { flex: 1; display: flex; align-items: center; gap: 6px; }
+  .dots span { flex: 1; border-top: 2px dotted var(--forest); }
+  .dots i { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--forest); color: #fff; }
+  .rb-btns { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; margin-top: 16px; }
+  .rb-btns .btn { padding: 14px 12px; }
+  .spin { width: 16px; height: 16px; border-radius: 50%; border: 2px dotted #fff; animation: spin 3s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .date-chips { gap: 6px; flex-wrap: wrap; }
+  .date-chips .chip { cursor: default; background: var(--soft); color: var(--ink); }
+  .month-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+  .ms { background: var(--soft); border-radius: 99px; padding: 14px 0; display: flex; flex-direction: column; align-items: center; gap: 4px; transition: background .15s; }
+  .ms:hover { background: var(--soft-2); }
+  .ms small { font-size: .78rem; color: var(--muted); }
+  .ms b { font-weight: 600; font-size: .92rem; }
+  .ms.best { background: var(--lime); }
+  .ms.best small { color: var(--forest); }
+  .found { justify-content: space-between; margin-top: 6px; }
+  .found h3 { font-size: 1.8rem; font-weight: 500; }
+  .filter { width: 52px; height: 52px; }
+  .tickets { display: flex; flex-direction: column; gap: 12px; max-height: 640px; overflow-y: auto; padding-right: 4px; scrollbar-width: thin; }
+
+  .lw { display: flex; flex-direction: column; gap: 8px; border: 1px solid var(--line); }
+  .lw h3 { font-size: 1.3rem; }
+  .lw ul { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+  .lw li a { display: flex; justify-content: space-between; padding: 8px 12px; border-radius: 12px; background: var(--soft); }
+  .lw li a:hover { background: var(--lime-soft); }
+  .watch { display: flex; flex-direction: column; gap: 10px; border: 1px solid var(--line); transition: transform .15s; }
+  .watch:hover { transform: translateY(-2px); }
+  .watch .code { font-size: 1.6rem; font-weight: 600; }
+  .watch .big { font-size: 1.6rem; font-weight: 500; margin-right: auto; }
+
+  @media (max-width: 1280px) {
+    .hero-grid { grid-template-columns: minmax(0, 1fr); }
+    .left { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 28px; }
+    .left .eyebrow, .left h1, .left .lead, .left .chips { grid-column: 1; }
+    .circles { grid-column: 2; grid-row: 1 / span 4; flex-direction: row; }
+    .circle { flex: 1; }
+  }
+  @media (max-width: 1000px) {
+    .two { grid-template-columns: 1fr; }
+    .left { display: flex; }
+    .circles { flex-direction: row; }
+  }
+  @media (max-width: 600px) {
+    .circles { flex-direction: column; }
+    .stay { grid-template-columns: 110px 1fr; }
+    .hero-fav { width: 56px; height: 56px; top: 26px; right: 26px; }
+    .hero-txt { left: 18px; bottom: 16px; }
+  }
+</style>

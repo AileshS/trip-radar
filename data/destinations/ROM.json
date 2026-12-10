@@ -1,0 +1,139 @@
+{
+  "code": "ROM",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Colosseo_2020.jpg/1280px-Colosseo_2020.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "imagePage": "https://en.wikipedia.org/wiki/Rome",
+  "summary": "Rome is the capital and largest city of Italy. It is also the administrative centre of the Lazio region and of the Metropolitan City of Rome. A special municipality named Roma Capitale with a population of 2.7 million in an area of 1,287.36 km2 (497.1 mi2), Rome is the third most populous city in the European Union by population within city limits. The Metropolitan City of Rome Capital, with a population of 4.2 million, is the most populous metropolitan city in Italy. Its metropolitan area is the third-most populous within Italy. Rome is located in the central-western portion of the Italian Peninsula, within Lazio (Latium), along the shores of the Tiber Valley. Vatican City—the smallest country in the world and headquarters of the worldwide Catholic Church under the governance of the Holy See—is an independent country within Rome's municipal boundaries, the only existing example of a country within a city. Rome is often referred to as the \"City of Seven Hills\" due to its geography, and also as the \"Eternal City\". Rome is generally considered to be one of the cradles of Western civilization and Western Christian culture.",
+  "climate": [
+    {
+      "m": 1,
+      "hi": 55,
+      "lo": 40,
+      "rainDays": 10
+    },
+    {
+      "m": 2,
+      "hi": 59,
+      "lo": 41,
+      "rainDays": 7
+    },
+    {
+      "m": 3,
+      "hi": 62,
+      "lo": 44,
+      "rainDays": 9
+    },
+    {
+      "m": 4,
+      "hi": 67,
+      "lo": 47,
+      "rainDays": 10
+    },
+    {
+      "m": 5,
+      "hi": 75,
+      "lo": 56,
+      "rainDays": 11
+    },
+    {
+      "m": 6,
+      "hi": 88,
+      "lo": 66,
+      "rainDays": 5
+    },
+    {
+      "m": 7,
+      "hi": 93,
+      "lo": 71,
+      "rainDays": 3
+    },
+    {
+      "m": 8,
+      "hi": 91,
+      "lo": 70,
+      "rainDays": 7
+    },
+    {
+      "m": 9,
+      "hi": 82,
+      "lo": 63,
+      "rainDays": 8
+    },
+    {
+      "m": 10,
+      "hi": 74,
+      "lo": 57,
+      "rainDays": 10
+    },
+    {
+      "m": 11,
+      "hi": 64,
+      "lo": 48,
+      "rainDays": 12
+    },
+    {
+      "m": 12,
+      "hi": 57,
+      "lo": 42,
+      "rainDays": 9
+    }
+  ],
+  "attractions": [
+    {
+      "title": "Colosseum",
+      "description": "Ancient Roman amphitheatre, a landmark of Rome, Italy",
+      "url": "https://en.wikipedia.org/wiki/Colosseum",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Colosseo%202020.jpg?width=480",
+      "views": 148
+    },
+    {
+      "title": "Pantheon",
+      "description": "Ancient Roman temple in Rome, Italy",
+      "url": "https://en.wikipedia.org/wiki/Pantheon,_Rome",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Pantheon%20%28Rome%29%20-%20Right%20side%20and%20front.jpg?width=480",
+      "views": 81
+    },
+    {
+      "title": "Vatican Library",
+      "description": "Library of the Holy See",
+      "url": "https://en.wikipedia.org/wiki/Vatican_Library",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Melozzo%20da%20Forl%C3%AC%20001.jpg?width=480",
+      "views": 74
+    },
+    {
+      "title": "Stadio Olimpico",
+      "description": "Sports venue in Rome, Italy",
+      "url": "https://en.wikipedia.org/wiki/Stadio_Olimpico",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Stadio%20Olimpico%202024.jpg?width=480",
+      "views": 73
+    },
+    {
+      "title": "Capitoline Hill",
+      "description": "One of the seven hills of Rome, Italy",
+      "url": "https://en.wikipedia.org/wiki/Capitoline_Hill",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Aracoeli-fachada.jpg?width=480",
+      "views": 69
+    },
+    {
+      "title": "Trevi Fountain",
+      "description": "Baroque fountain in Rome, Italy",
+      "url": "https://en.wikipedia.org/wiki/Trevi_Fountain",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Trevi%20Fountain%20-%20Roma.jpg?width=480",
+      "views": 68
+    },
+    {
+      "title": "Archbasilica of St. John Lateran",
+      "description": "Cathedral in Rome, Italy",
+      "url": "https://en.wikipedia.org/wiki/Archbasilica_of_Saint_John_Lateran",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/San%20Giovanni%20in%20Laterano%202021.jpg?width=480",
+      "views": 63
+    },
+    {
+      "title": "Palatine Hill",
+      "description": "Centremost of the seven hills of Rome, Italy",
+      "url": "https://en.wikipedia.org/wiki/Palatine_Hill",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Palatine%20Hill.Pavement.jpg?width=480",
+      "views": 63
+    }
+  ],
+  "updatedAt": "2026-12-10T21:26:55.820Z"
+}

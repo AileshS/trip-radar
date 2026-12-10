@@ -1,0 +1,139 @@
+{
+  "code": "BCN",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Evening_light_over_Barcelona.jpg/1280px-Evening_light_over_Barcelona.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "imagePage": "https://en.wikipedia.org/wiki/Barcelona",
+  "summary": "Barcelona is a city on the northeastern coast of Spain. It is the capital and largest city of the autonomous community of Catalonia, as well as the second-most populous municipality of Spain after Madrid. With a population of 1.7 million within city limits, its urban area extends to numerous neighbouring municipalities within the province of Barcelona and is home to around 5.7 million people, making it the fifth most populous urban area of the European Union after Paris, the Ruhr area, Madrid, and Milan. It is one of the largest metropolises on the Mediterranean Sea, located on the coast between the mouths of the rivers Llobregat and Besòs, and bounded to the west by the Serra de Collserola mountain range.",
+  "climate": [
+    {
+      "m": 1,
+      "hi": 57,
+      "lo": 40,
+      "rainDays": 3
+    },
+    {
+      "m": 2,
+      "hi": 60,
+      "lo": 43,
+      "rainDays": 6
+    },
+    {
+      "m": 3,
+      "hi": 61,
+      "lo": 47,
+      "rainDays": 9
+    },
+    {
+      "m": 4,
+      "hi": 65,
+      "lo": 50,
+      "rainDays": 7
+    },
+    {
+      "m": 5,
+      "hi": 71,
+      "lo": 56,
+      "rainDays": 8
+    },
+    {
+      "m": 6,
+      "hi": 80,
+      "lo": 67,
+      "rainDays": 6
+    },
+    {
+      "m": 7,
+      "hi": 84,
+      "lo": 70,
+      "rainDays": 6
+    },
+    {
+      "m": 8,
+      "hi": 85,
+      "lo": 71,
+      "rainDays": 5
+    },
+    {
+      "m": 9,
+      "hi": 78,
+      "lo": 65,
+      "rainDays": 10
+    },
+    {
+      "m": 10,
+      "hi": 73,
+      "lo": 59,
+      "rainDays": 9
+    },
+    {
+      "m": 11,
+      "hi": 65,
+      "lo": 49,
+      "rainDays": 7
+    },
+    {
+      "m": 12,
+      "hi": 60,
+      "lo": 43,
+      "rainDays": 6
+    }
+  ],
+  "attractions": [
+    {
+      "title": "Basilica and Expiatory Church of the Holy Family",
+      "description": "Basilica under construction since 1882 in Barcelona, Spain",
+      "url": "https://en.wikipedia.org/wiki/Sagrada_Fam%C3%ADlia",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/SF%20maig%202026.jpg?width=480",
+      "views": 110
+    },
+    {
+      "title": "Park Güell",
+      "description": "Public park system in Barcelona, Spain",
+      "url": "https://en.wikipedia.org/wiki/Park_G%C3%BCell",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/ParcGuell.JPG?width=480",
+      "views": 55
+    },
+    {
+      "title": "Cathedral of the Holy Cross and Saint Eulalia",
+      "description": "Gothic cathedral and seat of the Archbishop of Barcelona, Spain",
+      "url": "https://en.wikipedia.org/wiki/Barcelona_Cathedral",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Barcelona%20Cathedral%20Saint%20Eulalia.jpg?width=480",
+      "views": 44
+    },
+    {
+      "title": "Palau de la Música Catalana",
+      "description": "Concert hall in Barcelona, Spain",
+      "url": "https://en.wikipedia.org/wiki/Palau_de_la_M%C3%BAsica_Catalana",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Palau%20m%C3%BAsica%20catalana%20exterior.jpg?width=480",
+      "views": 44
+    },
+    {
+      "title": "Torre Glòries",
+      "description": "38-story skyscraper in Barcelona",
+      "url": "https://en.wikipedia.org/wiki/Torre_Gl%C3%B2ries",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Torre%20Agbar%20-%20Barcelona%2C%20Spain%20-%20Jan%202007.jpg?width=480",
+      "views": 40
+    },
+    {
+      "title": "La Rambla",
+      "description": "Thoroughfare in Barcelona, Spain",
+      "url": "https://en.wikipedia.org/wiki/La_Rambla,_Barcelona",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/15-10-27-Vista%20des%20de%20l%27est%C3%A0tua%20de%20Colom%20a%20Barcelona-WMA%202791.jpg?width=480",
+      "views": 39
+    },
+    {
+      "title": "Plaça de Catalunya",
+      "description": "Historical public square in Barcelona, Catalonia, Spain",
+      "url": "https://en.wikipedia.org/wiki/Pla%C3%A7a_de_Catalunya",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/14-08-06-barcelona-RalfR-304.jpg?width=480",
+      "views": 37
+    },
+    {
+      "title": "Palau Güell",
+      "description": "Mansion in Barcelona, Spain, designed by Antoni Gaudi",
+      "url": "https://en.wikipedia.org/wiki/Palau_G%C3%BCell",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Palau%20G%C3%BCell%2C%20Antoni%20Gaudi%2C%20Barcelona%202.jpg?width=480",
+      "views": 33
+    }
+  ],
+  "updatedAt": "2026-12-10T21:27:07.013Z"
+}

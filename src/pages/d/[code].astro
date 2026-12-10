@@ -1,0 +1,271 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import Flag from '../../components/Flag.astro';
+import Photo from '../../components/Photo.astro';
+import TicketCard from '../../components/TicketCard.astro';
+import MonthBars from '../../components/MonthBars.astro';
+import PriceChart from '../../components/PriceChart.astro';
+import ClimateChart from '../../components/ClimateChart.astro';
+import { destinations, deals, dealsFile, insights, info, history, family, destByCode } from '../../lib/data';
+import { money, monthLong, monthName, pct, dayShort, nights, adviceLabel, TAG_LABELS, ago } from '../../lib/format';
+import { googleFlights, bookingHotels, airbnb, googleHotels, getYourGuide, viator, tripadvisorThingsToDo } from '../../lib/links';
+import { median } from '../../lib/stats';
+
+export function getStaticPaths() {
+  return destinations.map((d) => ({ params: { code: d.code.toLowerCase() } }));
+}
+
+const code = Astro.params.code!.toUpperCase();
+const d = destByCode.get(code)!;
+const ins = insights[code];
+const inf = info(code);
+const mine = deals.filter((x) => x.dest === code);
+const best = ins?.best ?? null;
+const n = best ? nights(best.depart, best.ret) ?? 5 : 5;
+
+// Best weather month: closest to the ideal high for this kind of place, fewest rainy days.
+const ideal = d.tags.includes('beach') ? 84 : 72;
+const bestWeather = inf?.climate.length
+  ? [...inf.climate].sort((a, b) => Math.abs(a.hi - ideal) + a.rainDays * 0.6 - (Math.abs(b.hi - ideal) + b.rainDays * 0.6))[0]
+  : null;
+
+const histories = family.origins
+  .map((o) => {
+    const h = history(o.code, code);
+    if (!h || h.points.length < 2) return null;
+    const pts = h.points.map((p) => ({ d: p.d, v: p.min }));
+    return { origin: o, points: pts, baseline: Math.round(median(pts.map((p) => p.v))) };
+  })
+  .filter((x): x is NonNullable<typeof x> => !!x);
+
+const upcoming = [...mine].sort((a, b) => a.price - b.price).slice(0, 6);
+const trend = best?.trend7d ?? null;
+---
+<Layout title={`${d.city} flights & trip ideas`} description={`${d.city}: cheapest flights from Texas, best month to go, weather and things to do.`}>
+  <section class="photo banner-photo">
+    <Photo code={code} alt={`${d.city}, ${d.country}`} eager />
+    <div class="over b-txt">
+      <span class="eyebrow light"><Flag emoji={d.flag} /> {d.country} · {d.region}</span>
+      <h1 class="display">{d.city}</h1>
+      <p class="blurb">{d.blurb}</p>
+      <div class="row wrap">
+        {d.tags.map((t) => <span class="chip sm glass-chip">{TAG_LABELS[t] ?? t}</span>)}
+      </div>
+    </div>
+    <div class="over b-actions">
+      <button class="fav" data-fav={code} aria-pressed="false" aria-label={`Save ${d.city}`}><Icon name="star" size={24} /></button>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="card stat lime">
+      <small>Cheapest round trip</small>
+      <strong>{best ? money(best.price) : '-'}</strong>
+      <span>{best ? <>from {best.origin} · {monthLong(best.month)}</> : 'No fares yet'}</span>
+    </div>
+    <div class="card stat">
+      <small>Cheapest month to fly</small>
+      <strong>{ins?.cheapestMonth ? monthName(Number(ins.cheapestMonth.slice(5))) : '-'}</strong>
+      <span>{ins?.priciestMonth && <>Priciest: {monthName(Number(ins.priciestMonth.slice(5)))}</>}</span>
+    </div>
+    <div class="card stat">
+      <small>Best weather</small>
+      <strong>{bestWeather ? monthName(bestWeather.m) : '-'}</strong>
+      <span>{bestWeather && <>~{bestWeather.hi}°F highs · {bestWeather.rainDays} rainy days</>}</span>
+    </div>
+    <div class="card stat">
+      <small>Should we book?</small>
+      <strong class="advice">{best ? adviceLabel[best.advice] : '-'}</strong>
+      <span>
+        {best && (best.pctBelow >= 0 ? `${pct(best.pctBelow)} below typical` : `${pct(best.pctBelow)} above typical`)}
+        {trend !== null && <> · {trend > 0 ? '↑' : '↓'} {pct(trend)} this week</>}
+      </span>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="section-head"><div><h2 class="h2">From our airports</h2><p>Cheapest fare from each city over the next {family.monthsAhead} months.</p></div></div>
+    <div class="grid g3">
+      {family.origins.map((o) => {
+        const x = ins?.bestByOrigin[o.code];
+        return x ? <TicketCard deal={x} /> : <div class="card muted">No fares from {o.name} yet.</div>;
+      })}
+    </div>
+  </section>
+
+  <div class="two-col section">
+    <section class="card chart-card">
+      <h2 class="h3">Cheapest fare by travel month</h2>
+      <p class="muted small">Lowest round trip from any of our airports. The lime bar is the cheapest month.</p>
+      {ins && <MonthBars months={ins.byMonth} title={`Cheapest fare to ${d.city} by month`} />}
+    </section>
+    <section class="card chart-card">
+      <div class="row between">
+        <h2 class="h3">Price history</h2>
+        {histories.length > 1 && (
+          <div class="chips" role="tablist">
+            {histories.map((h, i) => <button class="chip sm" role="tab" data-hist={h.origin.code} aria-pressed={i === 0 ? 'true' : 'false'}>{h.origin.code}</button>)}
+          </div>
+        )}
+      </div>
+      <p class="muted small">Cheapest fare on the route each day we checked. Dashed line = typical.</p>
+      {histories.map((h, i) => (
+        <div class:list={['hist', { hidden: i !== 0 }]} data-hist-panel={h.origin.code}>
+          <PriceChart points={h.points} baseline={h.baseline} title={`${h.origin.code} to ${code} price history`} />
+        </div>
+      ))}
+      {histories.length === 0 && <p class="muted">History starts building after the first few daily checks.</p>}
+    </section>
+  </div>
+
+  {inf && inf.climate.length === 12 && (
+    <section class="card section chart-card">
+      <h2 class="h3">Weather by month</h2>
+      <p class="muted small">Average daily high/low (°F) and rainy days, 2021–2025. Highlighted: cheapest month to fly.</p>
+      <ClimateChart climate={inf.climate} title={`${d.city} monthly temperatures`} highlight={ins?.cheapestMonth ? Number(ins.cheapestMonth.slice(5)) : undefined} />
+    </section>
+  )}
+
+  {inf && inf.attractions.length > 0 && (
+    <section class="section">
+      <div class="section-head">
+        <div><h2 class="h2">Things to do</h2><p>The most-visited sights nearby, then book tours and excursions.</p></div>
+        <div class="row wrap">
+          <a class="link-more" href={getYourGuide(d.city)} target="_blank" rel="noopener">GetYourGuide <Icon name="external" size={14} /></a>
+          <a class="link-more" href={viator(d.city)} target="_blank" rel="noopener">Viator <Icon name="external" size={14} /></a>
+          <a class="link-more" href={tripadvisorThingsToDo(d.city)} target="_blank" rel="noopener">Tripadvisor <Icon name="external" size={14} /></a>
+        </div>
+      </div>
+      <div class="grid g4">
+        {inf.attractions.map((a) => (
+          <a class="sight" href={a.url} target="_blank" rel="noopener">
+            <div class="sight-img"><Photo code={code} src={a.thumb} alt={a.title} /></div>
+            <h3>{a.title}</h3>
+            <p class="muted small">{a.description}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <div class="two-col section">
+    <section class="card plan">
+      <h2 class="h3">Where to stay</h2>
+      <p class="muted small">{best ? <>Searches are prefilled for {dayShort(best.depart)} → {best.ret ? dayShort(best.ret) : ''} (the cheapest flight dates).</> : 'Search stays.'}</p>
+      <div class="links">
+        <a class="btn dark" href={bookingHotels(d.city, best?.depart, best?.ret)} target="_blank" rel="noopener"><Icon name="bed" size={18} /> Hotels on Booking</a>
+        <a class="btn ghost" href={airbnb(d.city, best?.depart, best?.ret, family.travelers)} target="_blank" rel="noopener">Airbnb</a>
+        <a class="btn ghost" href={googleHotels(d.city)} target="_blank" rel="noopener">Google Hotels</a>
+        {best && <a class="btn lime" href={googleFlights(best.origin, code, best.depart, best.ret)} target="_blank" rel="noopener"><Icon name="plane" size={18} /> Flights</a>}
+      </div>
+      <p class="muted small">Typical family hotel: ~{money(d.hotelPerNight)}/night.</p>
+    </section>
+
+    <section class="card plan" id="calc" data-fare={best?.price ?? d.typicalFare} data-hotel={d.hotelPerNight}>
+      <h2 class="h3">Trip cost estimate</h2>
+      <div class="calc-grid">
+        <label class="field">Travelers<input type="number" min="1" max="12" value={family.travelers} data-k="people" /></label>
+        <label class="field">Nights<input type="number" min="1" max="30" value={n} data-k="nights" /></label>
+        <label class="field">Hotel / night<input type="number" min="0" step="10" value={d.hotelPerNight} data-k="hotel" /></label>
+        <label class="field">Food & fun / person / day<input type="number" min="0" step="5" value={d.region === 'Europe' ? 90 : 70} data-k="daily" /></label>
+      </div>
+      <div class="total">
+        <div><small>Flights</small><b data-out="flights">-</b></div>
+        <div><small>Stay</small><b data-out="stay">-</b></div>
+        <div><small>Food & fun</small><b data-out="daily">-</b></div>
+        <div class="big"><small>Total</small><b data-out="total">-</b></div>
+      </div>
+    </section>
+  </div>
+
+  {upcoming.length > 0 && (
+    <section class="section">
+      <div class="section-head">
+        <div><h2 class="h2">Cheapest dates found</h2><p>Prices checked {ago(dealsFile.updatedAt)}. Use the arrow to check the live price.</p></div>
+        <a class="link-more" href={`/deals/?all=1&region=${encodeURIComponent(d.region)}`}>All {d.region} fares <Icon name="arrow" size={16} /></a>
+      </div>
+      <div class="grid g3">{upcoming.map((x) => <TicketCard deal={x} />)}</div>
+    </section>
+  )}
+
+  {inf?.summary && (
+    <section class="section about">
+      <h2 class="h3">About {d.city}</h2>
+      <p>{inf.summary}</p>
+      {inf.imagePage && <a class="muted small" href={inf.imagePage} target="_blank" rel="noopener">Text & photo: Wikipedia (CC BY-SA)</a>}
+    </section>
+  )}
+</Layout>
+
+<style>
+  .banner-photo { aspect-ratio: 21 / 8; min-height: 360px; border-radius: var(--r-xl); }
+  .banner-photo::after { background: linear-gradient(90deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.15) 60%, rgba(0,0,0,0) 100%); }
+  .b-txt { left: 40px; bottom: 36px; right: 40px; max-width: 640px; display: flex; flex-direction: column; gap: 14px; }
+  .eyebrow.light { color: #fff; }
+  .blurb { font-size: 1.15rem; opacity: .95; max-width: 46ch; }
+  .glass-chip { background: rgba(255,255,255,.2); color: #fff; backdrop-filter: blur(6px); cursor: default; }
+  .b-actions { top: 24px; right: 24px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; }
+  .stat { display: flex; flex-direction: column; gap: 4px; border: 1px solid var(--line); }
+  .stat small { color: var(--muted); }
+  .stat strong { font-size: 2rem; font-weight: 600; letter-spacing: -0.03em; }
+  .stat.lime { background: var(--lime); border-color: var(--lime); }
+  .stat.lime small, .stat.lime span { color: var(--forest-2); }
+  .stat span { font-size: .9rem; color: var(--ink-2); }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .chart-card { border: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+  .h3 { font-size: 1.35rem; }
+  .between { justify-content: space-between; flex-wrap: wrap; }
+  .sight { display: flex; flex-direction: column; gap: 8px; }
+  .sight-img { aspect-ratio: 4 / 3; border-radius: var(--r-md); overflow: hidden; background: var(--soft); }
+  .sight-img :global(img), .sight-img :global(.fallback) { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+  .sight:hover :global(img) { transform: scale(1.05); }
+  .sight h3 { font-size: 1.1rem; }
+  .plan { border: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .calc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .total { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; background: var(--yellow); border-radius: var(--r-md); padding: 14px 16px; }
+  .total small { display: block; font-size: .78rem; color: #6b6a2a; }
+  .total b { font-size: 1.15rem; font-weight: 600; }
+  .total .big b { font-size: 1.5rem; }
+  .about { max-width: 820px; display: flex; flex-direction: column; gap: 10px; }
+  .about p { color: var(--ink-2); font-size: 1.05rem; }
+  @media (max-width: 1000px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .two-col { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .banner-photo { aspect-ratio: auto; min-height: 440px; }
+    .b-txt { left: 20px; right: 20px; bottom: 22px; }
+    .total { grid-template-columns: repeat(2, 1fr); }
+    .stat strong { font-size: 1.5rem; }
+  }
+</style>
+
+<script>
+  // Price-history origin tabs
+  document.querySelectorAll<HTMLButtonElement>('[data-hist]').forEach((b) =>
+    b.addEventListener('click', () => {
+      document.querySelectorAll<HTMLButtonElement>('[data-hist]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      document.querySelectorAll<HTMLElement>('[data-hist-panel]').forEach((p) => p.classList.toggle('hidden', p.dataset.histPanel !== b.dataset.hist));
+    }),
+  );
+
+  // Trip cost calculator
+  const calc = document.getElementById('calc');
+  if (calc) {
+    const fare = Number(calc.dataset.fare);
+    const fmt = (n: number) => '$' + Math.round(n).toLocaleString();
+    const val = (k: string) => Number((calc.querySelector(`[data-k="${k}"]`) as HTMLInputElement).value) || 0;
+    const out = (k: string, v: number) => { calc.querySelector(`[data-out="${k}"]`)!.textContent = fmt(v); };
+    const run = () => {
+      const people = val('people'), nights = val('nights');
+      const rooms = Math.ceil(people / 4);
+      const flights = fare * people, stay = val('hotel') * nights * rooms, daily = val('daily') * people * (nights + 1);
+      out('flights', flights); out('stay', stay); out('daily', daily); out('total', flights + stay + daily);
+    };
+    calc.addEventListener('input', run);
+    run();
+  }
+</script>

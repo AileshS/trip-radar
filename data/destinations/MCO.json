@@ -1,0 +1,118 @@
+{
+  "code": "MCO",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Orlando%2C_Florida_%28cropped%29.jpg/1280px-Orlando%2C_Florida_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "imagePage": "https://en.wikipedia.org/wiki/Orlando%2C_Florida",
+  "summary": "Orlando is a city in and the county seat of Orange County, Florida, United States. Part of Central Florida, it is the fourth-most populous city in the state and its most populous inland city, with a population of 307,573 at the 2020 census. The Orlando metropolitan area has an estimated 2.67 million residents as of 2020, making it the third-largest metropolitan area in Florida and the 22nd-largest in the U.S.",
+  "climate": [
+    {
+      "m": 1,
+      "hi": 68,
+      "lo": 50,
+      "rainDays": 7
+    },
+    {
+      "m": 2,
+      "hi": 75,
+      "lo": 56,
+      "rainDays": 8
+    },
+    {
+      "m": 3,
+      "hi": 80,
+      "lo": 59,
+      "rainDays": 8
+    },
+    {
+      "m": 4,
+      "hi": 83,
+      "lo": 63,
+      "rainDays": 9
+    },
+    {
+      "m": 5,
+      "hi": 88,
+      "lo": 69,
+      "rainDays": 13
+    },
+    {
+      "m": 6,
+      "hi": 89,
+      "lo": 73,
+      "rainDays": 22
+    },
+    {
+      "m": 7,
+      "hi": 89,
+      "lo": 75,
+      "rainDays": 23
+    },
+    {
+      "m": 8,
+      "hi": 89,
+      "lo": 75,
+      "rainDays": 24
+    },
+    {
+      "m": 9,
+      "hi": 86,
+      "lo": 73,
+      "rainDays": 22
+    },
+    {
+      "m": 10,
+      "hi": 82,
+      "lo": 66,
+      "rainDays": 9
+    },
+    {
+      "m": 11,
+      "hi": 76,
+      "lo": 60,
+      "rainDays": 8
+    },
+    {
+      "m": 12,
+      "hi": 72,
+      "lo": 55,
+      "rainDays": 5
+    }
+  ],
+  "attractions": [
+    {
+      "title": "Walt Disney World Resort",
+      "description": "Resort and entertainment complex in Bay Lake and Lake Buena Vista, Florida, United States",
+      "url": "https://en.wikipedia.org/wiki/Walt_Disney_World",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Walt%20Disney%20World%20Epcot%20Spaceship%20Earth%20%2850099574831%29.jpg?width=480",
+      "views": 57
+    },
+    {
+      "title": "Magic Kingdom",
+      "description": "Theme park at Walt Disney World Resort in Florida",
+      "url": "https://en.wikipedia.org/wiki/Magic_Kingdom",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Magic%20Kingdom%20castle.jpg?width=480",
+      "views": 29
+    },
+    {
+      "title": "Epcot",
+      "description": "Walt Disney World Resort's second theme park, with attractions based on international culture and human achievement",
+      "url": "https://en.wikipedia.org/wiki/Epcot",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Epcot07.jpg?width=480",
+      "views": 27
+    },
+    {
+      "title": "Disney's Hollywood Studios",
+      "description": "Walt Disney World Resort's third theme park, with attractions based on film, television, and music",
+      "url": "https://en.wikipedia.org/wiki/Disney%27s_Hollywood_Studios",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/TowerOfTerror%20MGM.jpg?width=480",
+      "views": 26
+    },
+    {
+      "title": "Disney's Animal Kingdom",
+      "description": "Theme park at Walt Disney World",
+      "url": "https://en.wikipedia.org/wiki/Disney%27s_Animal_Kingdom",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/At%20Disney%27s%20Animal%20Kingdom%201.JPG?width=480",
+      "views": 26
+    }
+  ],
+  "updatedAt": "2026-12-10T21:01:01.717Z"
+}

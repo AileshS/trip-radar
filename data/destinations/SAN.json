@@ -1,0 +1,132 @@
+{
+  "code": "SAN",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/La_Jolla_Shores_view_%28cropped%29.jpg/1280px-La_Jolla_Shores_view_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "imagePage": "https://en.wikipedia.org/wiki/San_Diego",
+  "summary": "San Diego is a city on the Pacific coast of Southern California, next to the Mexican border. It is the eighth-most populous city in the U.S. and second-most populous city in California with a population of over 1.4 million, while the San Diego area with over 3.3 million residents is the 18th-largest metropolitan area in the country. San Diego is the county seat of San Diego County. It is known for its mild Mediterranean climate, extensive beaches and parks, long association with the United States Navy, and recent emergence as a wireless, electronics, healthcare, and biotechnology development center.",
+  "climate": [
+    {
+      "m": 1,
+      "hi": 63,
+      "lo": 46,
+      "rainDays": 6
+    },
+    {
+      "m": 2,
+      "hi": 64,
+      "lo": 47,
+      "rainDays": 6
+    },
+    {
+      "m": 3,
+      "hi": 63,
+      "lo": 49,
+      "rainDays": 8
+    },
+    {
+      "m": 4,
+      "hi": 66,
+      "lo": 53,
+      "rainDays": 2
+    },
+    {
+      "m": 5,
+      "hi": 68,
+      "lo": 57,
+      "rainDays": 2
+    },
+    {
+      "m": 6,
+      "hi": 72,
+      "lo": 60,
+      "rainDays": 1
+    },
+    {
+      "m": 7,
+      "hi": 75,
+      "lo": 64,
+      "rainDays": 0
+    },
+    {
+      "m": 8,
+      "hi": 78,
+      "lo": 65,
+      "rainDays": 1
+    },
+    {
+      "m": 9,
+      "hi": 77,
+      "lo": 65,
+      "rainDays": 2
+    },
+    {
+      "m": 10,
+      "hi": 74,
+      "lo": 58,
+      "rainDays": 2
+    },
+    {
+      "m": 11,
+      "hi": 69,
+      "lo": 51,
+      "rainDays": 4
+    },
+    {
+      "m": 12,
+      "hi": 65,
+      "lo": 49,
+      "rainDays": 5
+    }
+  ],
+  "attractions": [
+    {
+      "title": "San Diego Zoo",
+      "description": "Zoo in Balboa Park, San Diego, California, United States",
+      "url": "https://en.wikipedia.org/wiki/San_Diego_Zoo",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/San%20Diego%20Zoo%20entrance%20elephant.jpg?width=480",
+      "views": 37
+    },
+    {
+      "title": "Mexico–United States border wall",
+      "description": "Series of border barriers",
+      "url": "https://en.wikipedia.org/wiki/Mexico%E2%80%93United_States_border_wall",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/US-Mexico%20barrier%20map.png?width=480",
+      "views": 25
+    },
+    {
+      "title": "Balboa Park",
+      "description": "Historic park in San Diego, California",
+      "url": "https://en.wikipedia.org/wiki/Balboa_Park_(San_Diego)",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Lily%20Pond%2C%20Balboa%20Park%2C%20San%20Diego%2C%20California.jpg?width=480",
+      "views": 15
+    },
+    {
+      "title": "SeaWorld San Diego",
+      "description": "Theme park",
+      "url": "https://en.wikipedia.org/wiki/SeaWorld_San_Diego",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/San%20Diego%20Sea%20World.JPG?width=480",
+      "views": 15
+    },
+    {
+      "title": "San Diego Museum of Art",
+      "description": "Art museum in San Diego, California",
+      "url": "https://en.wikipedia.org/wiki/San_Diego_Museum_of_Art",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/SDMA.jpg?width=480",
+      "views": 14
+    },
+    {
+      "title": "Cabrillo National Monument",
+      "description": "National Monument of the United States and historic district",
+      "url": "https://en.wikipedia.org/wiki/Cabrillo_National_Monument",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Cabrillo%20National%20Monument%20in%20San%20Diego%202015.jpg?width=480",
+      "views": 14
+    },
+    {
+      "title": "Timken Museum of Art",
+      "description": "Art museum in California, United States",
+      "url": "https://en.wikipedia.org/wiki/Timken_Museum_of_Art",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Timken%20Museum%20of%20Art%2C%202012.jpg?width=480",
+      "views": 13
+    }
+  ],
+  "updatedAt": "2026-12-10T21:02:40.078Z"
+}

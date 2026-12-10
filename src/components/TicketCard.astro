@@ -1,0 +1,88 @@
+---
+import Icon from './Icon.astro';
+import Flag from './Flag.astro';
+import type { Deal } from '../lib/types';
+import { destByCode, family } from '../lib/data';
+import { money, dayShort, airline, pct, tierLabel, stops, nights } from '../lib/format';
+import { googleFlights } from '../lib/links';
+
+interface Props { deal: Deal; compact?: boolean; attrs?: Record<string, string> }
+const { deal: x, compact = false, attrs = {} } = Astro.props;
+const d = destByCode.get(x.dest)!;
+const o = family.origins.find((o) => o.code === x.origin);
+const n = nights(x.depart, x.ret);
+const spine = x.tier === 'steal' ? 'steal' : x.tier === 'deal' ? 'deal' : 'plain';
+---
+<article class:list={['ticket', spine, { compact }]} {...attrs}>
+  <div class="spine">
+    <span class="spine-text">{airline(x.airline) || 'Airlines'}</span>
+    <span class="spine-plane"><Icon name="plane" size={18} /></span>
+  </div>
+  <div class="body">
+    <a href={`/d/${x.dest.toLowerCase()}/`} class="route" aria-label={`${o?.name} to ${d.city}, ${money(x.price)}`}>
+      <div>
+        <b>{x.origin}</b>
+        <span>{o?.name}</span>
+      </div>
+      <span class="mid"><Icon name="plane" size={16} /></span>
+      <div class="r">
+        <b>{x.dest}</b>
+        <span>{d.city} <Flag emoji={d.flag} size={12} /></span>
+      </div>
+    </a>
+    {!compact && (
+      <div class="times">
+        <div><small>Depart</small><strong>{dayShort(x.depart)}</strong></div>
+        <div class="r"><small>Return</small><strong>{x.ret ? dayShort(x.ret) : 'One way'}</strong></div>
+      </div>
+    )}
+    <div class="strip">
+      <div><small>Round trip</small><strong>{money(x.price)}</strong></div>
+      <div>
+        <small>vs typical</small>
+        <strong class:list={['delta', { up: x.pctBelow < 0 }]}>{x.pctBelow >= 0 ? '−' : '+'}{pct(x.pctBelow)}</strong>
+      </div>
+      <div class="hide-sm"><small>{family.travelers} people</small><strong>{money(x.price * family.travelers)}</strong></div>
+      <a class="go" href={googleFlights(x.origin, x.dest, x.depart, x.ret)} target="_blank" rel="noopener" aria-label="Check this fare on Google Flights" title="Check on Google Flights">
+        <Icon name="external" size={16} />
+      </a>
+    </div>
+    <div class="meta">
+      <span class={`badge ${x.tier}`}>{tierLabel[x.tier]}</span>
+      <span>{stops(x.transfers)}</span>
+      {n && <span>· {n} nights</span>}
+    </div>
+  </div>
+</article>
+
+<style>
+  .ticket { display: grid; grid-template-columns: 64px 1fr; background: #fff; border-radius: 24px; overflow: hidden; border: 1px solid var(--line); min-width: 0; }
+  .spine { background: var(--soft-2); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 18px 0 16px; gap: 10px; }
+  .deal .spine { background: var(--lime); }
+  .steal .spine { background: var(--forest); color: var(--lime); }
+  .plain .spine { background: #e7d6a8; }
+  .spine-text { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 1.35rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; opacity: .85; white-space: nowrap; overflow: hidden; max-height: 150px; }
+  .spine-plane { width: 38px; height: 38px; border-radius: 50%; background: var(--forest); color: #fff; display: grid; place-items: center; }
+  .steal .spine-plane { background: var(--lime); color: var(--forest); }
+  .body { padding: 16px 18px 12px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+  .route { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .route b { font-size: 1.9rem; font-weight: 500; letter-spacing: -0.03em; display: block; line-height: 1; }
+  .route span { font-size: .85rem; color: var(--muted); }
+  .route .r { text-align: right; }
+  .route:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .mid { width: 36px; height: 36px; border-radius: 50%; background: var(--soft); display: grid; place-items: center; flex-shrink: 0; }
+  .times { display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 12px; }
+  .times .r { text-align: right; }
+  small { display: block; font-size: .75rem; color: var(--muted); }
+  strong { font-weight: 600; }
+  .strip { display: flex; align-items: center; gap: 18px; background: var(--yellow); margin: 0 -18px; padding: 10px 18px; }
+  .strip strong { font-size: 1.15rem; }
+  .strip .delta { color: var(--forest); }
+  .strip .delta.up { color: var(--danger); }
+  .go { margin-left: auto; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.7); }
+  .go:hover { background: #fff; }
+  .meta { display: flex; align-items: center; gap: 8px; font-size: .8rem; color: var(--muted); }
+  .compact .body { gap: 10px; }
+  .compact .spine-text { font-size: 1rem; max-height: 100px; }
+  @media (max-width: 420px) { .hide-sm { display: none; } }
+</style>

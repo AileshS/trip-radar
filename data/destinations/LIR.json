@@ -1,0 +1,139 @@
+{
+  "code": "LIR",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Pampa_Guanacasteca.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "imagePage": "https://en.wikipedia.org/wiki/Guanacaste_Province",
+  "summary": "Guanacaste is a province of Costa Rica in the northwestern part of the country, along the coast of the Pacific Ocean. It is bordered by Nicaragua to the north, Alajuela Province to the east, and Puntarenas Province to the southeast. It is the most sparsely populated province in Costa Rica. Guanacaste has an area of 10,141 square kilometres (3,915 sq mi) and as of 2010, had a population of 354,154, with annual revenue of $2 billion.",
+  "climate": [
+    {
+      "m": 1,
+      "hi": 91,
+      "lo": 73,
+      "rainDays": 4
+    },
+    {
+      "m": 2,
+      "hi": 93,
+      "lo": 74,
+      "rainDays": 2
+    },
+    {
+      "m": 3,
+      "hi": 96,
+      "lo": 74,
+      "rainDays": 6
+    },
+    {
+      "m": 4,
+      "hi": 96,
+      "lo": 75,
+      "rainDays": 12
+    },
+    {
+      "m": 5,
+      "hi": 92,
+      "lo": 75,
+      "rainDays": 23
+    },
+    {
+      "m": 6,
+      "hi": 87,
+      "lo": 73,
+      "rainDays": 28
+    },
+    {
+      "m": 7,
+      "hi": 88,
+      "lo": 74,
+      "rainDays": 22
+    },
+    {
+      "m": 8,
+      "hi": 88,
+      "lo": 73,
+      "rainDays": 26
+    },
+    {
+      "m": 9,
+      "hi": 87,
+      "lo": 73,
+      "rainDays": 29
+    },
+    {
+      "m": 10,
+      "hi": 86,
+      "lo": 72,
+      "rainDays": 29
+    },
+    {
+      "m": 11,
+      "hi": 86,
+      "lo": 72,
+      "rainDays": 21
+    },
+    {
+      "m": 12,
+      "hi": 89,
+      "lo": 72,
+      "rainDays": 6
+    }
+  ],
+  "attractions": [
+    {
+      "title": "Rincón de la Vieja Volcano",
+      "description": "Volcano in Liberia, Guanacaste, Costa Rica",
+      "url": "https://en.wikipedia.org/wiki/Rinc%C3%B3n_de_la_Vieja_Volcano",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Guanacaste%20National%20Park.jpg?width=480",
+      "views": 25
+    },
+    {
+      "title": "Volcán Tenorio",
+      "description": "Volcano in Costa Rica",
+      "url": "https://en.wikipedia.org/wiki/Tenorio_Volcano",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Tenorio%20volcano.jpg?width=480",
+      "views": 16
+    },
+    {
+      "title": "Tenorio Volcano National Park",
+      "description": "National Park in Costa Rica",
+      "url": "https://en.wikipedia.org/wiki/Tenorio_Volcano_National_Park",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Rio%20celeste%20Fall%201.JPG?width=480",
+      "views": 14
+    },
+    {
+      "title": "Guanacaste National Park",
+      "description": "National park of Costa Rica",
+      "url": "https://en.wikipedia.org/wiki/Guanacaste_National_Park_(Costa_Rica)",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Guanacaste%20National%20Park.jpg?width=480",
+      "views": 13
+    },
+    {
+      "title": "Santa Rosa National Park",
+      "description": "National park in Costa Rica",
+      "url": "https://en.wikipedia.org/wiki/Santa_Rosa_National_Park",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Santa%20Rosa%20National%20Park.jpg?width=480",
+      "views": 13
+    },
+    {
+      "title": "Rincón de la Vieja National Park",
+      "description": "National park",
+      "url": "https://en.wikipedia.org/wiki/Rinc%C3%B3n_de_la_Vieja_National_Park",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Guanacaste%20National%20Park.jpg?width=480",
+      "views": 12
+    },
+    {
+      "title": "Palo Verde National Park",
+      "description": "National Park of Costa Rica",
+      "url": "https://en.wikipedia.org/wiki/Palo_Verde_National_Park",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/PaloVerdeRocaview.jpg?width=480",
+      "views": 11
+    },
+    {
+      "title": "Barra Honda National Park",
+      "description": "National park in western Costa Rica",
+      "url": "https://en.wikipedia.org/wiki/Barra_Honda_National_Park",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Barra%20Honda%20National%20Park%2001.JPG?width=480",
+      "views": 11
+    }
+  ],
+  "updatedAt": "2026-12-10T20:58:30.282Z"
+}

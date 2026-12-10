@@ -1,0 +1,125 @@
+{
+  "code": "PAR",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques%2C_Paris_ao%C3%BBt_2014_%282%29.jpg/1280px-La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques%2C_Paris_ao%C3%BBt_2014_%282%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "imagePage": "https://en.wikipedia.org/wiki/Paris",
+  "summary": "Paris is the capital and largest city of France, with an estimated city population of 2.04 million in an area of 105.4 km2 (40.7 sq mi), as of January 2026, and a metropolitan population of 13.3 million (2023). Located on the Seine in the centre of the Île-de-France region, it is the largest metropolitan area and fourth-most populous city in the European Union (EU). Paris is nicknamed the \"City of Light\" mainly due to its leading role in the Age of Enlightenment.",
+  "climate": [
+    {
+      "m": 1,
+      "hi": 45,
+      "lo": 35,
+      "rainDays": 12
+    },
+    {
+      "m": 2,
+      "hi": 50,
+      "lo": 37,
+      "rainDays": 10
+    },
+    {
+      "m": 3,
+      "hi": 56,
+      "lo": 39,
+      "rainDays": 12
+    },
+    {
+      "m": 4,
+      "hi": 60,
+      "lo": 42,
+      "rainDays": 10
+    },
+    {
+      "m": 5,
+      "hi": 67,
+      "lo": 50,
+      "rainDays": 12
+    },
+    {
+      "m": 6,
+      "hi": 76,
+      "lo": 57,
+      "rainDays": 11
+    },
+    {
+      "m": 7,
+      "hi": 77,
+      "lo": 59,
+      "rainDays": 10
+    },
+    {
+      "m": 8,
+      "hi": 77,
+      "lo": 59,
+      "rainDays": 9
+    },
+    {
+      "m": 9,
+      "hi": 71,
+      "lo": 54,
+      "rainDays": 11
+    },
+    {
+      "m": 10,
+      "hi": 64,
+      "lo": 49,
+      "rainDays": 13
+    },
+    {
+      "m": 11,
+      "hi": 52,
+      "lo": 42,
+      "rainDays": 12
+    },
+    {
+      "m": 12,
+      "hi": 48,
+      "lo": 39,
+      "rainDays": 11
+    }
+  ],
+  "attractions": [
+    {
+      "title": "Eiffel Tower",
+      "description": "Tower located on the Champ de Mars in Paris, France",
+      "url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Tour%20Eiffel%20Wikimedia%20Commons.jpg?width=480",
+      "views": 193
+    },
+    {
+      "title": "Louvre Museum",
+      "description": "Art and archeology museum in Paris, France",
+      "url": "https://en.wikipedia.org/wiki/Louvre",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Cour%20Napol%C3%A9on%20at%20night%20-%20Louvre.jpg?width=480",
+      "views": 171
+    },
+    {
+      "title": "Notre-Dame de Paris",
+      "description": "Cathedral in Paris",
+      "url": "https://en.wikipedia.org/wiki/Notre-Dame_de_Paris",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Notre-Dame%20de%20Paris%202013-07-24.jpg?width=480",
+      "views": 125
+    },
+    {
+      "title": "Musée d'Orsay",
+      "description": "Art museum in Paris, France",
+      "url": "https://en.wikipedia.org/wiki/Mus%C3%A9e_d%27Orsay",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Gare%20d%27Orsay%20%2849570190081%29.jpg?width=480",
+      "views": 122
+    },
+    {
+      "title": "Bibliothèque nationale de France",
+      "description": "National library of France in Paris",
+      "url": "https://en.wikipedia.org/wiki/Biblioth%C3%A8que_nationale_de_France",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Biblioth%C3%A8que%20Mitterrand%20Mai%202022.jpg?width=480",
+      "views": 92
+    },
+    {
+      "title": "Arc de Triomphe",
+      "description": "Triumphal arch in Paris",
+      "url": "https://en.wikipedia.org/wiki/Arc_de_Triomphe",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Arc%20de%20Triomphe%20-%20Ao%C3%BBt%202026.jpg?width=480",
+      "views": 86
+    }
+  ],
+  "updatedAt": "2026-12-10T21:27:30.729Z"
+}

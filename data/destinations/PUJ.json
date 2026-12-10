@@ -1,0 +1,104 @@
+{
+  "code": "PUJ",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Club_Med_%28Punta_Cana%29.jpg/1280px-Club_Med_%28Punta_Cana%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "imagePage": "https://en.wikipedia.org/wiki/Punta_Cana",
+  "summary": "Punta Cana is a resort town in the easternmost region of the Dominican Republic. It was politically incorporated as the \"Verón–Punta Cana Touristic Municipal District\" in 2006, and it is subject to the municipality of Higüey. According to the 2022 census, this township or district had a population of 138,919 inhabitants.",
+  "climate": [
+    {
+      "m": 1,
+      "hi": 81,
+      "lo": 74,
+      "rainDays": 15
+    },
+    {
+      "m": 2,
+      "hi": 81,
+      "lo": 74,
+      "rainDays": 19
+    },
+    {
+      "m": 3,
+      "hi": 82,
+      "lo": 74,
+      "rainDays": 15
+    },
+    {
+      "m": 4,
+      "hi": 82,
+      "lo": 74,
+      "rainDays": 18
+    },
+    {
+      "m": 5,
+      "hi": 84,
+      "lo": 76,
+      "rainDays": 19
+    },
+    {
+      "m": 6,
+      "hi": 85,
+      "lo": 78,
+      "rainDays": 21
+    },
+    {
+      "m": 7,
+      "hi": 85,
+      "lo": 78,
+      "rainDays": 23
+    },
+    {
+      "m": 8,
+      "hi": 86,
+      "lo": 78,
+      "rainDays": 22
+    },
+    {
+      "m": 9,
+      "hi": 87,
+      "lo": 78,
+      "rainDays": 18
+    },
+    {
+      "m": 10,
+      "hi": 86,
+      "lo": 77,
+      "rainDays": 18
+    },
+    {
+      "m": 11,
+      "hi": 84,
+      "lo": 76,
+      "rainDays": 20
+    },
+    {
+      "m": 12,
+      "hi": 82,
+      "lo": 75,
+      "rainDays": 17
+    }
+  ],
+  "attractions": [
+    {
+      "title": "Basílica Catedral Nuestra Señora de la Altagracia",
+      "description": "Basilica in the Dominican Republic",
+      "url": "https://en.wikipedia.org/wiki/Basilica-Cathedral_of_Our_Lady_of_Altagracia",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Bas%C3%ADlicaHig%C3%BCey.jpg?width=480",
+      "views": 11
+    },
+    {
+      "title": "Cotubanamá National Park",
+      "description": "National park in the Dominican Republic",
+      "url": "https://en.wikipedia.org/wiki/Cotubanam%C3%A1_National_Park",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Isla%20Saona%20III.jpg?width=480",
+      "views": 8
+    },
+    {
+      "title": "Macao playa turística",
+      "description": "Dominican Republic turismo",
+      "url": "https://en.wikipedia.org/wiki/Macao_Beach",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Playa%20Macao%20Dominican%20Republic.jpg?width=480",
+      "views": 3
+    }
+  ],
+  "updatedAt": "2026-12-10T20:58:01.576Z"
+}

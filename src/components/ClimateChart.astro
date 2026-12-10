@@ -1,0 +1,40 @@
+---
+import ChartHover from './ChartHover.astro';
+import type { ClimateMonth } from '../lib/types';
+import { monthName } from '../lib/format';
+
+interface Props { climate: ClimateMonth[]; title: string; highlight?: number }
+const { climate, title, highlight } = Astro.props;
+const W = 640, H = 230, T = 22, B = 46, L = 8, R = 8;
+const lo = Math.min(...climate.map((c) => c.lo)) - 6;
+const hi = Math.max(...climate.map((c) => c.hi)) + 6;
+const y = (v: number) => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
+const slot = (W - L - R) / 12;
+const bw = Math.min(26, slot - 14);
+---
+{climate.length === 12 && (
+  <figure class="chart">
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={title}>
+      {climate.map((c, i) => {
+        const cx = L + slot * i + slot / 2;
+        const on = highlight === c.m;
+        return (
+          <g>
+            {on && <rect x={cx - slot / 2 + 2} y={4} width={slot - 4} height={H - 8} rx="14" fill="#eef3c4" />}
+            <rect data-mark={`m${c.m}`} x={cx - bw / 2} y={y(c.hi)} width={bw} height={Math.max(4, y(c.lo) - y(c.hi))} rx={bw / 2}
+              fill="#1d2a17" fill-opacity={on ? 1 : 0.75} />
+            <text x={cx} y={y(c.hi) - 7} text-anchor="middle" font-size="12" font-weight="600" fill="#1d2a17">{c.hi}°</text>
+            <text x={cx} y={y(c.lo) + 15} text-anchor="middle" font-size="11" fill="#73786d">{c.lo}°</text>
+            <text x={cx} y={H - 22} text-anchor="middle" font-size="12" fill={on ? '#1d2a17' : '#73786d'} font-weight={on ? 600 : 400}>{monthName(c.m).slice(0, 3)}</text>
+            <text x={cx} y={H - 6} text-anchor="middle" font-size="10" fill="#73786d">{c.rainDays}d☂</text>
+            <rect x={cx - slot / 2} y={0} width={slot} height={H} fill="transparent" tabindex="0"
+              data-key={`m${c.m}`} data-cx={cx} data-cy={y(c.hi) - 14}
+              data-tip={`${monthName(c.m)} · high <b>${c.hi}°F</b>, low ${c.lo}°F · ~${c.rainDays} rainy days`} />
+          </g>
+        );
+      })}
+    </svg>
+    <div class="tip"></div>
+  </figure>
+)}
+<ChartHover />

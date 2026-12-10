@@ -1,0 +1,139 @@
+{
+  "code": "LAS",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Center_Strip_Before_Sunrise.jpg/1280px-Center_Strip_Before_Sunrise.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "imagePage": "https://en.wikipedia.org/wiki/Las_Vegas",
+  "summary": "Las Vegas, colloquially shortened to Vegas, is the most populous city in the U.S. state of Nevada and the county seat of Clark County. It is the 24th-most populous city in the United States, with 641,903 residents at the 2020 census. The Las Vegas metropolitan area has an estimated 2.4 million residents and is the 29th-largest metropolitan area in the country. Las Vegas is an internationally renowned major resort city, known primarily for its gambling, shopping, fine dining, entertainment, and nightlife. Most of these venues are located in downtown Las Vegas or on the Las Vegas Strip, which is outside city limits in the unincorporated towns of Paradise and Winchester. The Las Vegas Valley serves as the leading financial, commercial, and cultural center in Nevada.",
+  "climate": [
+    {
+      "m": 1,
+      "hi": 57,
+      "lo": 37,
+      "rainDays": 3
+    },
+    {
+      "m": 2,
+      "hi": 63,
+      "lo": 42,
+      "rainDays": 2
+    },
+    {
+      "m": 3,
+      "hi": 69,
+      "lo": 47,
+      "rainDays": 4
+    },
+    {
+      "m": 4,
+      "hi": 81,
+      "lo": 56,
+      "rainDays": 0
+    },
+    {
+      "m": 5,
+      "hi": 90,
+      "lo": 65,
+      "rainDays": 1
+    },
+    {
+      "m": 6,
+      "hi": 102,
+      "lo": 76,
+      "rainDays": 1
+    },
+    {
+      "m": 7,
+      "hi": 107,
+      "lo": 82,
+      "rainDays": 1
+    },
+    {
+      "m": 8,
+      "hi": 103,
+      "lo": 79,
+      "rainDays": 3
+    },
+    {
+      "m": 9,
+      "hi": 96,
+      "lo": 72,
+      "rainDays": 1
+    },
+    {
+      "m": 10,
+      "hi": 83,
+      "lo": 60,
+      "rainDays": 1
+    },
+    {
+      "m": 11,
+      "hi": 67,
+      "lo": 46,
+      "rainDays": 2
+    },
+    {
+      "m": 12,
+      "hi": 60,
+      "lo": 40,
+      "rainDays": 2
+    }
+  ],
+  "attractions": [
+    {
+      "title": "The STRAT Hotel, Casino & SkyPod",
+      "description": "Hotel, casino, and tower located in Las Vegas",
+      "url": "https://en.wikipedia.org/wiki/The_Strat",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Stratosphere%20Las%20Vegas%20-%20November%202003.jpg?width=480",
+      "views": 32
+    },
+    {
+      "title": "Adventuredome",
+      "description": "Indoor amusement park at Circus Circus in Winchester, Nevada, USA",
+      "url": "https://en.wikipedia.org/wiki/Adventuredome",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Circus%20Circus%20Las%20Vegas%2020080322.jpg?width=480",
+      "views": 8
+    },
+    {
+      "title": "Guggenheim Hermitage Museum",
+      "description": "In Paradise, Nevada",
+      "url": "https://en.wikipedia.org/wiki/Guggenheim_Hermitage_Museum",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/The%20Las%20Vegas%20Guggenheim%2C%20at%20the%20Venetian.jpg?width=480",
+      "views": 7
+    },
+    {
+      "title": "Shark Reef at Mandalay Bay",
+      "description": "Aquarium in Nevada, United States",
+      "url": "https://en.wikipedia.org/wiki/Shark_Reef_Aquarium",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Requin%20%C3%A0%20Shark%20Reef.jpg?width=480",
+      "views": 6
+    },
+    {
+      "title": "Neon Museum",
+      "description": "Art museum in Las Vegas, Nevada",
+      "url": "https://en.wikipedia.org/wiki/Neon_Museum",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/The%20Neon%20Museum%20%2835729213455%29.jpg?width=480",
+      "views": 6
+    },
+    {
+      "title": "Tule Springs Fossil Beds National Monument",
+      "description": "United States National Monument",
+      "url": "https://en.wikipedia.org/wiki/Tule_Springs_Fossil_Beds_National_Monument",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Tule%20Springs%20Fossil%20Beds%20National%20Monument.jpg?width=480",
+      "views": 5
+    },
+    {
+      "title": "Guardian Angel Cathedral",
+      "description": "Catholic cathedral in Las Vegas, Nevada, United States",
+      "url": "https://en.wikipedia.org/wiki/Guardian_Angel_Cathedral",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Guardian%20Angel%20Catholic%20Cathedral%2C%20Las%20Vegas%2C%20Nevada.jpg?width=480",
+      "views": 5
+    },
+    {
+      "title": "Mob Museum",
+      "description": "Organized crime and law enforcement museum in Las Vegas, Nevada",
+      "url": "https://en.wikipedia.org/wiki/Mob_Museum",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Mob%20Museum.jpg?width=480",
+      "views": 5
+    }
+  ],
+  "updatedAt": "2026-12-10T21:02:11.375Z"
+}

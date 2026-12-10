@@ -1,0 +1,139 @@
+{
+  "code": "MBJ",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Montego_Bay_Photo_Don_Ramey_Logan.jpg/1280px-Montego_Bay_Photo_Don_Ramey_Logan.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "imagePage": "https://en.wikipedia.org/wiki/Montego_Bay",
+  "summary": "Montego Bay is the capital of the parish of St. James in Jamaica. The city is the fourth most populous urban area in the country, after Kingston, Spanish Town, and Portmore, which form the Greater Kingston Metropolitan Area, home to more than half a million people. As a result, Montego Bay is the second-largest anglophone city in the Caribbean, after Kingston.",
+  "climate": [
+    {
+      "m": 1,
+      "hi": 83,
+      "lo": 71,
+      "rainDays": 10
+    },
+    {
+      "m": 2,
+      "hi": 83,
+      "lo": 71,
+      "rainDays": 11
+    },
+    {
+      "m": 3,
+      "hi": 85,
+      "lo": 71,
+      "rainDays": 15
+    },
+    {
+      "m": 4,
+      "hi": 86,
+      "lo": 73,
+      "rainDays": 20
+    },
+    {
+      "m": 5,
+      "hi": 87,
+      "lo": 74,
+      "rainDays": 23
+    },
+    {
+      "m": 6,
+      "hi": 88,
+      "lo": 76,
+      "rainDays": 22
+    },
+    {
+      "m": 7,
+      "hi": 88,
+      "lo": 77,
+      "rainDays": 16
+    },
+    {
+      "m": 8,
+      "hi": 89,
+      "lo": 77,
+      "rainDays": 19
+    },
+    {
+      "m": 9,
+      "hi": 89,
+      "lo": 77,
+      "rainDays": 22
+    },
+    {
+      "m": 10,
+      "hi": 87,
+      "lo": 76,
+      "rainDays": 24
+    },
+    {
+      "m": 11,
+      "hi": 85,
+      "lo": 75,
+      "rainDays": 15
+    },
+    {
+      "m": 12,
+      "hi": 84,
+      "lo": 73,
+      "rainDays": 13
+    }
+  ],
+  "attractions": [
+    {
+      "title": "Hedonism Resorts",
+      "description": "Adults-only resort chain; now only one resort, Hedonism II",
+      "url": "https://en.wikipedia.org/wiki/Hedonism_Resorts",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Hedonism%20II%20Nude%20Beach%20Swinger%20Social%20Network.jpg?width=480",
+      "views": 5
+    },
+    {
+      "title": "Green Grotto Caves",
+      "description": "Caves in Jamaica",
+      "url": "https://en.wikipedia.org/wiki/Green_Grotto_Caves",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Jamaica%20Discovery%20Bay%20Green%20Grotto%20Caves%205.jpg?width=480",
+      "views": 5
+    },
+    {
+      "title": "Mayfield Falls",
+      "description": "Waterfall on the Mayfield River in Jamaica",
+      "url": "https://en.wikipedia.org/wiki/Mayfield_Falls",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/P1220021-The%20rope%20bridge%20at%20The%20River%20Walk.jpg?width=480",
+      "views": 2
+    },
+    {
+      "title": "Doctor's Cave Beach Club",
+      "description": "Beach in St James, Jamaica",
+      "url": "https://en.wikipedia.org/wiki/Doctor%27s_Cave_Beach_Club",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Doctors-Cave-Beach.jpg?width=480",
+      "views": 2
+    },
+    {
+      "title": "Whitehouse Beach",
+      "description": "Beach in Westmoreland, Jamaica",
+      "url": "https://en.wikipedia.org/wiki/Whitehouse_Beach",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Whitehouse-ivan-damage.jpg?width=480",
+      "views": 2
+    },
+    {
+      "title": "Font Hill Beach",
+      "description": "Beach in St Elizabeth, Jamaica",
+      "url": "https://en.wikipedia.org/wiki/Font_Hill_Beach",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Fonthill-beach.jpg?width=480",
+      "views": 2
+    },
+    {
+      "title": "Bluefields Beach",
+      "description": "Beach in Wetmoreland, Jamaica",
+      "url": "https://en.wikipedia.org/wiki/Bluefields_Beach",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Bluefields%20Beach%2C%20Jamaica.jpg?width=480",
+      "views": 2
+    },
+    {
+      "title": "Roaring River Park",
+      "description": "Park in Jamaica",
+      "url": "https://en.wikipedia.org/wiki/Roaring_River_Park",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Roaring%20River%20Estate.jpg?width=480",
+      "views": 1
+    }
+  ],
+  "updatedAt": "2026-12-10T20:57:54.754Z"
+}

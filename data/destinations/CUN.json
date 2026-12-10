@@ -1,0 +1,125 @@
+{
+  "code": "CUN",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Cancun_Strand_Luftbild_%2822143397586%29.jpg/1280px-Cancun_Strand_Luftbild_%2822143397586%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "imagePage": "https://en.wikipedia.org/wiki/Canc%C3%BAn",
+  "summary": "Cancún is the most populous city in the state of Quintana Roo, located in southeast Mexico, on the northeast coast of the Yucatán Peninsula. It is a significant tourist destination in Mexico and the seat of the municipality of Benito Juárez. The city is situated on the Caribbean Sea and is one of Mexico's easternmost points. Cancún is located just north of Mexico's Caribbean coast resort area known as the Riviera Maya. It encompasses the Hotel Zone, which is the main area for tourism.",
+  "climate": [
+    {
+      "m": 1,
+      "hi": 80,
+      "lo": 71,
+      "rainDays": 14
+    },
+    {
+      "m": 2,
+      "hi": 81,
+      "lo": 72,
+      "rainDays": 12
+    },
+    {
+      "m": 3,
+      "hi": 84,
+      "lo": 74,
+      "rainDays": 10
+    },
+    {
+      "m": 4,
+      "hi": 85,
+      "lo": 75,
+      "rainDays": 7
+    },
+    {
+      "m": 5,
+      "hi": 88,
+      "lo": 77,
+      "rainDays": 9
+    },
+    {
+      "m": 6,
+      "hi": 87,
+      "lo": 77,
+      "rainDays": 20
+    },
+    {
+      "m": 7,
+      "hi": 88,
+      "lo": 78,
+      "rainDays": 17
+    },
+    {
+      "m": 8,
+      "hi": 89,
+      "lo": 78,
+      "rainDays": 20
+    },
+    {
+      "m": 9,
+      "hi": 88,
+      "lo": 77,
+      "rainDays": 20
+    },
+    {
+      "m": 10,
+      "hi": 86,
+      "lo": 75,
+      "rainDays": 19
+    },
+    {
+      "m": 11,
+      "hi": 83,
+      "lo": 73,
+      "rainDays": 16
+    },
+    {
+      "m": 12,
+      "hi": 81,
+      "lo": 72,
+      "rainDays": 14
+    }
+  ],
+  "attractions": [
+    {
+      "title": "Cancun Underwater Museum",
+      "description": "Underwater museum in Cancún, Mexico",
+      "url": "https://en.wikipedia.org/wiki/Canc%C3%BAn_Underwater_Museum",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Musa%202%20%2813752167685%29.jpg?width=480",
+      "views": 12
+    },
+    {
+      "title": "El Meco",
+      "description": "Maya site in the coast of Quintana Roo, Mexico",
+      "url": "https://en.wikipedia.org/wiki/El_Meco",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/El%20Meco%20Site%20Cancun%2C%20Mexico%20%288950893633%29.jpg?width=480",
+      "views": 6
+    },
+    {
+      "title": "El Rey archaeological site",
+      "description": "Archaeological site in Quintana Roo, Mexico",
+      "url": "https://en.wikipedia.org/wiki/El_Rey_archaeological_site",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/CancunRuins2002.jpg?width=480",
+      "views": 6
+    },
+    {
+      "title": "Hotel Zone",
+      "description": "Tourist area in Cancún",
+      "url": "https://en.wikipedia.org/wiki/Hotel_Zone_(Canc%C3%BAn)",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Skyline%20cancun%20mexico.%20%2824209557802%29.jpg?width=480",
+      "views": 4
+    },
+    {
+      "title": "Mayan Museum of Cancún",
+      "description": "Museum in Cancún",
+      "url": "https://en.wikipedia.org/wiki/Mayan_Museum_of_Canc%C3%BAn",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Museo%20Maya%20de%20Cancun.jpg?width=480",
+      "views": 3
+    },
+    {
+      "title": "Yamil Lu'um",
+      "description": "Maya site in Quintana Roo, Mexico",
+      "url": "https://en.wikipedia.org/wiki/Yamil_Lu%27um",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Yamiluum1.JPG?width=480",
+      "views": 2
+    }
+  ],
+  "updatedAt": "2026-12-10T20:57:37.530Z"
+}

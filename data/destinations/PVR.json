@@ -1,0 +1,104 @@
+{
+  "code": "PVR",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/4/44/Collage_Puerto_Vallarta.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "imagePage": "https://en.wikipedia.org/wiki/Puerto_Vallarta",
+  "summary": "Puerto Vallarta is a Mexican resort city on Bahía de Banderas of the Pacific coast of the Mexican state of Jalisco. Puerto Vallarta is the second largest urban agglomeration in the state after the Guadalajara metropolitan area. The city of Puerto Vallarta is the government seat of the municipality of Puerto Vallarta, which comprises the city as well as population centers outside of the city, extending from Boca de Tomatlán to the Nayarit border. The city is located at 20°40′N 105°16′W. The municipality has an area of 681 square kilometres (262.9 sq mi). To the north, it borders the southwest of the state of Nayarit. To the east, it borders the municipality of Mascota and San Sebastián del Oeste, and to the south, it borders the municipalities of Talpa de Allende and Cabo Corrientes.",
+  "climate": [
+    {
+      "m": 1,
+      "hi": 78,
+      "lo": 63,
+      "rainDays": 1
+    },
+    {
+      "m": 2,
+      "hi": 79,
+      "lo": 62,
+      "rainDays": 1
+    },
+    {
+      "m": 3,
+      "hi": 79,
+      "lo": 61,
+      "rainDays": 0
+    },
+    {
+      "m": 4,
+      "hi": 81,
+      "lo": 64,
+      "rainDays": 0
+    },
+    {
+      "m": 5,
+      "hi": 85,
+      "lo": 69,
+      "rainDays": 1
+    },
+    {
+      "m": 6,
+      "hi": 86,
+      "lo": 75,
+      "rainDays": 13
+    },
+    {
+      "m": 7,
+      "hi": 87,
+      "lo": 76,
+      "rainDays": 21
+    },
+    {
+      "m": 8,
+      "hi": 87,
+      "lo": 76,
+      "rainDays": 25
+    },
+    {
+      "m": 9,
+      "hi": 87,
+      "lo": 76,
+      "rainDays": 23
+    },
+    {
+      "m": 10,
+      "hi": 87,
+      "lo": 75,
+      "rainDays": 14
+    },
+    {
+      "m": 11,
+      "hi": 85,
+      "lo": 70,
+      "rainDays": 1
+    },
+    {
+      "m": 12,
+      "hi": 82,
+      "lo": 66,
+      "rainDays": 2
+    }
+  ],
+  "attractions": [
+    {
+      "title": "Los Muertos Beach",
+      "description": "Beach in Puerto Vallarta, Mexico",
+      "url": "https://en.wikipedia.org/wiki/Playa_de_los_Muertos_(Puerto_Vallarta)",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Playa%20de%20Los%20Muertos.jpg?width=480",
+      "views": 6
+    },
+    {
+      "title": "Vallarta Botanical Gardens",
+      "description": "Botanical garden in Jalisco, Mexico",
+      "url": "https://en.wikipedia.org/wiki/Vallarta_Botanical_Garden",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/VBG%20Visitor%20Center.jpg?width=480",
+      "views": 6
+    },
+    {
+      "title": "Playa Olas Altas",
+      "description": "Beach in Puerto Vallarta, Jalisco, Mexico",
+      "url": "https://en.wikipedia.org/wiki/Playa_Olas_Altas",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Playa%20Olas%20Altas%202.jpg?width=480",
+      "views": 1
+    }
+  ],
+  "updatedAt": "2026-12-10T20:57:50.744Z"
+}

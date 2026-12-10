@@ -1,0 +1,118 @@
+{
+  "code": "MIA",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Little_Havana%2C_Miami%2C_Florida_2021_-_Welcome.jpg/1280px-Little_Havana%2C_Miami%2C_Florida_2021_-_Welcome.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "imagePage": "https://en.wikipedia.org/wiki/Miami",
+  "summary": "Miami is a coastal city in the southeast portion of the U.S. state of Florida, and the county seat of Miami-Dade County. It is the second-most populous city proper in Florida, with a population of 442,241 at the 2020 census. The Miami metropolitan area in South Florida has an estimated 6.39 million residents, ranking as the fifth-largest metropolitan area in the Southeast and eighth-largest metropolitan area in the United States. According to the Globalization and World Cities (GaWC) Research Network, Miami is classified as a Beta+ global city. Miami has the third-largest skyline in the U.S. with over 300 high-rises, 70 of which exceed 492 ft (150 m).",
+  "climate": [
+    {
+      "m": 1,
+      "hi": 75,
+      "lo": 62,
+      "rainDays": 10
+    },
+    {
+      "m": 2,
+      "hi": 78,
+      "lo": 66,
+      "rainDays": 11
+    },
+    {
+      "m": 3,
+      "hi": 80,
+      "lo": 68,
+      "rainDays": 10
+    },
+    {
+      "m": 4,
+      "hi": 81,
+      "lo": 70,
+      "rainDays": 12
+    },
+    {
+      "m": 5,
+      "hi": 86,
+      "lo": 74,
+      "rainDays": 14
+    },
+    {
+      "m": 6,
+      "hi": 85,
+      "lo": 76,
+      "rainDays": 23
+    },
+    {
+      "m": 7,
+      "hi": 88,
+      "lo": 78,
+      "rainDays": 19
+    },
+    {
+      "m": 8,
+      "hi": 89,
+      "lo": 78,
+      "rainDays": 23
+    },
+    {
+      "m": 9,
+      "hi": 87,
+      "lo": 76,
+      "rainDays": 24
+    },
+    {
+      "m": 10,
+      "hi": 84,
+      "lo": 74,
+      "rainDays": 17
+    },
+    {
+      "m": 11,
+      "hi": 80,
+      "lo": 69,
+      "rainDays": 12
+    },
+    {
+      "m": 12,
+      "hi": 77,
+      "lo": 66,
+      "rainDays": 11
+    }
+  ],
+  "attractions": [
+    {
+      "title": "Biscayne National Park",
+      "description": "180,000 acres of mostly waterways, in Florida (US), managed by the National Park Service",
+      "url": "https://en.wikipedia.org/wiki/Biscayne_National_Park",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Biscayne%20NP%20snorkeling.jpg?width=480",
+      "views": 38
+    },
+    {
+      "title": "Vizcaya Museum and Gardens",
+      "description": "Historic estate on Biscayne Bay; Coconut Grove neighborhood of Miami, Florida",
+      "url": "https://en.wikipedia.org/wiki/Vizcaya_Museum_and_Gardens",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Villa%20Vizcaya%2020110228.jpg?width=480",
+      "views": 15
+    },
+    {
+      "title": "Miami Seaquarium",
+      "description": "Oceanarium in Florida, United States",
+      "url": "https://en.wikipedia.org/wiki/Miami_Seaquarium",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Miamiseaquariumlolita.jpg?width=480",
+      "views": 13
+    },
+    {
+      "title": "Pérez Art Museum Miami",
+      "description": "Art museum in Miami",
+      "url": "https://en.wikipedia.org/wiki/P%C3%A9rez_Art_Museum_Miami",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/PAMM%20MRD%2023.jpg?width=480",
+      "views": 12
+    },
+    {
+      "title": "Zoo Miami",
+      "description": "Zoological park and garden in Miami, in the United States",
+      "url": "https://en.wikipedia.org/wiki/Zoo_Miami",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Flamingos%20Miami%20MetroZoo.jpg?width=480",
+      "views": 11
+    }
+  ],
+  "updatedAt": "2026-12-10T21:01:33.761Z"
+}

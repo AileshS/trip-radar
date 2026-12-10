@@ -1,0 +1,118 @@
+{
+  "code": "TYO",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Skyscrapers_of_Shinjuku_2009_January.jpg/1280px-Skyscrapers_of_Shinjuku_2009_January.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "imagePage": "https://en.wikipedia.org/wiki/Tokyo",
+  "summary": "Tokyo, officially the Tokyo Metropolis, is the capital and most populous city of Japan. The population of the city proper was over 14 million as of 2023. The Greater Tokyo Area, which includes Tokyo and parts of six neighboring prefectures, is the third-most populous metropolitan area in the world, with 33 million residents as of 2025.",
+  "climate": [
+    {
+      "m": 1,
+      "hi": 49,
+      "lo": 32,
+      "rainDays": 4
+    },
+    {
+      "m": 2,
+      "hi": 52,
+      "lo": 34,
+      "rainDays": 6
+    },
+    {
+      "m": 3,
+      "hi": 60,
+      "lo": 42,
+      "rainDays": 12
+    },
+    {
+      "m": 4,
+      "hi": 67,
+      "lo": 51,
+      "rainDays": 12
+    },
+    {
+      "m": 5,
+      "hi": 73,
+      "lo": 58,
+      "rainDays": 14
+    },
+    {
+      "m": 6,
+      "hi": 81,
+      "lo": 66,
+      "rainDays": 14
+    },
+    {
+      "m": 7,
+      "hi": 89,
+      "lo": 75,
+      "rainDays": 13
+    },
+    {
+      "m": 8,
+      "hi": 91,
+      "lo": 77,
+      "rainDays": 13
+    },
+    {
+      "m": 9,
+      "hi": 84,
+      "lo": 71,
+      "rainDays": 14
+    },
+    {
+      "m": 10,
+      "hi": 72,
+      "lo": 58,
+      "rainDays": 11
+    },
+    {
+      "m": 11,
+      "hi": 63,
+      "lo": 47,
+      "rainDays": 7
+    },
+    {
+      "m": 12,
+      "hi": 53,
+      "lo": 36,
+      "rainDays": 5
+    }
+  ],
+  "attractions": [
+    {
+      "title": "Tokyo Tower",
+      "description": "Tower in Tokyo, Japan",
+      "url": "https://en.wikipedia.org/wiki/Tokyo_Tower",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Tokyo%20Tower%202023.jpg?width=480",
+      "views": 69
+    },
+    {
+      "title": "National Diet Library",
+      "description": "National library in Japan",
+      "url": "https://en.wikipedia.org/wiki/National_Diet_Library",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/NDL%20Tokyo01st3200.jpg?width=480",
+      "views": 68
+    },
+    {
+      "title": "Yasukuni Shrine",
+      "description": "Shinto shrine in Tokyo, Japan",
+      "url": "https://en.wikipedia.org/wiki/Yasukuni_Shrine",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/2018%20Haiden%20%28Yasukuni%20Shrine%29.jpg?width=480",
+      "views": 51
+    },
+    {
+      "title": "Tokyo Imperial Palace",
+      "description": "Main residence of the Emperor of Japan",
+      "url": "https://en.wikipedia.org/wiki/Tokyo_Imperial_Palace",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Tatsumi-yagura%2C%20Tokyo%20Imperial%20Palace%20%2852158185625%29.jpg?width=480",
+      "views": 46
+    },
+    {
+      "title": "Edo Castle",
+      "description": "Castle in Tokyo, Japan",
+      "url": "https://en.wikipedia.org/wiki/Edo_Castle",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Tokyo%20Imperial%20Palace%20Aerial%20photograph%202019.jpg?width=480",
+      "views": 40
+    }
+  ],
+  "updatedAt": "2026-12-10T21:28:58.587Z"
+}

@@ -1,0 +1,1414 @@
+{
+  "updatedAt": "2026-12-10T20:56:43.414Z",
+  "months": [
+    {
+      "month": "2026-12",
+      "label": "December 2026",
+      "breakName": "Winter Break",
+      "picks": [
+        {
+          "dest": "PUJ",
+          "score": 91,
+          "price": 411,
+          "origin": "HOU",
+          "depart": "2026-12-16",
+          "ret": "2026-12-21",
+          "tier": "steal",
+          "reasons": [
+            "37% below typical from HOU",
+            "~82°F highs",
+            "Fits Winter Break"
+          ]
+        },
+        {
+          "dest": "HNL",
+          "score": 79,
+          "price": 812,
+          "origin": "DFW",
+          "depart": "2026-12-20",
+          "ret": "2026-12-26",
+          "tier": "normal",
+          "reasons": [
+            "Great weather: ~79°F highs, 8 rainy days",
+            "Fits Winter Break"
+          ]
+        },
+        {
+          "dest": "ROM",
+          "score": 78,
+          "price": 882,
+          "origin": "HOU",
+          "depart": "2026-12-27",
+          "ret": "2027-01-06",
+          "tier": "normal",
+          "reasons": [
+            "7% below typical from HOU",
+            "Great weather: ~57°F highs, 9 rainy days",
+            "Fits Winter Break"
+          ]
+        },
+        {
+          "dest": "MCO",
+          "score": 77,
+          "price": 292,
+          "origin": "HOU",
+          "depart": "2026-12-16",
+          "ret": "2026-12-21",
+          "tier": "normal",
+          "reasons": [
+            "Great weather: ~72°F highs, 5 rainy days",
+            "Fits Winter Break"
+          ]
+        },
+        {
+          "dest": "PAR",
+          "score": 76,
+          "price": 684,
+          "origin": "HOU",
+          "depart": "2026-12-19",
+          "ret": "2026-12-28",
+          "tier": "deal",
+          "reasons": [
+            "27% below typical from HOU",
+            "~48°F highs",
+            "Fits Winter Break"
+          ]
+        },
+        {
+          "dest": "LIR",
+          "score": 75,
+          "price": 653,
+          "origin": "DFW",
+          "depart": "2026-12-15",
+          "ret": "2026-12-22",
+          "tier": "normal",
+          "reasons": [
+            "Great weather: ~89°F highs, 6 rainy days",
+            "Fits Winter Break"
+          ]
+        },
+        {
+          "dest": "SJD",
+          "score": 74,
+          "price": 520,
+          "origin": "DFW",
+          "depart": "2026-12-14",
+          "ret": "2026-12-20",
+          "tier": "normal",
+          "reasons": [
+            "Great weather: ~82°F highs, 1 rainy days",
+            "Fits Winter Break"
+          ]
+        },
+        {
+          "dest": "MBJ",
+          "score": 74,
+          "price": 596,
+          "origin": "HOU",
+          "depart": "2026-12-15",
+          "ret": "2026-12-20",
+          "tier": "normal",
+          "reasons": [
+            "Great weather: ~84°F highs, 13 rainy days",
+            "Fits Winter Break"
+          ]
+        }
+      ]
+    },
+    {
+      "month": "2027-01",
+      "label": "January 2027",
+      "breakName": "Winter Break",
+      "picks": [
+        {
+          "dest": "HNL",
+          "score": 99,
+          "price": 540,
+          "origin": "AUS",
+          "depart": "2027-01-03",
+          "ret": "2027-01-08",
+          "tier": "deal",
+          "reasons": [
+            "31% below typical from AUS",
+            "Great weather: ~78°F highs, 9 rainy days",
+            "Fits Winter Break"
+          ]
+        },
+        {
+          "dest": "SJD",
+          "score": 79,
+          "price": 422,
+          "origin": "AUS",
+          "depart": "2027-01-14",
+          "ret": "2027-01-21",
+          "tier": "normal",
+          "reasons": [
+            "7% below typical from AUS",
+            "Great weather: ~77°F highs, 0 rainy days",
+            "Fits Winter Break"
+          ]
+        },
+        {
+          "dest": "PVR",
+          "score": 77,
+          "price": 396,
+          "origin": "DFW",
+          "depart": "2027-01-04",
+          "ret": "2027-01-09",
+          "tier": "normal",
+          "reasons": [
+            "Great weather: ~78°F highs, 1 rainy days",
+            "Fits Winter Break"
+          ]
+        },
+        {
+          "dest": "LAS",
+          "score": 77,
+          "price": 176,
+          "origin": "DFW",
+          "depart": "2027-01-27",
+          "ret": "2027-02-03",
+          "tier": "normal",
+          "reasons": [
+            "Great weather: ~57°F highs, 3 rainy days",
+            "Fits Winter Break"
+          ]
+        },
+        {
+          "dest": "MCO",
+          "score": 75,
+          "price": 208,
+          "origin": "HOU",
+          "depart": "2027-01-13",
+          "ret": "2027-01-20",
+          "tier": "normal",
+          "reasons": [
+            "Great weather: ~68°F highs, 7 rainy days",
+            "Fits Winter Break"
+          ]
+        },
+        {
+          "dest": "SJU",
+          "score": 74,
+          "price": 417,
+          "origin": "HOU",
+          "depart": "2027-01-25",
+          "ret": "2027-01-31",
+          "tier": "normal",
+          "reasons": [
+            "Great weather: ~82°F highs, 12 rainy days",
+            "Fits Winter Break"
+          ]
+        },
+        {
+          "dest": "LIR",
+          "score": 74,
+          "price": 574,
+          "origin": "HOU",
+          "depart": "2027-01-18",
+          "ret": "2027-01-23",
+          "tier": "normal",
+          "reasons": [
+            "Great weather: ~91°F highs, 4 rainy days",
+            "Fits Winter Break"
+          ]
+        },
+        {
+          "dest": "LON",
+          "score": 74,
+          "price": 411,
+          "origin": "HOU",
+          "depart": "2027-01-06",
+          "ret": "2027-01-17",
+          "tier": "steal",
+          "reasons": [
+            "40% below typical from HOU",
+            "Weather risk: ~45°F highs, 11 rainy days",
+            "Fits Winter Break"
+          ]
+        }
+      ]
+    },
+    {
+      "month": "2027-02",
+      "label": "February 2027",
+      "breakName": null,
+      "picks": [
+        {
+          "dest": "MBJ",
+          "score": 82,
+          "price": 409,
+          "origin": "HOU",
+          "depart": "2027-02-10",
+          "ret": "2027-02-17",
+          "tier": "deal",
+          "reasons": [
+            "24% below typical from HOU",
+            "Great weather: ~83°F highs, 11 rainy days"
+          ]
+        },
+        {
+          "dest": "SJU",
+          "score": 81,
+          "price": 322,
+          "origin": "AUS",
+          "depart": "2027-02-11",
+          "ret": "2027-02-16",
+          "tier": "deal",
+          "reasons": [
+            "35% below typical from AUS",
+            "~82°F highs"
+          ]
+        },
+        {
+          "dest": "SJD",
+          "score": 72,
+          "price": 418,
+          "origin": "DFW",
+          "depart": "2027-02-25",
+          "ret": "2027-03-03",
+          "tier": "normal",
+          "reasons": [
+            "8% below typical from DFW",
+            "Great weather: ~79°F highs, 0 rainy days"
+          ]
+        },
+        {
+          "dest": "LAS",
+          "score": 69,
+          "price": 188,
+          "origin": "DFW",
+          "depart": "2027-02-06",
+          "ret": "2027-02-11",
+          "tier": "normal",
+          "reasons": [
+            "Great weather: ~63°F highs, 2 rainy days"
+          ]
+        },
+        {
+          "dest": "ROM",
+          "score": 67,
+          "price": 757,
+          "origin": "DFW",
+          "depart": "2027-02-05",
+          "ret": "2027-02-14",
+          "tier": "normal",
+          "reasons": [
+            "Great weather: ~59°F highs, 7 rainy days"
+          ]
+        },
+        {
+          "dest": "PVR",
+          "score": 63,
+          "price": 438,
+          "origin": "HOU",
+          "depart": "2027-02-20",
+          "ret": "2027-02-26",
+          "tier": "normal",
+          "reasons": [
+            "Great weather: ~79°F highs, 1 rainy days"
+          ]
+        },
+        {
+          "dest": "HNL",
+          "score": 63,
+          "price": 697,
+          "origin": "DFW",
+          "depart": "2027-02-16",
+          "ret": "2027-02-23",
+          "tier": "normal",
+          "reasons": [
+            "Great weather: ~78°F highs, 7 rainy days"
+          ]
+        },
+        {
+          "dest": "MCO",
+          "score": 61,
+          "price": 240,
+          "origin": "DFW",
+          "depart": "2027-02-02",
+          "ret": "2027-02-08",
+          "tier": "normal",
+          "reasons": [
+            "Great weather: ~75°F highs, 8 rainy days"
+          ]
+        }
+      ]
+    },
+    {
+      "month": "2027-03",
+      "label": "March 2027",
+      "breakName": "Spring Break",
+      "picks": [
+        {
+          "dest": "PAR",
+          "score": 91,
+          "price": 578,
+          "origin": "DFW",
+          "depart": "2027-03-08",
+          "ret": "2027-03-17",
+          "tier": "deal",
+          "reasons": [
+            "29% below typical from DFW",
+            "~56°F highs",
+            "Fits Spring Break"
+          ]
+        },
+        {
+          "dest": "SJD",
+          "score": 81,
+          "price": 481,
+          "origin": "HOU",
+          "depart": "2027-03-02",
+          "ret": "2027-03-09",
+          "tier": "normal",
+          "reasons": [
+            "8% below typical from HOU",
+            "Great weather: ~81°F highs, 0 rainy days",
+            "Fits Spring Break"
+          ]
+        },
+        {
+          "dest": "ROM",
+          "score": 80,
+          "price": 777,
+          "origin": "DFW",
+          "depart": "2027-03-10",
+          "ret": "2027-03-19",
+          "tier": "normal",
+          "reasons": [
+            "7% below typical from DFW",
+            "Great weather: ~62°F highs, 9 rainy days",
+            "Fits Spring Break"
+          ]
+        },
+        {
+          "dest": "PVR",
+          "score": 78,
+          "price": 488,
+          "origin": "DFW",
+          "depart": "2027-03-09",
+          "ret": "2027-03-14",
+          "tier": "normal",
+          "reasons": [
+            "Great weather: ~79°F highs, 0 rainy days",
+            "Fits Spring Break"
+          ]
+        },
+        {
+          "dest": "MCO",
+          "score": 77,
+          "price": 284,
+          "origin": "DFW",
+          "depart": "2027-03-27",
+          "ret": "2027-04-02",
+          "tier": "normal",
+          "reasons": [
+            "Great weather: ~80°F highs, 8 rainy days",
+            "Fits Spring Break"
+          ]
+        },
+        {
+          "dest": "CUN",
+          "score": 75,
+          "price": 460,
+          "origin": "DFW",
+          "depart": "2027-03-27",
+          "ret": "2027-04-02",
+          "tier": "normal",
+          "reasons": [
+            "Great weather: ~84°F highs, 10 rainy days",
+            "Fits Spring Break"
+          ]
+        },
+        {
+          "dest": "TYO",
+          "score": 75,
+          "price": 1193,
+          "origin": "HOU",
+          "depart": "2027-03-11",
+          "ret": "2027-03-22",
+          "tier": "normal",
+          "reasons": [
+            "5% below typical from HOU",
+            "Great weather: ~60°F highs, 12 rainy days",
+            "Fits Spring Break"
+          ]
+        },
+        {
+          "dest": "SJU",
+          "score": 74,
+          "price": 506,
+          "origin": "DFW",
+          "depart": "2027-03-08",
+          "ret": "2027-03-15",
+          "tier": "normal",
+          "reasons": [
+            "7% below typical from DFW",
+            "Great weather: ~83°F highs, 14 rainy days",
+            "Fits Spring Break"
+          ]
+        }
+      ]
+    },
+    {
+      "month": "2027-04",
+      "label": "April 2027",
+      "breakName": null,
+      "picks": [
+        {
+          "dest": "PVR",
+          "score": 91,
+          "price": 251,
+          "origin": "AUS",
+          "depart": "2027-04-22",
+          "ret": "2027-04-27",
+          "tier": "steal",
+          "reasons": [
+            "41% below typical from AUS",
+            "Great weather: ~81°F highs, 0 rainy days"
+          ]
+        },
+        {
+          "dest": "TYO",
+          "score": 83,
+          "price": 1031,
+          "origin": "DFW",
+          "depart": "2027-04-18",
+          "ret": "2027-04-28",
+          "tier": "deal",
+          "reasons": [
+            "26% below typical from DFW",
+            "Great weather: ~67°F highs, 12 rainy days"
+          ]
+        },
+        {
+          "dest": "SEA",
+          "score": 81,
+          "price": 178,
+          "origin": "DFW",
+          "depart": "2027-04-01",
+          "ret": "2027-04-08",
+          "tier": "steal",
+          "reasons": [
+            "41% below typical from DFW",
+            "~56°F highs"
+          ]
+        },
+        {
+          "dest": "SJD",
+          "score": 73,
+          "price": 398,
+          "origin": "DFW",
+          "depart": "2027-04-01",
+          "ret": "2027-04-08",
+          "tier": "normal",
+          "reasons": [
+            "8% below typical from DFW",
+            "Great weather: ~84°F highs, 0 rainy days"
+          ]
+        },
+        {
+          "dest": "PAR",
+          "score": 70,
+          "price": 832,
+          "origin": "HOU",
+          "depart": "2027-04-23",
+          "ret": "2027-05-03",
+          "tier": "normal",
+          "reasons": [
+            "7% below typical from HOU",
+            "Great weather: ~60°F highs, 10 rainy days"
+          ]
+        },
+        {
+          "dest": "LIR",
+          "score": 69,
+          "price": 366,
+          "origin": "AUS",
+          "depart": "2027-04-24",
+          "ret": "2027-05-01",
+          "tier": "steal",
+          "reasons": [
+            "37% below typical from AUS",
+            "~96°F highs"
+          ]
+        },
+        {
+          "dest": "LAS",
+          "score": 68,
+          "price": 198,
+          "origin": "HOU",
+          "depart": "2027-04-21",
+          "ret": "2027-04-27",
+          "tier": "normal",
+          "reasons": [
+            "Great weather: ~81°F highs, 0 rainy days"
+          ]
+        },
+        {
+          "dest": "DEN",
+          "score": 68,
+          "price": 215,
+          "origin": "DFW",
+          "depart": "2027-04-15",
+          "ret": "2027-04-21",
+          "tier": "normal",
+          "reasons": [
+            "Great weather: ~62°F highs, 6 rainy days"
+          ]
+        }
+      ]
+    },
+    {
+      "month": "2027-05",
+      "label": "May 2027",
+      "breakName": "Summer Break",
+      "picks": [
+        {
+          "dest": "PVR",
+          "score": 100,
+          "price": 208,
+          "origin": "DFW",
+          "depart": "2027-05-24",
+          "ret": "2027-05-30",
+          "tier": "steal",
+          "reasons": [
+            "40% below typical from DFW",
+            "Great weather: ~85°F highs, 1 rainy days",
+            "Fits Summer Break"
+          ]
+        },
+        {
+          "dest": "DEN",
+          "score": 97,
+          "price": 157,
+          "origin": "DFW",
+          "depart": "2027-05-12",
+          "ret": "2027-05-19",
+          "tier": "deal",
+          "reasons": [
+            "32% below typical from DFW",
+            "Great weather: ~70°F highs, 11 rainy days",
+            "Fits Summer Break"
+          ]
+        },
+        {
+          "dest": "SJU",
+          "score": 91,
+          "price": 245,
+          "origin": "AUS",
+          "depart": "2027-05-25",
+          "ret": "2027-06-01",
+          "tier": "steal",
+          "reasons": [
+            "39% below typical from AUS",
+            "~87°F highs",
+            "Fits Summer Break"
+          ]
+        },
+        {
+          "dest": "PUJ",
+          "score": 88,
+          "price": 326,
+          "origin": "DFW",
+          "depart": "2027-05-25",
+          "ret": "2027-05-31",
+          "tier": "deal",
+          "reasons": [
+            "31% below typical from DFW",
+            "~84°F highs",
+            "Fits Summer Break"
+          ]
+        },
+        {
+          "dest": "SJD",
+          "score": 75,
+          "price": 360,
+          "origin": "HOU",
+          "depart": "2027-05-19",
+          "ret": "2027-05-24",
+          "tier": "normal",
+          "reasons": [
+            "Great weather: ~87°F highs, 0 rainy days",
+            "Fits Summer Break"
+          ]
+        },
+        {
+          "dest": "LON",
+          "score": 75,
+          "price": 899,
+          "origin": "HOU",
+          "depart": "2027-05-23",
+          "ret": "2027-06-01",
+          "tier": "normal",
+          "reasons": [
+            "Great weather: ~64°F highs, 11 rainy days",
+            "Fits Summer Break"
+          ]
+        },
+        {
+          "dest": "ROM",
+          "score": 75,
+          "price": 955,
+          "origin": "DFW",
+          "depart": "2027-05-06",
+          "ret": "2027-05-16",
+          "tier": "normal",
+          "reasons": [
+            "Great weather: ~75°F highs, 11 rainy days",
+            "Fits Summer Break"
+          ]
+        },
+        {
+          "dest": "TYO",
+          "score": 75,
+          "price": 1100,
+          "origin": "DFW",
+          "depart": "2027-05-09",
+          "ret": "2027-05-20",
+          "tier": "normal",
+          "reasons": [
+            "8% below typical from DFW",
+            "Great weather: ~73°F highs, 14 rainy days",
+            "Fits Summer Break"
+          ]
+        }
+      ]
+    },
+    {
+      "month": "2027-06",
+      "label": "June 2027",
+      "breakName": "Summer Break",
+      "picks": [
+        {
+          "dest": "LON",
+          "score": 96,
+          "price": 769,
+          "origin": "HOU",
+          "depart": "2027-06-24",
+          "ret": "2027-07-05",
+          "tier": "deal",
+          "reasons": [
+            "26% below typical from HOU",
+            "Great weather: ~72°F highs, 8 rainy days",
+            "Fits Summer Break"
+          ]
+        },
+        {
+          "dest": "SAN",
+          "score": 90,
+          "price": 213,
+          "origin": "DFW",
+          "depart": "2027-06-09",
+          "ret": "2027-06-16",
+          "tier": "steal",
+          "reasons": [
+            "37% below typical from DFW",
+            "~72°F highs",
+            "Fits Summer Break"
+          ]
+        },
+        {
+          "dest": "SJD",
+          "score": 80,
+          "price": 386,
+          "origin": "DFW",
+          "depart": "2027-06-10",
+          "ret": "2027-06-16",
+          "tier": "normal",
+          "reasons": [
+            "7% below typical from DFW",
+            "Great weather: ~88°F highs, 2 rainy days",
+            "Fits Summer Break"
+          ]
+        },
+        {
+          "dest": "SEA",
+          "score": 80,
+          "price": 334,
+          "origin": "HOU",
+          "depart": "2027-06-05",
+          "ret": "2027-06-10",
+          "tier": "normal",
+          "reasons": [
+            "6% below typical from HOU",
+            "Great weather: ~70°F highs, 7 rainy days",
+            "Fits Summer Break"
+          ]
+        },
+        {
+          "dest": "NYC",
+          "score": 75,
+          "price": 347,
+          "origin": "DFW",
+          "depart": "2027-06-17",
+          "ret": "2027-06-24",
+          "tier": "normal",
+          "reasons": [
+            "Great weather: ~81°F highs, 10 rainy days",
+            "Fits Summer Break"
+          ]
+        },
+        {
+          "dest": "BCN",
+          "score": 75,
+          "price": 1085,
+          "origin": "HOU",
+          "depart": "2027-06-27",
+          "ret": "2027-07-08",
+          "tier": "normal",
+          "reasons": [
+            "Great weather: ~80°F highs, 6 rainy days",
+            "Fits Summer Break"
+          ]
+        },
+        {
+          "dest": "HNL",
+          "score": 73,
+          "price": 775,
+          "origin": "DFW",
+          "depart": "2027-06-27",
+          "ret": "2027-07-04",
+          "tier": "normal",
+          "reasons": [
+            "Great weather: ~83°F highs, 6 rainy days",
+            "Fits Summer Break"
+          ]
+        },
+        {
+          "dest": "PAR",
+          "score": 71,
+          "price": 1124,
+          "origin": "HOU",
+          "depart": "2027-06-13",
+          "ret": "2027-06-23",
+          "tier": "normal",
+          "reasons": [
+            "Great weather: ~76°F highs, 11 rainy days",
+            "Fits Summer Break"
+          ]
+        }
+      ]
+    },
+    {
+      "month": "2027-07",
+      "label": "July 2027",
+      "breakName": "Summer Break",
+      "picks": [
+        {
+          "dest": "CUN",
+          "score": 91,
+          "price": 282,
+          "origin": "HOU",
+          "depart": "2027-07-24",
+          "ret": "2027-07-31",
+          "tier": "deal",
+          "reasons": [
+            "33% below typical from HOU",
+            "~88°F highs",
+            "Fits Summer Break"
+          ]
+        },
+        {
+          "dest": "BCN",
+          "score": 78,
+          "price": 1084,
+          "origin": "HOU",
+          "depart": "2027-07-04",
+          "ret": "2027-07-14",
+          "tier": "normal",
+          "reasons": [
+            "Great weather: ~84°F highs, 6 rainy days",
+            "Fits Summer Break"
+          ]
+        },
+        {
+          "dest": "SEA",
+          "score": 77,
+          "price": 371,
+          "origin": "HOU",
+          "depart": "2027-07-25",
+          "ret": "2027-07-31",
+          "tier": "normal",
+          "reasons": [
+            "Great weather: ~78°F highs, 1 rainy days",
+            "Fits Summer Break"
+          ]
+        },
+        {
+          "dest": "PAR",
+          "score": 77,
+          "price": 1109,
+          "origin": "DFW",
+          "depart": "2027-07-11",
+          "ret": "2027-07-20",
+          "tier": "normal",
+          "reasons": [
+            "Great weather: ~77°F highs, 10 rainy days",
+            "Fits Summer Break"
+          ]
+        },
+        {
+          "dest": "HNL",
+          "score": 76,
+          "price": 800,
+          "origin": "DFW",
+          "depart": "2027-07-02",
+          "ret": "2027-07-07",
+          "tier": "normal",
+          "reasons": [
+            "Great weather: ~84°F highs, 6 rainy days",
+            "Fits Summer Break"
+          ]
+        },
+        {
+          "dest": "OGG",
+          "score": 76,
+          "price": 886,
+          "origin": "DFW",
+          "depart": "2027-07-15",
+          "ret": "2027-07-20",
+          "tier": "normal",
+          "reasons": [
+            "Great weather: ~81°F highs, 3 rainy days",
+            "Fits Summer Break"
+          ]
+        },
+        {
+          "dest": "LON",
+          "score": 73,
+          "price": 1119,
+          "origin": "HOU",
+          "depart": "2027-07-05",
+          "ret": "2027-07-15",
+          "tier": "normal",
+          "reasons": [
+            "Great weather: ~73°F highs, 10 rainy days",
+            "Fits Summer Break"
+          ]
+        },
+        {
+          "dest": "SAN",
+          "score": 72,
+          "price": 342,
+          "origin": "DFW",
+          "depart": "2027-07-09",
+          "ret": "2027-07-15",
+          "tier": "normal",
+          "reasons": [
+            "Great weather: ~75°F highs, 0 rainy days",
+            "Fits Summer Break"
+          ]
+        }
+      ]
+    },
+    {
+      "month": "2027-08",
+      "label": "August 2027",
+      "breakName": "Summer Break",
+      "picks": [
+        {
+          "dest": "HNL",
+          "score": 100,
+          "price": 444,
+          "origin": "DFW",
+          "depart": "2027-08-20",
+          "ret": "2027-08-26",
+          "tier": "deal",
+          "reasons": [
+            "34% below typical from DFW",
+            "Great weather: ~85°F highs, 5 rainy days",
+            "Fits Summer Break"
+          ]
+        },
+        {
+          "dest": "SJD",
+          "score": 97,
+          "price": 276,
+          "origin": "AUS",
+          "depart": "2027-08-11",
+          "ret": "2027-08-16",
+          "tier": "deal",
+          "reasons": [
+            "33% below typical from AUS",
+            "Great weather: ~91°F highs, 7 rainy days",
+            "Fits Summer Break"
+          ]
+        },
+        {
+          "dest": "BCN",
+          "score": 78,
+          "price": 974,
+          "origin": "DFW",
+          "depart": "2027-08-24",
+          "ret": "2027-09-02",
+          "tier": "normal",
+          "reasons": [
+            "Great weather: ~85°F highs, 5 rainy days",
+            "Fits Summer Break"
+          ]
+        },
+        {
+          "dest": "SEA",
+          "score": 77,
+          "price": 288,
+          "origin": "HOU",
+          "depart": "2027-08-14",
+          "ret": "2027-08-21",
+          "tier": "normal",
+          "reasons": [
+            "Great weather: ~77°F highs, 5 rainy days",
+            "Fits Summer Break"
+          ]
+        },
+        {
+          "dest": "LON",
+          "score": 77,
+          "price": 985,
+          "origin": "DFW",
+          "depart": "2027-08-22",
+          "ret": "2027-09-01",
+          "tier": "normal",
+          "reasons": [
+            "Great weather: ~73°F highs, 7 rainy days",
+            "Fits Summer Break"
+          ]
+        },
+        {
+          "dest": "OGG",
+          "score": 76,
+          "price": 719,
+          "origin": "HOU",
+          "depart": "2027-08-11",
+          "ret": "2027-08-16",
+          "tier": "normal",
+          "reasons": [
+            "Great weather: ~80°F highs, 5 rainy days",
+            "Fits Summer Break"
+          ]
+        },
+        {
+          "dest": "PAR",
+          "score": 75,
+          "price": 992,
+          "origin": "HOU",
+          "depart": "2027-08-02",
+          "ret": "2027-08-13",
+          "tier": "normal",
+          "reasons": [
+            "Great weather: ~77°F highs, 9 rainy days",
+            "Fits Summer Break"
+          ]
+        },
+        {
+          "dest": "SJU",
+          "score": 71,
+          "price": 366,
+          "origin": "DFW",
+          "depart": "2027-08-25",
+          "ret": "2027-09-01",
+          "tier": "normal",
+          "reasons": [
+            "9% below typical from DFW",
+            "~87°F highs",
+            "Fits Summer Break"
+          ]
+        }
+      ]
+    }
+  ],
+  "longWeekends": [
+    {
+      "name": "Christmas Day",
+      "start": "2026-12-25",
+      "end": "2026-12-28",
+      "picks": [
+        {
+          "dest": "LAS",
+          "score": 0,
+          "price": 262,
+          "origin": "HOU",
+          "depart": "2026-12-23",
+          "ret": "2026-12-30",
+          "tier": "normal",
+          "reasons": [
+            "From $262 out of HOU in December"
+          ]
+        },
+        {
+          "dest": "MCO",
+          "score": 0,
+          "price": 292,
+          "origin": "HOU",
+          "depart": "2026-12-16",
+          "ret": "2026-12-21",
+          "tier": "normal",
+          "reasons": [
+            "From $292 out of HOU in December"
+          ]
+        },
+        {
+          "dest": "DEN",
+          "score": 0,
+          "price": 294,
+          "origin": "DFW",
+          "depart": "2026-12-24",
+          "ret": "2026-12-29",
+          "tier": "normal",
+          "reasons": [
+            "From $294 out of DFW in December"
+          ]
+        },
+        {
+          "dest": "MIA",
+          "score": 0,
+          "price": 300,
+          "origin": "DFW",
+          "depart": "2026-12-14",
+          "ret": "2026-12-20",
+          "tier": "normal",
+          "reasons": [
+            "From $300 out of DFW in December"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "New Year's Day",
+      "start": "2027-01-01",
+      "end": "2027-01-04",
+      "picks": [
+        {
+          "dest": "LAS",
+          "score": 0,
+          "price": 176,
+          "origin": "DFW",
+          "depart": "2027-01-27",
+          "ret": "2027-02-03",
+          "tier": "normal",
+          "reasons": [
+            "From $176 out of DFW in January"
+          ]
+        },
+        {
+          "dest": "NYC",
+          "score": 0,
+          "price": 188,
+          "origin": "HOU",
+          "depart": "2027-01-18",
+          "ret": "2027-01-24",
+          "tier": "deal",
+          "reasons": [
+            "From $188 out of HOU in January"
+          ]
+        },
+        {
+          "dest": "DEN",
+          "score": 0,
+          "price": 191,
+          "origin": "DFW",
+          "depart": "2027-01-11",
+          "ret": "2027-01-17",
+          "tier": "normal",
+          "reasons": [
+            "From $191 out of DFW in January"
+          ]
+        },
+        {
+          "dest": "MCO",
+          "score": 0,
+          "price": 208,
+          "origin": "HOU",
+          "depart": "2027-01-13",
+          "ret": "2027-01-20",
+          "tier": "normal",
+          "reasons": [
+            "From $208 out of HOU in January"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Martin Luther King, Jr. Day",
+      "start": "2027-01-15",
+      "end": "2027-01-18",
+      "picks": [
+        {
+          "dest": "LAS",
+          "score": 0,
+          "price": 176,
+          "origin": "DFW",
+          "depart": "2027-01-27",
+          "ret": "2027-02-03",
+          "tier": "normal",
+          "reasons": [
+            "From $176 out of DFW in January"
+          ]
+        },
+        {
+          "dest": "NYC",
+          "score": 0,
+          "price": 188,
+          "origin": "HOU",
+          "depart": "2027-01-18",
+          "ret": "2027-01-24",
+          "tier": "deal",
+          "reasons": [
+            "From $188 out of HOU in January"
+          ]
+        },
+        {
+          "dest": "DEN",
+          "score": 0,
+          "price": 191,
+          "origin": "DFW",
+          "depart": "2027-01-11",
+          "ret": "2027-01-17",
+          "tier": "normal",
+          "reasons": [
+            "From $191 out of DFW in January"
+          ]
+        },
+        {
+          "dest": "MCO",
+          "score": 0,
+          "price": 208,
+          "origin": "HOU",
+          "depart": "2027-01-13",
+          "ret": "2027-01-20",
+          "tier": "normal",
+          "reasons": [
+            "From $208 out of HOU in January"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Presidents Day",
+      "start": "2027-02-12",
+      "end": "2027-02-15",
+      "picks": [
+        {
+          "dest": "LAS",
+          "score": 0,
+          "price": 188,
+          "origin": "DFW",
+          "depart": "2027-02-06",
+          "ret": "2027-02-11",
+          "tier": "normal",
+          "reasons": [
+            "From $188 out of DFW in February"
+          ]
+        },
+        {
+          "dest": "DEN",
+          "score": 0,
+          "price": 213,
+          "origin": "HOU",
+          "depart": "2027-02-13",
+          "ret": "2027-02-20",
+          "tier": "normal",
+          "reasons": [
+            "From $213 out of HOU in February"
+          ]
+        },
+        {
+          "dest": "MCO",
+          "score": 0,
+          "price": 240,
+          "origin": "DFW",
+          "depart": "2027-02-02",
+          "ret": "2027-02-08",
+          "tier": "normal",
+          "reasons": [
+            "From $240 out of DFW in February"
+          ]
+        },
+        {
+          "dest": "NYC",
+          "score": 0,
+          "price": 252,
+          "origin": "HOU",
+          "depart": "2027-02-02",
+          "ret": "2027-02-09",
+          "tier": "normal",
+          "reasons": [
+            "From $252 out of HOU in February"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Memorial Day",
+      "start": "2027-05-28",
+      "end": "2027-05-31",
+      "picks": [
+        {
+          "dest": "DEN",
+          "score": 0,
+          "price": 157,
+          "origin": "DFW",
+          "depart": "2027-05-12",
+          "ret": "2027-05-19",
+          "tier": "deal",
+          "reasons": [
+            "From $157 out of DFW in May"
+          ]
+        },
+        {
+          "dest": "PVR",
+          "score": 0,
+          "price": 208,
+          "origin": "DFW",
+          "depart": "2027-05-24",
+          "ret": "2027-05-30",
+          "tier": "steal",
+          "reasons": [
+            "From $208 out of DFW in May"
+          ]
+        },
+        {
+          "dest": "LAS",
+          "score": 0,
+          "price": 221,
+          "origin": "HOU",
+          "depart": "2027-05-07",
+          "ret": "2027-05-13",
+          "tier": "normal",
+          "reasons": [
+            "From $221 out of HOU in May"
+          ]
+        },
+        {
+          "dest": "SJU",
+          "score": 0,
+          "price": 245,
+          "origin": "AUS",
+          "depart": "2027-05-25",
+          "ret": "2027-06-01",
+          "tier": "steal",
+          "reasons": [
+            "From $245 out of AUS in May"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Juneteenth National Independence Day",
+      "start": "2027-06-18",
+      "end": "2027-06-21",
+      "picks": [
+        {
+          "dest": "SAN",
+          "score": 0,
+          "price": 213,
+          "origin": "DFW",
+          "depart": "2027-06-09",
+          "ret": "2027-06-16",
+          "tier": "steal",
+          "reasons": [
+            "From $213 out of DFW in June"
+          ]
+        },
+        {
+          "dest": "LAS",
+          "score": 0,
+          "price": 239,
+          "origin": "HOU",
+          "depart": "2027-06-20",
+          "ret": "2027-06-26",
+          "tier": "normal",
+          "reasons": [
+            "From $239 out of HOU in June"
+          ]
+        },
+        {
+          "dest": "MCO",
+          "score": 0,
+          "price": 282,
+          "origin": "DFW",
+          "depart": "2027-06-20",
+          "ret": "2027-06-26",
+          "tier": "normal",
+          "reasons": [
+            "From $282 out of DFW in June"
+          ]
+        },
+        {
+          "dest": "DEN",
+          "score": 0,
+          "price": 301,
+          "origin": "AUS",
+          "depart": "2027-06-17",
+          "ret": "2027-06-23",
+          "tier": "normal",
+          "reasons": [
+            "From $301 out of AUS in June"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Independence Day",
+      "start": "2027-07-02",
+      "end": "2027-07-05",
+      "picks": [
+        {
+          "dest": "MCO",
+          "score": 0,
+          "price": 239,
+          "origin": "AUS",
+          "depart": "2027-07-09",
+          "ret": "2027-07-15",
+          "tier": "deal",
+          "reasons": [
+            "From $239 out of AUS in July"
+          ]
+        },
+        {
+          "dest": "LAS",
+          "score": 0,
+          "price": 246,
+          "origin": "DFW",
+          "depart": "2027-07-01",
+          "ret": "2027-07-06",
+          "tier": "normal",
+          "reasons": [
+            "From $246 out of DFW in July"
+          ]
+        },
+        {
+          "dest": "DEN",
+          "score": 0,
+          "price": 268,
+          "origin": "HOU",
+          "depart": "2027-07-14",
+          "ret": "2027-07-19",
+          "tier": "normal",
+          "reasons": [
+            "From $268 out of HOU in July"
+          ]
+        },
+        {
+          "dest": "CUN",
+          "score": 0,
+          "price": 282,
+          "origin": "HOU",
+          "depart": "2027-07-24",
+          "ret": "2027-07-31",
+          "tier": "deal",
+          "reasons": [
+            "From $282 out of HOU in July"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Labour Day",
+      "start": "2027-09-03",
+      "end": "2027-09-06",
+      "picks": []
+    }
+  ]
+}

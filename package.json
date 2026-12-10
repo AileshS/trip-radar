@@ -1,0 +1,25 @@
+{
+  "name": "family-trip-radar",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "fetch:flights": "tsx scripts/fetch-flights.ts",
+    "fetch:info": "tsx scripts/fetch-destination-info.ts",
+    "score": "tsx scripts/score-deals.ts",
+    "recommend": "tsx scripts/recommend.ts",
+    "fetch": "npm run fetch:flights && npm run score && npm run recommend",
+    "mock": "tsx scripts/mock-data.ts && npm run score && npm run recommend"
+  },
+  "dependencies": {
+    "astro": "^7.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

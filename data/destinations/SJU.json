@@ -1,0 +1,139 @@
+{
+  "code": "SJU",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/2013_Old_San_Juan_01.JPG/1280px-2013_Old_San_Juan_01.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "imagePage": "https://en.wikipedia.org/wiki/San_Juan%2C_Puerto_Rico",
+  "summary": "San Juan is the capital city and most populous municipality in Puerto Rico, an unincorporated territory and insular area of the United States. San Juan was founded by Spanish imperialists in 1521, who called it Ciudad de Puerto Rico.",
+  "climate": [
+    {
+      "m": 1,
+      "hi": 82,
+      "lo": 72,
+      "rainDays": 12
+    },
+    {
+      "m": 2,
+      "hi": 82,
+      "lo": 72,
+      "rainDays": 18
+    },
+    {
+      "m": 3,
+      "hi": 83,
+      "lo": 72,
+      "rainDays": 14
+    },
+    {
+      "m": 4,
+      "hi": 84,
+      "lo": 73,
+      "rainDays": 18
+    },
+    {
+      "m": 5,
+      "hi": 87,
+      "lo": 75,
+      "rainDays": 17
+    },
+    {
+      "m": 6,
+      "hi": 88,
+      "lo": 77,
+      "rainDays": 16
+    },
+    {
+      "m": 7,
+      "hi": 86,
+      "lo": 78,
+      "rainDays": 18
+    },
+    {
+      "m": 8,
+      "hi": 87,
+      "lo": 78,
+      "rainDays": 18
+    },
+    {
+      "m": 9,
+      "hi": 87,
+      "lo": 77,
+      "rainDays": 20
+    },
+    {
+      "m": 10,
+      "hi": 87,
+      "lo": 77,
+      "rainDays": 18
+    },
+    {
+      "m": 11,
+      "hi": 85,
+      "lo": 75,
+      "rainDays": 16
+    },
+    {
+      "m": 12,
+      "hi": 83,
+      "lo": 74,
+      "rainDays": 15
+    }
+  ],
+  "attractions": [
+    {
+      "title": "San Juan National Historic Site",
+      "description": "U.S. national park in Puerto Rico",
+      "url": "https://en.wikipedia.org/wiki/San_Juan_National_Historic_Site",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/San%20Felipe%20del%20Morro%20view%20across%20bay.jpg?width=480",
+      "views": 19
+    },
+    {
+      "title": "Castillo San Felipe del Morro",
+      "description": "Colossal fortress in San Juan, Puerto Rico",
+      "url": "https://en.wikipedia.org/wiki/Castillo_San_Felipe_del_Morro",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Castillo%20San%20Felipe%20del%20Morro3.jpg?width=480",
+      "views": 14
+    },
+    {
+      "title": "Cathedral of San Juan Bautista",
+      "description": "Roman Catholic church in Puerto Rico",
+      "url": "https://en.wikipedia.org/wiki/Cathedral_of_San_Juan,_Puerto_Rico",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Catedral%20de%20San%20Juan%20Bautista%20a.jpg?width=480",
+      "views": 14
+    },
+    {
+      "title": "Old San Juan Historic District",
+      "description": "Historic district in San Juan, Puerto Rico",
+      "url": "https://en.wikipedia.org/wiki/Old_San_Juan",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Old%20San%20Juan%20aerial%20view.jpg?width=480",
+      "views": 13
+    },
+    {
+      "title": "Castillo San Cristóbal",
+      "description": "Fortress in San Juan, Puerto Rico",
+      "url": "https://en.wikipedia.org/wiki/Castillo_San_Crist%C3%B3bal_(San_Juan)",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Fort%20San%20Crist%C3%B3bal%20%28Puerto%20Rico%29%20-%20IMG%200173.JPG?width=480",
+      "views": 10
+    },
+    {
+      "title": "Caparra",
+      "description": "Former settlement in Guaynabo municipality, Puerto Rico",
+      "url": "https://en.wikipedia.org/wiki/Caparra_Archaeological_Site",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Ponce%20de%20Leon%20house.JPG?width=480",
+      "views": 6
+    },
+    {
+      "title": "Puerto Rico Museum of Art",
+      "description": "Art museum in Santurce, San Juan, Puerto Rico",
+      "url": "https://en.wikipedia.org/wiki/Museum_of_Art_of_Puerto_Rico",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Museo%20de%20Arte%20de%20Puerto%20Rico.jpg?width=480",
+      "views": 5
+    },
+    {
+      "title": "Cathedral Dulce Nombre de Jesús",
+      "description": "Church in Puerto Rico, USA",
+      "url": "https://en.wikipedia.org/wiki/Catedral_Dulce_Nombre_de_Jes%C3%BAs_(Caguas,_Puerto_Rico)",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Caguas%20cathedral.jpg?width=480",
+      "views": 5
+    }
+  ],
+  "updatedAt": "2026-12-10T20:58:06.683Z"
+}

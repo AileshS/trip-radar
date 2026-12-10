@@ -1,0 +1,139 @@
+{
+  "code": "OGG",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Maui_Landsat_Photo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "imagePage": "https://en.wikipedia.org/wiki/Maui",
+  "summary": "Maui is the second-largest island in the Hawaiian archipelago, at 727.2 square miles (1,883 km2). It is the 17th-largest in the United States. Maui is one of Maui County's four sizable islands, along with Molokaʻi, Lānaʻi, and Kahoʻolawe.",
+  "climate": [
+    {
+      "m": 1,
+      "hi": 73,
+      "lo": 61,
+      "rainDays": 10
+    },
+    {
+      "m": 2,
+      "hi": 72,
+      "lo": 60,
+      "rainDays": 14
+    },
+    {
+      "m": 3,
+      "hi": 73,
+      "lo": 61,
+      "rainDays": 13
+    },
+    {
+      "m": 4,
+      "hi": 74,
+      "lo": 62,
+      "rainDays": 13
+    },
+    {
+      "m": 5,
+      "hi": 76,
+      "lo": 63,
+      "rainDays": 9
+    },
+    {
+      "m": 6,
+      "hi": 78,
+      "lo": 65,
+      "rainDays": 5
+    },
+    {
+      "m": 7,
+      "hi": 81,
+      "lo": 67,
+      "rainDays": 3
+    },
+    {
+      "m": 8,
+      "hi": 80,
+      "lo": 66,
+      "rainDays": 5
+    },
+    {
+      "m": 9,
+      "hi": 80,
+      "lo": 66,
+      "rainDays": 6
+    },
+    {
+      "m": 10,
+      "hi": 78,
+      "lo": 65,
+      "rainDays": 8
+    },
+    {
+      "m": 11,
+      "hi": 76,
+      "lo": 64,
+      "rainDays": 10
+    },
+    {
+      "m": 12,
+      "hi": 74,
+      "lo": 62,
+      "rainDays": 9
+    }
+  ],
+  "attractions": [
+    {
+      "title": "Haleakalā",
+      "description": "Massive shield volcano in Hawaii",
+      "url": "https://en.wikipedia.org/wiki/Haleakal%C4%81",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Haleakal%C4%81%2C%20Peak%20Shadow.jpg?width=480",
+      "views": 42
+    },
+    {
+      "title": "Haleakalā National Park",
+      "description": "National park of the United States",
+      "url": "https://en.wikipedia.org/wiki/Haleakal%C4%81_National_Park",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Kipahulu%20coast.jpg?width=480",
+      "views": 35
+    },
+    {
+      "title": "Makahiku Falls",
+      "description": "Waterfall",
+      "url": "https://en.wikipedia.org/wiki/Makahiku_Falls",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Makahiku%20Falls.jpg?width=480",
+      "views": 9
+    },
+    {
+      "title": "West Maui Mountains",
+      "description": "Much eroded shield volcano that constitutes the western one-quarter of the Hawaiian Island of Maui",
+      "url": "https://en.wikipedia.org/wiki/West_Maui_Mountains",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Iao%20Needle.jpg?width=480",
+      "views": 6
+    },
+    {
+      "title": "Wai'anapanapa State Park",
+      "description": "State park in Hana, Maui, Hawaii",
+      "url": "https://en.wikipedia.org/wiki/Wai%CA%BBanapanapa_State_Park",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Ga%C3%A9tan%202MG1243%20%2834445169766%29.jpg?width=480",
+      "views": 5
+    },
+    {
+      "title": "Lahaina Historic District",
+      "description": "Historic district in Hawaii, United States",
+      "url": "https://en.wikipedia.org/wiki/Lahaina_Historic_District",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Maui-Lahaina-Courthouse-front.JPG?width=480",
+      "views": 4
+    },
+    {
+      "title": "Kahanu Garden",
+      "description": "Botanical garden on Maui",
+      "url": "https://en.wikipedia.org/wiki/Kahanu_Garden",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Kahanu%20Garten%20Maui%20%2844827049325%29.jpg?width=480",
+      "views": 4
+    },
+    {
+      "title": "Lahaina Banyan Court Park",
+      "description": "Public park in Lahaina, Hawaii",
+      "url": "https://en.wikipedia.org/wiki/Lahaina_Banyan_Court_Park",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Lahaina%20Courthouse%20Square.jpg?width=480",
+      "views": 3
+    }
+  ],
+  "updatedAt": "2026-12-10T21:00:45.405Z"
+}

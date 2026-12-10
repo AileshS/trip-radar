@@ -1,0 +1,63 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import DestCard from '../components/DestCard.astro';
+import TicketCard from '../components/TicketCard.astro';
+import { destinations, watchlist, deals, destByCode } from '../lib/data';
+
+const watch = watchlist
+  .map((w) => ({ ...w, best: deals.filter((d) => d.origin === w.origin && d.dest === w.dest).sort((a, b) => a.price - b.price)[0] }))
+  .filter((w) => w.best);
+---
+<Layout title="Saved trips" active="saved">
+  <div class="section-head">
+    <div>
+      <h1 class="display small-display">Saved trips</h1>
+      <p>Places you've starred on this device, plus the routes the whole family is watching.</p>
+    </div>
+  </div>
+
+  <section>
+    <h2 class="h2">Your stars</h2>
+    <p class="muted sub">Tap the <Icon name="star" size={14} /> on any place to save it here. Stars are kept in this browser only.</p>
+    <div class="grid g4" id="favs">
+      {destinations.map((d) => <DestCard code={d.code} hidden attrs={{ 'data-code': d.code }} />)}
+    </div>
+    <div class="card empty" id="empty">
+      <Icon name="star" size={28} />
+      <p>No stars yet. <a href="/explore/">Browse destinations</a> and tap the star on anything that looks fun.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="h2">Family watchlist</h2>
+    <p class="muted sub">Shared with everyone. To add a route, edit <code>config/watchlist.json</code> on GitHub; the site updates by itself.</p>
+    <div class="grid g2">
+      {watch.map((w) => (
+        <div class="w">
+          <p class="note"><Icon name="bell" size={16} /> {w.note} <span class="muted">· {destByCode.get(w.dest)?.city}</span></p>
+          <TicketCard deal={w.best} />
+        </div>
+      ))}
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .small-display { font-size: clamp(2.4rem, 4vw, 3.6rem); }
+  .sub { margin: 6px 0 16px; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+  .empty { display: flex; align-items: center; gap: 14px; border: 1.5px dashed var(--line); background: transparent; color: var(--muted); }
+  .empty a { text-decoration: underline; color: var(--ink); }
+  .w { display: flex; flex-direction: column; gap: 8px; }
+  .note { display: flex; align-items: center; gap: 8px; font-weight: 500; }
+  code { background: var(--soft); padding: 1px 6px; border-radius: 6px; font-size: .9em; }
+</style>
+
+<script>
+  const show = (favs: string[]) => {
+    document.querySelectorAll<HTMLElement>('#favs [data-code]').forEach((c) => c.classList.toggle('hidden', !favs.includes(c.dataset.code!)));
+    document.getElementById('empty')!.classList.toggle('hidden', favs.length > 0);
+  };
+  document.addEventListener('favs-changed', (e) => show((e as CustomEvent<string[]>).detail));
+  try { show(JSON.parse(localStorage.getItem('tripradar:favs') || '[]')); } catch { show([]); }
+</script>

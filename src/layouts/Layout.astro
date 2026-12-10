@@ -1,0 +1,139 @@
+---
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import { destinations, family, dealsFile, isSample } from '../lib/data';
+import { ago, flagIso } from '../lib/format';
+
+interface Props { title?: string; active?: 'home' | 'deals' | 'explore' | 'calendar' | 'saved' | ''; description?: string }
+const { title, active = '', description = family.tagline } = Astro.props;
+const pageTitle = title ? `${title} · ${family.siteName}` : `${family.siteName} · ${family.tagline}`;
+const nav = [
+  { href: '/', key: 'home', icon: 'home', label: 'Home' },
+  { href: '/deals/', key: 'deals', icon: 'ticket', label: 'Deals' },
+  { href: '/explore/', key: 'explore', icon: 'compass', label: 'Where to go' },
+  { href: '/calendar/', key: 'calendar', icon: 'calendar', label: 'When to go' },
+];
+const searchIndex = destinations.map((d) => ({ c: d.code, n: d.city, k: d.country, f: flagIso(d.flag), r: d.region, t: d.tags.join(' ') }));
+const home = family.origins[0];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <meta name="theme-color" content="#fbfbf8" />
+  </head>
+  <body>
+    <div class="frame">
+      <header class="topbar">
+        <a href="/" class="logo" aria-label={`${family.siteName} home`}>
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M8 44C12 24 28 10 52 8c-8 8-12 17-12 30-10-4-21-2-32 6z" fill="#1D2A17" />
+            <path d="M14 46c10-6 20-7 28-3-2 6-8 11-16 11-5 0-9-3-12-8z" fill="#C8DC3C" />
+            <path d="M30 26l14-8-4 12M26 32l6-2" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>{family.siteName}</span>
+        </a>
+        <nav class="nav" aria-label="Main">
+          {nav.map((n) => (
+            <a href={n.href} class={active === n.key ? 'active' : ''} aria-label={n.label} aria-current={active === n.key ? 'page' : undefined}>
+              <Icon name={n.icon} size={22} />
+              <span class="tip">{n.label}</span>
+            </a>
+          ))}
+        </nav>
+        <div class="search" role="search">
+          <Icon name="search" size={20} class="muted" />
+          <label for="q" class="sr-only">Search destinations</label>
+          <input id="q" type="search" placeholder="Search places…" autocomplete="off" />
+          <div class="search-results" id="search-results" role="listbox"></div>
+        </div>
+        <a href="/saved/" class="circle-btn" aria-label="Saved trips" title="Saved trips">
+          <Icon name="star" size={22} />
+          <span class="dot hidden" id="fav-dot"></span>
+        </a>
+        <div class="weather" id="weather" data-lat={home.lat} data-lon={home.lon}>
+          <span class="sunball"><Icon name="sun" size={30} /></span>
+          <div><small>{home.name}</small><strong id="weather-temp">--°F</strong></div>
+        </div>
+      </header>
+
+      {isSample && (
+        <div class="banner">
+          <Icon name="info" size={20} />
+          <span>Showing <b>sample prices</b> until the flight-price API token is added. Photos, weather, sights and holidays are real.</span>
+        </div>
+      )}
+
+      <main><slot /></main>
+
+      <footer class="footer">
+        <span>Prices updated {ago(dealsFile.updatedAt)} · Round-trip, per person, USD · Fares are cached; always confirm on the booking site.</span>
+        <span>Data: Aviasales/Travelpayouts · Open-Meteo · Wikipedia · Nager.Date</span>
+      </footer>
+    </div>
+
+    <script is:inline type="application/json" id="search-index" set:html={JSON.stringify(searchIndex)}></script>
+    <script>
+      // ---------- Favorites (stored in this browser) ----------
+      const KEY = 'tripradar:favs';
+      const read = (): string[] => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; } };
+      const sync = () => {
+        const favs = read();
+        document.querySelectorAll<HTMLButtonElement>('[data-fav]').forEach((b) => b.setAttribute('aria-pressed', String(favs.includes(b.dataset.fav!))));
+        document.getElementById('fav-dot')?.classList.toggle('hidden', favs.length === 0);
+        document.dispatchEvent(new CustomEvent('favs-changed', { detail: favs }));
+      };
+      document.addEventListener('click', (e) => {
+        const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-fav]');
+        if (!b) return;
+        e.preventDefault();
+        e.stopPropagation();
+        const code = b.dataset.fav!;
+        const favs = read();
+        localStorage.setItem(KEY, JSON.stringify(favs.includes(code) ? favs.filter((c) => c !== code) : [...favs, code]));
+        sync();
+      });
+      sync();
+
+      // ---------- Search ----------
+      type Item = { c: string; n: string; k: string; f: string; r: string; t: string };
+      const index: Item[] = JSON.parse(document.getElementById('search-index')!.textContent!);
+      const input = document.getElementById('q') as HTMLInputElement;
+      const box = document.getElementById('search-results')!;
+      let hl = 0;
+      const render = () => {
+        const q = input.value.trim().toLowerCase();
+        if (!q) { box.classList.remove('open'); return; }
+        const hits = index.filter((i) => `${i.c} ${i.n} ${i.k} ${i.r} ${i.t}`.toLowerCase().includes(q)).slice(0, 7);
+        hl = Math.min(hl, Math.max(0, hits.length - 1));
+        box.innerHTML = hits.length
+          ? hits.map((i, n) => `<a href="/d/${i.c.toLowerCase()}/" class="${n === hl ? 'hl' : ''}" role="option"><img src="https://flagcdn.com/${i.f}.svg" width="20" height="14" alt="" style="border-radius:3px"><b>${i.n}</b><small>${i.k} · ${i.c}</small></a>`).join('')
+          : '<div class="muted small" style="padding:10px 12px">No matches. Try “beach” or “Europe”.</div>';
+        box.classList.add('open');
+      };
+      input.addEventListener('input', () => { hl = 0; render(); });
+      input.addEventListener('keydown', (e) => {
+        const links = box.querySelectorAll('a');
+        if (e.key === 'ArrowDown') { hl = Math.min(hl + 1, links.length - 1); render(); e.preventDefault(); }
+        if (e.key === 'ArrowUp') { hl = Math.max(hl - 1, 0); render(); e.preventDefault(); }
+        if (e.key === 'Enter' && links[hl]) location.href = (links[hl] as HTMLAnchorElement).href;
+        if (e.key === 'Escape') box.classList.remove('open');
+      });
+      document.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('.search')) box.classList.remove('open'); });
+
+      // ---------- Live weather at home airport (Open-Meteo, keyless) ----------
+      const w = document.getElementById('weather')!;
+      fetch(`https://api.open-meteo.com/v1/forecast?latitude=${w.dataset.lat}&longitude=${w.dataset.lon}&current=temperature_2m&temperature_unit=fahrenheit`)
+        .then((r) => r.json())
+        .then((j) => { document.getElementById('weather-temp')!.textContent = `${Math.round(j.current.temperature_2m)}°F`; })
+        .catch(() => {});
+    </script>
+  </body>
+</html>

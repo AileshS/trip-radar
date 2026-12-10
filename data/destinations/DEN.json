@@ -1,0 +1,132 @@
+{
+  "code": "DEN",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Denver%2C_Colorado_skyline_%28cropped_3x5%29.jpg/1280px-Denver%2C_Colorado_skyline_%28cropped_3x5%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "imagePage": "https://en.wikipedia.org/wiki/Denver",
+  "summary": "Denver, officially the City and County of Denver, is the capital and most populous city of the U.S. state of Colorado. Officially a consolidated city and county, it is located in the South Platte River valley on the western edge of the High Plains, and is just east of the Front Range of the Rocky Mountains (Rockies). Denver is the 19th-most populous city in the United States and the fifth-most populous state capital, with a population of 715,522 at the 2020 census. The ten-county Denver metropolitan area, with 3.1 million residents, is the 19th-largest metropolitan area in the country and functions as the economic and cultural center of the broader Front Range Urban Corridor.",
+  "climate": [
+    {
+      "m": 1,
+      "hi": 38,
+      "lo": 13,
+      "rainDays": 5
+    },
+    {
+      "m": 2,
+      "hi": 42,
+      "lo": 14,
+      "rainDays": 6
+    },
+    {
+      "m": 3,
+      "hi": 52,
+      "lo": 24,
+      "rainDays": 8
+    },
+    {
+      "m": 4,
+      "hi": 62,
+      "lo": 33,
+      "rainDays": 6
+    },
+    {
+      "m": 5,
+      "hi": 70,
+      "lo": 43,
+      "rainDays": 11
+    },
+    {
+      "m": 6,
+      "hi": 84,
+      "lo": 55,
+      "rainDays": 7
+    },
+    {
+      "m": 7,
+      "hi": 90,
+      "lo": 61,
+      "rainDays": 6
+    },
+    {
+      "m": 8,
+      "hi": 88,
+      "lo": 60,
+      "rainDays": 7
+    },
+    {
+      "m": 9,
+      "hi": 83,
+      "lo": 51,
+      "rainDays": 5
+    },
+    {
+      "m": 10,
+      "hi": 69,
+      "lo": 40,
+      "rainDays": 3
+    },
+    {
+      "m": 11,
+      "hi": 54,
+      "lo": 28,
+      "rainDays": 4
+    },
+    {
+      "m": 12,
+      "hi": 48,
+      "lo": 24,
+      "rainDays": 4
+    }
+  ],
+  "attractions": [
+    {
+      "title": "Denver Art Museum",
+      "description": "Museum in Denver, Colorado, United States",
+      "url": "https://en.wikipedia.org/wiki/Denver_Art_Museum",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Denver%20art%20museum%20night%20archipreneur%20adam%20crain.jpg?width=480",
+      "views": 25
+    },
+    {
+      "title": "Cathedral Basilica of the Immaculate Conception",
+      "description": "Church in Colorado, United States",
+      "url": "https://en.wikipedia.org/wiki/Cathedral_Basilica_of_the_Immaculate_Conception_(Denver)",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/CIMDenver.jpg?width=480",
+      "views": 11
+    },
+    {
+      "title": "Denver Zoo",
+      "description": "Zoo",
+      "url": "https://en.wikipedia.org/wiki/Denver_Zoo_Conservation_Alliance",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Denver%20Zoo%20entrance%20pavilion%202012.jpg?width=480",
+      "views": 10
+    },
+    {
+      "title": "Red Rocks Park",
+      "description": "Historic district in Jefferson County, Colorado, United States",
+      "url": "https://en.wikipedia.org/wiki/Red_Rocks_Park",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/RedRocks.jpg?width=480",
+      "views": 7
+    },
+    {
+      "title": "Denver Museum of Nature and Science",
+      "description": "Non-profit organization in the USA",
+      "url": "https://en.wikipedia.org/wiki/Denver_Museum_of_Nature_and_Science",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Denver%20Museum%20of%20Nature%20%26%20Science.JPG?width=480",
+      "views": 7
+    },
+    {
+      "title": "Dinosaur Ridge",
+      "description": "Ridge in Colorado, United States",
+      "url": "https://en.wikipedia.org/wiki/Dinosaur_Ridge",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Dinosaur%20Ridge%20tracks.JPG?width=480",
+      "views": 7
+    },
+    {
+      "title": "Downtown Aquarium, Denver",
+      "description": "Aquarium in Colorado, U.S",
+      "url": "https://en.wikipedia.org/wiki/Downtown_Aquarium_(Denver)",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/US%20Navy%20110502-N-CI293-111%20Navy%20Diver%201st%20Class%20Bryce%20Weber%20greets%20visitors%20at%20the%20Denver%20Aquarium%20during%20Denver%20Navy%20Week.jpg?width=480",
+      "views": 6
+    }
+  ],
+  "updatedAt": "2026-12-10T21:03:03.659Z"
+}

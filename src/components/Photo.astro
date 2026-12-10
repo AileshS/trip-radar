@@ -1,0 +1,13 @@
+---
+import { info } from '../lib/data';
+interface Props { code: string; alt: string; class?: string; eager?: boolean; src?: string | null }
+const { code, alt, class: cls = '', eager = false, src } = Astro.props;
+const url = src ?? info(code)?.image ?? null;
+// If a remote photo ever fails to load, swap in the soft green placeholder.
+const onError = "this.onerror=null;var d=document.createElement('div');d.className='fallback';this.replaceWith(d)";
+---
+{url ? (
+  <img class={cls} src={url} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" referrerpolicy="no-referrer" onerror={onError} />
+) : (
+  <div class:list={['fallback', cls]} role="img" aria-label={alt}></div>
+)}

@@ -1,0 +1,48 @@
+---
+import ChartHover from './ChartHover.astro';
+import { money, monthShort, monthLong, tierLabel } from '../lib/format';
+import type { Tier } from '../lib/types';
+
+interface Props { months: { month: string; price: number; origin: string; tier: Tier }[]; title: string }
+const { months, title } = Astro.props;
+const W = 640, H = 220, T = 26, B = 28, L = 8, R = 8;
+const max = Math.max(...months.map((m) => m.price)) * 1.08;
+const n = months.length;
+const slot = (W - L - R) / Math.max(1, n);
+const bw = Math.min(46, slot - 10);
+const minP = Math.min(...months.map((m) => m.price));
+const maxP = Math.max(...months.map((m) => m.price));
+const h = (v: number) => (v / max) * (H - T - B);
+---
+{n === 0 ? <p class="muted small">No fares yet.</p> : (
+  <figure class="chart">
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={title}>
+      <line x1={L} x2={W - R} y1={H - B} y2={H - B} stroke="#e6e6de" />
+      {months.map((m, i) => {
+        const cx = L + slot * i + slot / 2;
+        const bh = h(m.price);
+        const best = m.price === minP;
+        return (
+          <g>
+            <path data-mark={m.month}
+              d={`M${cx - bw / 2},${H - B} V${H - B - bh + 6} q0,-6 6,-6 H${cx + bw / 2 - 6} q6,0 6,6 V${H - B} Z`}
+              fill={best ? '#c8dc3c' : '#1d2a17'} fill-opacity={best ? 1 : 0.82} class="bar" />
+            {(best || m.price === maxP) && (
+              <text x={cx} y={H - B - bh - 8} text-anchor="middle" font-size="12" font-weight="600" fill="#1d2a17">{money(m.price)}</text>
+            )}
+            <text x={cx} y={H - 9} text-anchor="middle" font-size="12" fill={best ? '#1d2a17' : '#73786d'} font-weight={best ? 600 : 400}>{monthShort(m.month)}</text>
+            <rect x={cx - slot / 2} y={T} width={slot} height={H - T - B + 20} fill="transparent" tabindex="0"
+              data-key={m.month} data-cx={cx} data-cy={H - B - bh}
+              data-tip={`${monthLong(m.month)} · <b>${money(m.price)}</b> from ${m.origin} · ${tierLabel[m.tier]}`} />
+          </g>
+        );
+      })}
+    </svg>
+    <div class="tip"></div>
+  </figure>
+)}
+<ChartHover />
+<style>
+  .bar { transition: fill-opacity .15s; }
+  :global(.bar.hot) { fill-opacity: 1; }
+</style>

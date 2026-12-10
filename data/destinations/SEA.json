@@ -1,0 +1,139 @@
+{
+  "code": "SEA",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Seattle_Center_as_night_falls.jpg/1280px-Seattle_Center_as_night_falls.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "imagePage": "https://en.wikipedia.org/wiki/Seattle",
+  "summary": "Seattle is the most populous city in the U.S. state of Washington and the Pacific Northwest region of North America. It is the 18th-most populous city in the United States with a population of 784,777 in 2025, while the Seattle metropolitan area at over 4.15 million residents is the 15th-most populous metropolitan area in the nation. The city is the county seat of King County, the most populous county in Washington. Seattle's growth rate of 21.1% between 2010 and 2020 made it one of the country's fastest-growing large cities.",
+  "climate": [
+    {
+      "m": 1,
+      "hi": 46,
+      "lo": 36,
+      "rainDays": 15
+    },
+    {
+      "m": 2,
+      "hi": 46,
+      "lo": 36,
+      "rainDays": 15
+    },
+    {
+      "m": 3,
+      "hi": 52,
+      "lo": 39,
+      "rainDays": 15
+    },
+    {
+      "m": 4,
+      "hi": 56,
+      "lo": 42,
+      "rainDays": 14
+    },
+    {
+      "m": 5,
+      "hi": 63,
+      "lo": 48,
+      "rainDays": 10
+    },
+    {
+      "m": 6,
+      "hi": 70,
+      "lo": 54,
+      "rainDays": 7
+    },
+    {
+      "m": 7,
+      "hi": 78,
+      "lo": 58,
+      "rainDays": 1
+    },
+    {
+      "m": 8,
+      "hi": 77,
+      "lo": 59,
+      "rainDays": 5
+    },
+    {
+      "m": 9,
+      "hi": 70,
+      "lo": 55,
+      "rainDays": 7
+    },
+    {
+      "m": 10,
+      "hi": 60,
+      "lo": 48,
+      "rainDays": 13
+    },
+    {
+      "m": 11,
+      "hi": 51,
+      "lo": 41,
+      "rainDays": 18
+    },
+    {
+      "m": 12,
+      "hi": 47,
+      "lo": 39,
+      "rainDays": 20
+    }
+  ],
+  "attractions": [
+    {
+      "title": "Space Needle",
+      "description": "Observation tower in Seattle, Washington, United States",
+      "url": "https://en.wikipedia.org/wiki/Space_Needle",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Seattle%2C%20October%206%2C%202023%20-%2060.jpg?width=480",
+      "views": 46
+    },
+    {
+      "title": "Museum of Pop Culture",
+      "description": "Museum in Seattle, Washington, USA",
+      "url": "https://en.wikipedia.org/wiki/Museum_of_Pop_Culture",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Seattle%20Museum%20of%20Pop%20Culture%20buiobuione%2001.jpg?width=480",
+      "views": 20
+    },
+    {
+      "title": "Seattle Art Museum",
+      "description": "Art museum in Seattle, Washington",
+      "url": "https://en.wikipedia.org/wiki/Seattle_Art_Museum",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/SAM%20Art%20Ladder%2002.jpg?width=480",
+      "views": 15
+    },
+    {
+      "title": "Pike Place Market",
+      "description": "Public market and tourist attraction in Seattle, Washington",
+      "url": "https://en.wikipedia.org/wiki/Pike_Place_Market",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Pike-place-market.jpg?width=480",
+      "views": 15
+    },
+    {
+      "title": "Seattle Center",
+      "description": "Arts, educational, tourism and entertainment center in Seattle, Washington, United States",
+      "url": "https://en.wikipedia.org/wiki/Seattle_Center",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Seattle%20-%20International%20Fountain%20%26%20Space%20Needle.jpg?width=480",
+      "views": 12
+    },
+    {
+      "title": "Pioneer Square",
+      "description": "Neighborhood in the southwest corner of downtown Seattle, Washington, USA",
+      "url": "https://en.wikipedia.org/wiki/Pioneer_Square,_Seattle",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Seattle%2C%20WA%20-%20Pioneer%20Square-Skid%20Road%20District%20-%20Pioneer%20Place.jpg?width=480",
+      "views": 9
+    },
+    {
+      "title": "Seattle Asian Art Museum",
+      "description": "Art museum in Seattle, Washington",
+      "url": "https://en.wikipedia.org/wiki/Seattle_Asian_Art_Museum",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Seattle%20Asian%20Art%20Museum.jpg?width=480",
+      "views": 8
+    },
+    {
+      "title": "Seattle Aquarium",
+      "description": "Public aquarium in Seattle, Washington, U.S.",
+      "url": "https://en.wikipedia.org/wiki/Seattle_Aquarium",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Seattle%20Aquarium%2002772.jpg?width=480",
+      "views": 8
+    }
+  ],
+  "updatedAt": "2026-12-10T21:05:55.800Z"
+}

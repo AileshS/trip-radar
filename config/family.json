@@ -1,0 +1,19 @@
+{
+  "siteName": "Trip Radar",
+  "tagline": "Our family's flight deals & vacation ideas",
+  "origins": [
+    { "code": "AUS", "name": "Austin", "lat": 30.27, "lon": -97.74 },
+    { "code": "HOU", "name": "Houston", "note": "IAH + Hobby", "lat": 29.76, "lon": -95.37 },
+    { "code": "DFW", "name": "Dallas", "note": "DFW + Love Field", "lat": 32.78, "lon": -96.80 }
+  ],
+  "travelers": 4,
+  "monthsAhead": 9,
+  "dealThreshold": 0.2,
+  "stealThreshold": 0.35,
+  "schoolBreaks": [
+    { "name": "Winter Break", "start": "2026-12-19", "end": "2027-01-04" },
+    { "name": "Spring Break", "start": "2027-03-13", "end": "2027-03-21" },
+    { "name": "Summer Break", "start": "2027-05-29", "end": "2027-08-15" },
+    { "name": "Thanksgiving Break", "start": "2027-11-20", "end": "2027-11-28" }
+  ]
+}

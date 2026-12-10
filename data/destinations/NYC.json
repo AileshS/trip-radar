@@ -1,0 +1,104 @@
+{
+  "code": "NYC",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/View_of_Empire_State_Building_from_Rockefeller_Center_New_York_City_dllu_%28cropped%29.jpg/1280px-View_of_Empire_State_Building_from_Rockefeller_Center_New_York_City_dllu_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "imagePage": "https://en.wikipedia.org/wiki/New_York_City",
+  "summary": "New York, often called New York City (NYC), is the most populous city in the United States. It is located at the southern tip of New York State on New York Harbor, one of the world's largest natural harbors. The city comprises five boroughs—Manhattan, Brooklyn, Queens, the Bronx, and Staten Island—each being coextensive with its respective county. It is the geographical and demographic center of both the Northeast megalopolis and the New York metropolitan area, the largest metropolitan area in the United States by both population and urban area and one of the world's most populous urban agglomerations. New York is a global center of technology, finance and commerce, health care and life sciences research, culture, entertainment and media, academics and scientific output, the arts and fashion—and as home to the headquarters of the United Nations, international diplomacy. New York City is known for its fast pace and continuous urban energy.",
+  "climate": [
+    {
+      "m": 1,
+      "hi": 40,
+      "lo": 26,
+      "rainDays": 10
+    },
+    {
+      "m": 2,
+      "hi": 42,
+      "lo": 26,
+      "rainDays": 11
+    },
+    {
+      "m": 3,
+      "hi": 52,
+      "lo": 34,
+      "rainDays": 10
+    },
+    {
+      "m": 4,
+      "hi": 61,
+      "lo": 43,
+      "rainDays": 11
+    },
+    {
+      "m": 5,
+      "hi": 71,
+      "lo": 53,
+      "rainDays": 11
+    },
+    {
+      "m": 6,
+      "hi": 81,
+      "lo": 63,
+      "rainDays": 10
+    },
+    {
+      "m": 7,
+      "hi": 87,
+      "lo": 70,
+      "rainDays": 14
+    },
+    {
+      "m": 8,
+      "hi": 84,
+      "lo": 67,
+      "rainDays": 10
+    },
+    {
+      "m": 9,
+      "hi": 77,
+      "lo": 61,
+      "rainDays": 10
+    },
+    {
+      "m": 10,
+      "hi": 67,
+      "lo": 50,
+      "rainDays": 7
+    },
+    {
+      "m": 11,
+      "hi": 54,
+      "lo": 38,
+      "rainDays": 8
+    },
+    {
+      "m": 12,
+      "hi": 44,
+      "lo": 30,
+      "rainDays": 10
+    }
+  ],
+  "attractions": [
+    {
+      "title": "Statue of Liberty",
+      "description": "Monument in New York",
+      "url": "https://en.wikipedia.org/wiki/Statue_of_Liberty",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Statue%20of%20Liberty%20and%20a%20sightseeing%20boat%2C%20Liberty%20Island%2C%20New%20York.jpg?width=480",
+      "views": 159
+    },
+    {
+      "title": "Liberty Island",
+      "description": "Island in the Upper New York Bay, United States",
+      "url": "https://en.wikipedia.org/wiki/Liberty_Island",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Liberty%20Island%20photo%20Don%20Ramey%20Logan.jpg?width=480",
+      "views": 58
+    },
+    {
+      "title": "Ellis Island",
+      "description": "Island in New York Harbor in the United States of America",
+      "url": "https://en.wikipedia.org/wiki/Ellis_Island",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Ellis%20island%20air%20photo.jpg?width=480",
+      "views": 57
+    }
+  ],
+  "updatedAt": "2026-12-10T21:26:30.687Z"
+}

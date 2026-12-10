@@ -1,0 +1,111 @@
+{
+  "code": "SJD",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Cabo_San_Lucas_Los_Arcos_3.jpg/1280px-Cabo_San_Lucas_Los_Arcos_3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "imagePage": "https://en.wikipedia.org/wiki/Los_Cabos",
+  "summary": "Los Cabos is a municipality located at the southern tip of Mexico's Baja California Peninsula, in the state of Baja California Sur. It encompasses the two towns of Cabo San Lucas and San José del Cabo linked by the thirty-two-km Resort Corridor.",
+  "climate": [
+    {
+      "m": 1,
+      "hi": 77,
+      "lo": 60,
+      "rainDays": 0
+    },
+    {
+      "m": 2,
+      "hi": 79,
+      "lo": 61,
+      "rainDays": 0
+    },
+    {
+      "m": 3,
+      "hi": 81,
+      "lo": 62,
+      "rainDays": 0
+    },
+    {
+      "m": 4,
+      "hi": 84,
+      "lo": 66,
+      "rainDays": 0
+    },
+    {
+      "m": 5,
+      "hi": 87,
+      "lo": 70,
+      "rainDays": 0
+    },
+    {
+      "m": 6,
+      "hi": 88,
+      "lo": 74,
+      "rainDays": 2
+    },
+    {
+      "m": 7,
+      "hi": 92,
+      "lo": 79,
+      "rainDays": 2
+    },
+    {
+      "m": 8,
+      "hi": 91,
+      "lo": 80,
+      "rainDays": 7
+    },
+    {
+      "m": 9,
+      "hi": 90,
+      "lo": 78,
+      "rainDays": 7
+    },
+    {
+      "m": 10,
+      "hi": 88,
+      "lo": 75,
+      "rainDays": 4
+    },
+    {
+      "m": 11,
+      "hi": 85,
+      "lo": 68,
+      "rainDays": 1
+    },
+    {
+      "m": 12,
+      "hi": 82,
+      "lo": 65,
+      "rainDays": 1
+    }
+  ],
+  "attractions": [
+    {
+      "title": "Cabo Wabo",
+      "description": "American nightclub and restaurant chain",
+      "url": "https://en.wikipedia.org/wiki/Cabo_Wabo",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Cabo_Wabo_Cantina.JPG/500px-Cabo_Wabo_Cantina.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "views": 1695
+    },
+    {
+      "title": "Arch of Cabo San Lucas",
+      "description": "Natural arch in Mexico",
+      "url": "https://en.wikipedia.org/wiki/Arch_of_Cabo_San_Lucas",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Cabo_San_Lucas_Los_Arcos_3.jpg/500px-Cabo_San_Lucas_Los_Arcos_3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "views": 1076
+    },
+    {
+      "title": "Puerto Paraíso",
+      "description": "Mall in Cabo San Lucas, Mexico",
+      "url": "https://en.wikipedia.org/wiki/Puerto_Para%C3%ADso",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Cabo_paraiso.jpeg/500px-Cabo_paraiso.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "views": 86
+    },
+    {
+      "title": "Museum of Natural History in Cabo San Lucas",
+      "description": "Museum in Cabo San Lucas, Mexico",
+      "url": "https://en.wikipedia.org/wiki/Museum_of_Natural_History_in_Cabo_San_Lucas",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Museo_de_Historia_Natural_de_Cabo_San_Lucas_Nov_2024_03.jpg/500px-Museo_de_Historia_Natural_de_Cabo_San_Lucas_Nov_2024_03.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "views": 16
+    }
+  ],
+  "updatedAt": "2026-12-10T20:57:45.082Z"
+}

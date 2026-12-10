@@ -1,0 +1,139 @@
+{
+  "code": "LON",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/London_Skyline_%28125508655%29.jpeg/1280px-London_Skyline_%28125508655%29.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "imagePage": "https://en.wikipedia.org/wiki/London",
+  "summary": "London is the capital and largest city of England and the United Kingdom, with a population of 9.14 million people in 2025. Its wider metropolitan area is the largest in Western Europe, with a population of 15.4 million. London stands on the River Thames in southeast England, at the head of a 50-mile (80 km) tidal estuary down to the North Sea, and has been a major settlement for nearly 2,000 years. Its ancient core and financial centre, the City of London, was founded by the Romans as Londinium and has retained its medieval boundaries. The City of Westminster, to the west of the City of London, has been the site of the national government and parliament for centuries. London grew rapidly in the 19th century, becoming the world's largest city at the time. Since the 19th century the name \"London\" has referred to the metropolis around the City of London, historically split among the counties of Middlesex, Essex, Surrey, Kent and Hertfordshire. Since 1965 it has largely comprised the administrative area of Greater London, governed by 33 local authorities and the Greater London Authority.",
+  "climate": [
+    {
+      "m": 1,
+      "hi": 45,
+      "lo": 34,
+      "rainDays": 11
+    },
+    {
+      "m": 2,
+      "hi": 49,
+      "lo": 38,
+      "rainDays": 11
+    },
+    {
+      "m": 3,
+      "hi": 53,
+      "lo": 39,
+      "rainDays": 12
+    },
+    {
+      "m": 4,
+      "hi": 57,
+      "lo": 41,
+      "rainDays": 8
+    },
+    {
+      "m": 5,
+      "hi": 64,
+      "lo": 48,
+      "rainDays": 11
+    },
+    {
+      "m": 6,
+      "hi": 72,
+      "lo": 54,
+      "rainDays": 8
+    },
+    {
+      "m": 7,
+      "hi": 73,
+      "lo": 57,
+      "rainDays": 10
+    },
+    {
+      "m": 8,
+      "hi": 73,
+      "lo": 57,
+      "rainDays": 7
+    },
+    {
+      "m": 9,
+      "hi": 68,
+      "lo": 54,
+      "rainDays": 12
+    },
+    {
+      "m": 10,
+      "hi": 61,
+      "lo": 49,
+      "rainDays": 13
+    },
+    {
+      "m": 11,
+      "hi": 52,
+      "lo": 42,
+      "rainDays": 12
+    },
+    {
+      "m": 12,
+      "hi": 48,
+      "lo": 40,
+      "rainDays": 11
+    }
+  ],
+  "attractions": [
+    {
+      "title": "Buckingham Palace",
+      "description": "Official London residence and principal workplace of the British monarch",
+      "url": "https://en.wikipedia.org/wiki/Buckingham_Palace",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Buckingham%20Palace%2C%20London%20-%20April%202009.jpg?width=480",
+      "views": 95
+    },
+    {
+      "title": "Westminster Abbey",
+      "description": "Gothic abbey church in London, England, UK",
+      "url": "https://en.wikipedia.org/wiki/Westminster_Abbey",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Westminster-Abbey.JPG?width=480",
+      "views": 91
+    },
+    {
+      "title": "Big Ben",
+      "description": "Tower of the Palace of Westminster, London containing the bell Big Ben",
+      "url": "https://en.wikipedia.org/wiki/Big_Ben",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Elizabeth%20Tower%20and%20the%20north%20front%20of%20the%20Palace%20of%20Westminster%2C%20London.jpg?width=480",
+      "views": 88
+    },
+    {
+      "title": "Tower Bridge",
+      "description": "Bascule and suspension bridge in London",
+      "url": "https://en.wikipedia.org/wiki/Tower_Bridge",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/London%20-%20London%20Tower%20Bridge%20-%20140806%20171049.jpg?width=480",
+      "views": 86
+    },
+    {
+      "title": "London Eye",
+      "description": "Observation wheel in London, England",
+      "url": "https://en.wikipedia.org/wiki/London_Eye",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/London%20Eye%20seen%20from%20the%20north%20bank%20of%20the%20Thames%2C%20London.jpg?width=480",
+      "views": 78
+    },
+    {
+      "title": "Trafalgar Square",
+      "description": "Public space and tourist attraction in central London",
+      "url": "https://en.wikipedia.org/wiki/Trafalgar_Square",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Trafalgar%20Square%2C%20London%202%20-%20Jun%202009.jpg?width=480",
+      "views": 73
+    },
+    {
+      "title": "National Gallery",
+      "description": "Art museum in London, England, UK",
+      "url": "https://en.wikipedia.org/wiki/National_Gallery",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Galer%C3%ADa%20Nacional%2C%20Londres%2C%20Inglaterra%2C%202014-08-07%2C%20DD%20036.JPG?width=480",
+      "views": 71
+    },
+    {
+      "title": "Madame Tussauds",
+      "description": "Wax museum in London",
+      "url": "https://en.wikipedia.org/wiki/Madame_Tussauds",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/MadameTussaudMuseumLondon.JPG?width=480",
+      "views": 69
+    }
+  ],
+  "updatedAt": "2026-12-10T21:26:41.160Z"
+}

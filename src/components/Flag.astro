@@ -1,0 +1,11 @@
+---
+// Windows has no flag emoji, so render a small SVG flag from the emoji's country letters.
+import { flagIso } from '../lib/format';
+interface Props { emoji: string; size?: number }
+const { emoji, size = 16 } = Astro.props;
+const iso = flagIso(emoji);
+---
+{iso ? <img class="flag-img" src={`https://flagcdn.com/${iso}.svg`} alt="" width={Math.round(size * 1.4)} height={size} loading="lazy" /> : <span>{emoji}</span>}
+<style>
+  .flag-img { display: inline-block; border-radius: 3px; object-fit: cover; vertical-align: -2px; box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
+</style>
