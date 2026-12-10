@@ -9,6 +9,7 @@
  */
 import type { APIRoute } from 'astro';
 import type { TrackedPlace } from '../../lib/types';
+import { env, familyCodeMatches, githubHeaders, json } from '../../lib/api';
 
 export const prerender = false;
 
@@ -24,7 +25,6 @@ interface Body {
 }
 
 export const POST: APIRoute = async ({ request }) => {
-  const env = (k: string) => (import.meta.env[k] as string | undefined) ?? process.env[k];
   const FAMILY_CODE = env('FAMILY_CODE');
   const TOKEN = env('GITHUB_TOKEN');
   const REPO = env('GITHUB_REPO');
@@ -36,7 +36,7 @@ export const POST: APIRoute = async ({ request }) => {
   } catch {
     return json({ error: 'Bad request.' }, 400);
   }
-  if (!safeEqual(String(body.familyCode ?? '').trim().toLowerCase(), FAMILY_CODE.trim().toLowerCase())) {
+  if (!familyCodeMatches(body.familyCode, FAMILY_CODE)) {
     return json({ error: 'That family code is not right.' }, 401);
   }
   if (body.action === 'verify') return json({ ok: true });
@@ -112,7 +112,7 @@ function clean(p: Partial<TrackedPlace>, code: string): TrackedPlace | string {
 
 function github(token: string, repo: string) {
   const url = `https://api.github.com/repos/${repo}/contents/${PATH}`;
-  const headers = { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'User-Agent': 'trip-radar', 'X-GitHub-Api-Version': '2022-11-28' };
+  const headers = githubHeaders(token);
   return {
     async read(): Promise<{ list: TrackedPlace[]; sha?: string }> {
       const res = await fetch(url, { headers });
@@ -127,15 +127,4 @@ function github(token: string, repo: string) {
       return fetch(url, { method: 'PUT', headers, body: JSON.stringify({ message, content, sha }) });
     },
   };
-}
-
-function safeEqual(a: string, b: string) {
-  if (a.length !== b.length) return false;
-  let diff = 0;
-  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
-  return diff === 0;
-}
-
-function json(body: unknown, status = 200) {
-  return new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 }

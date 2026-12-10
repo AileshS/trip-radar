@@ -71,6 +71,10 @@ const home = family.origins[0];
 
       <footer class="footer">
         <span>Prices updated {ago(dealsFile.updatedAt)} · Round-trip, per person, USD · Fares are cached; always confirm on the booking site.</span>
+        <span class="update">
+          <button type="button" class="btn dark" id="update-btn">Update prices</button>
+          <span id="update-msg" role="status"></span>
+        </span>
         <span>Data: Aviasales/Travelpayouts · Open-Meteo · Wikipedia · Nager.Date</span>
       </footer>
     </div>
@@ -127,6 +131,30 @@ const home = family.origins[0];
         if (e.key === 'Escape') box.classList.remove('open');
       });
       document.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('.search')) box.classList.remove('open'); });
+
+      // ---------- "Update prices": starts the data workflow ----------
+      const CODE_KEY = 'tripradar:family-code'; // same saved code as the Track page
+      const updateBtn = document.getElementById('update-btn') as HTMLButtonElement;
+      const updateMsg = document.getElementById('update-msg')!;
+      updateBtn.addEventListener('click', async () => {
+        const familyCode = localStorage.getItem(CODE_KEY) || prompt('Family code?')?.trim();
+        if (!familyCode) return;
+        updateBtn.disabled = true;
+        updateMsg.textContent = 'Starting…';
+        try {
+          const res = await fetch('/api/update', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ familyCode }) });
+          const j = await res.json();
+          if (res.status === 401) localStorage.removeItem(CODE_KEY); // ask again next time
+          if (!res.ok) throw new Error(j.error || 'Something went wrong.');
+          localStorage.setItem(CODE_KEY, familyCode);
+          updateMsg.textContent = j.alreadyRunning
+            ? 'An update is already running. Refresh in about 10 minutes.'
+            : 'Update started. Refresh in about 10 minutes.';
+        } catch (e) {
+          updateMsg.textContent = (e as Error).message;
+          updateBtn.disabled = false;
+        }
+      });
 
       // ---------- Live weather at home airport (Open-Meteo, keyless) ----------
       const w = document.getElementById('weather')!;
