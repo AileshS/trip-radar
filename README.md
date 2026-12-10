@@ -38,7 +38,7 @@ A fare is a **Deal** when it's ≥20% below that route's typical price for that 
    git push -u origin main
    ```
 3. In the repo, go to **Settings → Secrets and variables → Actions → New repository secret**. Set the name to `TRAVELPAYOUTS_TOKEN` and the value to the token.
-4. Go to **Actions → Update travel data → Run workflow** to fetch data. It only runs when you start it, so repeat this whenever you want fresh prices.
+4. Go to **Actions → Update travel data → Run workflow** to fetch data. It only runs when you start it, so repeat this (or press **Update prices** at the bottom of the site) whenever you want fresh prices.
 
 ### 3. Publish the site (free)
 **Cloudflare Pages:** dash.cloudflare.com → Workers & Pages → Create → Pages → Connect to Git → pick the repo.
@@ -50,17 +50,17 @@ You'll get a `https://trip-radar.pages.dev` link to share with the family. Every
 
 *(Vercel works too: import the repo, and it detects Astro.)*
 
-### 4. Turn on the Track button (about 5 minutes)
-The Track page saves places by committing to `config/tracked.json` in your repo, so Vercel needs permission to write that one file.
+### 4. Turn on the Track and Update prices buttons (about 5 minutes)
+The Track page saves places by committing to `config/tracked.json` in your repo, and **Update prices** starts the workflow, so Vercel needs a GitHub token.
 
-1. GitHub → Settings → Developer settings → **Fine-grained tokens** → Generate new token. Repository access: **only** `trip-radar`. Permissions: **Contents → Read and write**. Copy the token.
+1. GitHub → Settings → Developer settings → **Fine-grained tokens** → Generate new token. Repository access: **only** `trip-radar`. Permissions: **Contents → Read and write** and **Actions → Read and write**. Copy the token.
 2. Vercel → your project → Settings → **Environment Variables**, add:
    - `GITHUB_TOKEN` = the token
    - `GITHUB_REPO` = `AileshS/trip-radar`
    - `FAMILY_CODE` = any passcode you share with the family (stops strangers editing the list)
 3. Vercel → Deployments → **Redeploy** the latest one.
 
-After someone presses Track, run **Actions → Update travel data → Run workflow** to fetch its prices.
+After someone presses Track, press **Update prices** at the bottom of the site to fetch its prices (about 10 minutes).
 
 ## Customizing
 

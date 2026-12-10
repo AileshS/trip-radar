@@ -197,6 +197,8 @@ p { margin: 0; }
 /* Footer */
 .footer { margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; color: var(--muted); font-size: .85rem; }
 .footer a { text-decoration: underline; }
+.footer .update { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.footer .update button:disabled { opacity: .5; cursor: default; }
 
 /* Forms */
 .field { display: flex; flex-direction: column; gap: 6px; font-size: .85rem; color: var(--muted); }
