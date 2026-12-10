@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T23:01:37.284Z",
+  "updatedAt": "2026-12-10T23:08:13.001Z",
   "source": "travelpayouts",
   "fares": [
     {
@@ -828,6 +828,50 @@
       "durationMin": 1195
     },
     {
+      "origin": "HOU",
+      "dest": "DXB",
+      "month": "2026-12",
+      "depart": "2026-12-11",
+      "ret": "2026-12-18",
+      "price": 1417,
+      "airline": "LH",
+      "transfers": 2,
+      "durationMin": 1020
+    },
+    {
+      "origin": "HOU",
+      "dest": "DXB",
+      "month": "2027-01",
+      "depart": "2027-01-07",
+      "ret": "2027-01-26",
+      "price": 782,
+      "airline": "AF",
+      "transfers": 2,
+      "durationMin": 970
+    },
+    {
+      "origin": "HOU",
+      "dest": "DXB",
+      "month": "2027-02",
+      "depart": "2027-02-02",
+      "ret": "2027-02-15",
+      "price": 790,
+      "airline": "QR",
+      "transfers": 1,
+      "durationMin": 930
+    },
+    {
+      "origin": "HOU",
+      "dest": "DXB",
+      "month": "2027-03",
+      "depart": "2027-03-03",
+      "ret": "2027-03-17",
+      "price": 812,
+      "airline": "QR",
+      "transfers": 1,
+      "durationMin": 955
+    },
+    {
       "origin": "DFW",
       "dest": "CUN",
       "month": "2026-12",
@@ -899,10 +943,10 @@
       "month": "2027-04",
       "depart": "2027-04-01",
       "ret": "2027-04-04",
-      "price": 453,
-      "airline": "VB",
-      "transfers": 2,
-      "durationMin": 208
+      "price": 450,
+      "airline": "Y4",
+      "transfers": 1,
+      "durationMin": 212
     },
     {
       "origin": "DFW",
@@ -1541,6 +1585,17 @@
       "airline": "CX",
       "transfers": 1,
       "durationMin": 1240
+    },
+    {
+      "origin": "DFW",
+      "dest": "DXB",
+      "month": "2026-12",
+      "depart": "2026-12-22",
+      "ret": "2026-12-29",
+      "price": 1677,
+      "airline": "TK",
+      "transfers": 1,
+      "durationMin": 985
     }
   ]
 }

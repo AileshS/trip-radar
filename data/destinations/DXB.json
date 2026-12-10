@@ -1,0 +1,82 @@
+{
+  "code": "DXB",
+  "image": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/c7/Burj_Khalifa_2021.jpg/1280px-Burj_Khalifa_2021.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "imagePage": "https://en.wikipedia.org/wiki/Dubai",
+  "summary": "Dubai is the most populous city in the United Arab Emirates and the capital of the Emirate of Dubai. It is on a creek on the southeastern coast of the Persian Gulf. As of 2025, its population stands at 4 million, 92% of whom are expatriates. The wider urban area includes Sharjah and has a population of 5 million people as of 2023, while the Dubai–Sharjah–Ajman metropolitan area has a population of 6 million people.",
+  "climate": [
+    {
+      "m": 1,
+      "hi": 75,
+      "lo": 60,
+      "rainDays": 2
+    },
+    {
+      "m": 2,
+      "hi": 77,
+      "lo": 63,
+      "rainDays": 1
+    },
+    {
+      "m": 3,
+      "hi": 84,
+      "lo": 66,
+      "rainDays": 1
+    },
+    {
+      "m": 4,
+      "hi": 90,
+      "lo": 71,
+      "rainDays": 1
+    },
+    {
+      "m": 5,
+      "hi": 98,
+      "lo": 77,
+      "rainDays": 0
+    },
+    {
+      "m": 6,
+      "hi": 103,
+      "lo": 83,
+      "rainDays": 0
+    },
+    {
+      "m": 7,
+      "hi": 105,
+      "lo": 88,
+      "rainDays": 1
+    },
+    {
+      "m": 8,
+      "hi": 106,
+      "lo": 87,
+      "rainDays": 0
+    },
+    {
+      "m": 9,
+      "hi": 102,
+      "lo": 83,
+      "rainDays": 0
+    },
+    {
+      "m": 10,
+      "hi": 95,
+      "lo": 78,
+      "rainDays": 0
+    },
+    {
+      "m": 11,
+      "hi": 88,
+      "lo": 71,
+      "rainDays": 0
+    },
+    {
+      "m": 12,
+      "hi": 80,
+      "lo": 64,
+      "rainDays": 1
+    }
+  ],
+  "attractions": [],
+  "updatedAt": "2026-12-10T23:03:14.059Z"
+}
